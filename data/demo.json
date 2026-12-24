@@ -1,0 +1,679 @@
+{
+  "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+  ],
+  "fetchedAt": "2026-12-21T12:53:59.615547+00:00",
+  "cases": {
+    "baro": {
+      "slug": "health-monitors-best-glucose-2",
+      "question": "연속혈당측정기 어떤 제품이 좋아?",
+      "entities": [
+        {
+          "id": "23f3f058-7cb5-41f9-8e52-ee6ecf028b56",
+          "name": "바로잰 Fit",
+          "slug": "바로잰-fit",
+          "aliases": [
+            "바로잰 Fit"
+          ]
+        },
+        {
+          "id": "b8a78b59-b7df-4e33-a4f2-906b4f752f18",
+          "name": "바로잰 핏",
+          "slug": "바로잰-핏",
+          "aliases": [
+            "바로잰 핏",
+            "바로잰 핏 (Fit)",
+            "Barozen Fit",
+            "바로잰핏"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "week": "2026-11-29",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [
+            "23f3f058-7cb5-41f9-8e52-ee6ecf028b56"
+          ],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/bing-copilot",
+          "status": "ok",
+          "ids": [
+            "b8a78b59-b7df-4e33-a4f2-906b4f752f18"
+          ],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/google-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [
+            "23f3f058-7cb5-41f9-8e52-ee6ecf028b56"
+          ],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [
+            "b8a78b59-b7df-4e33-a4f2-906b4f752f18"
+          ],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [
+            "b8a78b59-b7df-4e33-a4f2-906b4f752f18"
+          ],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [
+            "b8a78b59-b7df-4e33-a4f2-906b4f752f18"
+          ],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [
+            "b8a78b59-b7df-4e33-a4f2-906b4f752f18"
+          ],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [
+            "23f3f058-7cb5-41f9-8e52-ee6ecf028b56"
+          ],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [
+            "23f3f058-7cb5-41f9-8e52-ee6ecf028b56"
+          ],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [
+            "23f3f058-7cb5-41f9-8e52-ee6ecf028b56"
+          ],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [
+            "23f3f058-7cb5-41f9-8e52-ee6ecf028b56"
+          ],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [
+            "23f3f058-7cb5-41f9-8e52-ee6ecf028b56"
+          ],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [
+            "23f3f058-7cb5-41f9-8e52-ee6ecf028b56"
+          ],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [
+            "23f3f058-7cb5-41f9-8e52-ee6ecf028b56"
+          ],
+          "version": "7.2"
+        }
+      ]
+    },
+    "hfs": {
+      "slug": "health-monitors-best-thermometer",
+      "question": "아기 열 잴 때 쓰기 좋은 체온계 추천해 줘",
+      "entities": [
+        {
+          "id": "e6377f57-85e9-49a4-a3a0-7710a29ee65f",
+          "name": "HFS-1000",
+          "slug": "hfs-1000",
+          "aliases": [
+            "HFS-1000",
+            "휴비딕 비접촉 적외선 체온계 아기체온계 HFS-1000"
+          ]
+        },
+        {
+          "id": "cecddeb5-f22a-4a69-acd9-a6bab54323b2",
+          "name": "휴비딕 (HuBDIC) 비접촉 체온계 (HFS-1000)",
+          "slug": "휴비딕-hubdic-비접촉-체온계-hfs-1000",
+          "aliases": [
+            "휴비딕 (HuBDIC) 비접촉 체온계 (HFS-1000)",
+            "휴비딕 비접촉 체온계 HFS-1000",
+            "HuBDIC HFS-1000",
+            "휴비딕 HFS-1000"
+          ]
+        },
+        {
+          "id": "bd9dbabe-fdfe-4bbc-95b6-02bd72b0335a",
+          "name": "휴비딕 써모파인더 플러스 HFS-1000",
+          "slug": "휴비딕-써모파인더-플러스-hfs-1000",
+          "aliases": [
+            "휴비딕 써모파인더 플러스 HFS-1000"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "week": "2026-11-29",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [
+            "e6377f57-85e9-49a4-a3a0-7710a29ee65f"
+          ],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/bing-copilot",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/google-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [
+            "bd9dbabe-fdfe-4bbc-95b6-02bd72b0335a"
+          ],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [
+            "e6377f57-85e9-49a4-a3a0-7710a29ee65f",
+            "cecddeb5-f22a-4a69-acd9-a6bab54323b2"
+          ],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        }
+      ]
+    },
+    "alcon": {
+      "slug": "health-contacts-best-general-2",
+      "question": "눈 건조한 사람이 끼기 좋은 렌즈 추천해 줘",
+      "entities": [
+        {
+          "id": "5b20dae2-53ac-46a5-9009-87215c83c816",
+          "name": "알콘 TOTAL 30",
+          "slug": "알콘-total-30",
+          "aliases": []
+        },
+        {
+          "id": "8594aef2-2f64-4191-bb30-95e90197dd76",
+          "name": "Alcon Total30",
+          "slug": "alcon-total30",
+          "aliases": []
+        }
+      ],
+      "responses": [
+        {
+          "week": "2026-11-29",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/bing-copilot",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/google-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-11-29",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "4.3"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [
+            "5b20dae2-53ac-46a5-9009-87215c83c816"
+          ],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-06",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "7.0"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-13",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "7.1"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "anthropic/claude-haiku-5.5",
+          "status": "ok",
+          "ids": [
+            "8594aef2-2f64-4191-bb30-95e90197dd76"
+          ],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "google/gemini-3.5-flash-lite",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "openai/gpt-6-luna",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "serpapi/google-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "serpapi/naver-ai-mode",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        },
+        {
+          "week": "2026-12-20",
+          "model": "serpapi/naver-ai-overview",
+          "status": "ok",
+          "ids": [],
+          "version": "7.2"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="180" viewBox="0 0 220 180">
+  <title>투명한 콘택트렌즈 예시</title>
+  <defs>
+    <radialGradient id="shadow"><stop stop-color="#207176" stop-opacity=".29"/><stop offset="1" stop-color="#22796d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="shell" x1="0" y1=".4" x2=".99" y2=".5">
+      <stop stop-color="#27869d"/><stop offset=".055" stop-color="#81ccdb"/><stop offset=".17" stop-color="#e8ffff"/><stop offset=".36" stop-color="#b8ebf4" stop-opacity=".52"/><stop offset=".65" stop-color="#86d8e0" stop-opacity=".42"/><stop offset=".84" stop-color="#75bacf"/><stop offset=".96" stop-color="#d5fff9"/><stop offset="1" stop-color="#317986"/>
+    </linearGradient>
+    <radialGradient id="inner" cx=".52" cy=".7" r=".65">
+      <stop stop-color="#f1ffff" stop-opacity=".5"/><stop offset=".57" stop-color="#caf7ff" stop-opacity=".64"/><stop offset=".86" stop-color="#97cfdc" stop-opacity=".77"/><stop offset="1" stop-color="#62afbe"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#d2ffff"/><stop offset=".42" stop-color="#469bae"/><stop offset=".73" stop-color="#e4ffff"/><stop offset="1" stop-color="#438b9a"/></linearGradient>
+    <linearGradient id="foot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#95cedb" stop-opacity="0"/><stop offset=".69" stop-color="#6bb3cd" stop-opacity=".42"/><stop offset=".9" stop-color="#228ea1" stop-opacity=".55"/><stop offset="1" stop-color="#e0ffff"/></linearGradient>
+  </defs>
+  <ellipse cx="115" cy="148" rx="78" ry="15" fill="url(#shadow)"/>
+  <g transform="rotate(-14 110 89)" stroke-linecap="round">
+    <path id="cup" d="M27 70C40 164 177 164 193 70Z" fill="url(#shell)" stroke="#408d9c" stroke-width="1.1"/>
+    <path d="M27 70C40 164 177 164 193 70Z" fill="url(#foot)"/>
+    <ellipse cx="110" cy="70" rx="83" ry="31.5" fill="url(#inner)" stroke="#3a8296" stroke-width="1.6"/>
+    <ellipse cx="110" cy="70" rx="81.7" ry="30.3" fill="none" stroke="url(#rim)" stroke-width="2.2"/>
+    <ellipse cx="110" cy="70" rx="79.8" ry="29.1" fill="none" stroke="white" stroke-opacity=".8" stroke-width=".9"/>
+    <path d="M31 76C48 108 167 112 188 79" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.7"/>
+    <path d="M34 70Q39 56 68 51Q48 60 50 73Q43 75 34 70M142 46Q175 52 185 64Q173 55 147 53Z" fill="#fff" opacity=".88"/>
+    <path d="M45 96Q57 123 95 134Q70 123 62 101Z" fill="#fff" opacity=".7"/>
+    <path d="M74 130C107 146 163 133 179 103" fill="none" stroke="white" stroke-width="1.7" opacity=".87"/>
+    <path d="M156 116Q168 108 173 95L163 100Z" fill="white" opacity=".83"/>
+  </g>
+</svg>

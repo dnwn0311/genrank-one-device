@@ -1,0 +1,7 @@
+data/latest.*
+data/discovery/
+.env*
+*.dpapi
+__pycache__/
+*.log
+

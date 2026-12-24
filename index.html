@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title</title><meta name="description" content="$description">
+<meta name="robots" content="$robots">
+<meta property="og:title" content="$title"><meta property="og:description" content="$description"><meta property="og:image" content="$cover"><meta property="og:url" content="$url"><meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="한 기기, 두 이름">
+<meta property="og:image:alt" content="$cover_alt"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="$url"><link rel="icon" href="/static/mark.svg">
+<link rel="preload" href="/static/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/search.css">
+<link rel="stylesheet" href="/static/research.css">
+<script type="application/ld+json">$schema</script>
+<script type="application/json" id="bootstrap">$boot</script>
+<script type="module" src="/static/app.mjs"></script>
+</head><body>
+<a class="skip" href="#main">작업 내용으로 이동</a>
+<header class="mast"><div class="wrap mast-inner">
+<a href="/" class="brand"><img src="/static/mark.svg" width="34" height="34" alt="">한 기기, 두 이름</a>
+<nav aria-label="주 메뉴"><a href="/" id="navReview">판정 작업대</a><a href="/search" id="navSearch"><svg class="ico" aria-hidden="true"><use href="/static/icons.svg#Search"/></svg>기기 검색</a><a href="/history" id="navHistory">판정 기록<span id="badge" hidden></span></a></nav>
+<div class="mast-tools">
+<button type="button" id="sync" class="plain"><span class="dot"></span><span id="syncLabel">GenRank API</span><svg class="ico" aria-hidden="true"><use href="/static/icons.svg#RefreshCw"/></svg></button>
+<button type="button" id="help" class="plain" aria-label="이용 안내"><svg class="ico" aria-hidden="true"><use href="/static/icons.svg#CircleHelp"/></svg><span>이용 안내</span></button>
+</div></div></header>
+<main id="main" class="wrap">
+<section id="first">$first
+<noscript>판정과 내보내기를 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript></section></main>
+<footer class="wrap"><span>출처: <a href="https://www.genrank.com/ko-kr/c/$category_slug" target="_blank" rel="noreferrer">GenRank.com</a> API</span>
+<span>연구용 집계이며 의료기기의 성능이나 적합성을 평가하지 않습니다.</span>
+<button class="plain" id="method">집계 방법</button></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

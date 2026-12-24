@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="220" height="180" viewBox="0 0 220 180">
+  <defs>
+    <path id="grip" d="M-30-69C-30-79-22-85-9-86L8-86C24-86 33-78 34-66L35-31C35-9 27 8 26 27L24 87C23.6 102 14 108-1 108C-15 108-23.5 101-24 89L-25 27C-26 4-34-11-34-34L-33-56Q-33-64-30-69Z"/>
+    <path id="front" d="M-32-51C-32-72-22-78-7-78C10-78 24-71 25-55L25-29C25-7 18 4 17 27L15.6 89C15 100 8 104-4 104C-16 104-22 99-22 88L-23 26C-23 7-32-17-32-34Z"/>
+    <linearGradient id="side" x1="0" y1=".5" x2="1" y2=".5">
+      <stop stop-color="#b4c8d2"/><stop offset=".08" stop-color="#f8fcfd"/><stop offset=".44" stop-color="#f1f6f9"/>
+      <stop offset=".7" stop-color="#d3e0e6"/><stop offset=".84" stop-color="#a6bac6"/><stop offset=".96" stop-color="#829ca9"/><stop offset="1" stop-color="#a0b7c1"/>
+    </linearGradient>
+    <linearGradient id="pearl" x1="0" y1=".5" x2="1" y2=".5">
+      <stop stop-color="#e1eaf0"/><stop offset=".1" stop-color="#fafcfe"/><stop offset=".28" stop-color="#fff"/><stop offset=".58" stop-color="#f6fafc"/>
+      <stop offset=".77" stop-color="#e6eef3"/><stop offset=".95" stop-color="#c4d3dd"/><stop offset="1" stop-color="#b7cad6"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1=".15" x2="1" y2=".18">
+      <stop stop-color="#39737a"/><stop offset=".19" stop-color="#6ac4bc"/><stop offset=".52" stop-color="#007e73"/><stop offset=".9" stop-color="#035c5a"/><stop offset="1" stop-color="#397278"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1=".2" y1="0" x2=".62" y2="1">
+      <stop stop-color="#6c8793"/><stop offset=".36" stop-color="#a6bac5"/><stop offset=".87" stop-color="#d5e2e7"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="screen" x1=".32" y1="0" x2=".62" y2="1">
+      <stop stop-color="#243e46"/><stop offset=".2" stop-color="#405b62"/><stop offset=".7" stop-color="#627c83"/><stop offset="1" stop-color="#425d65"/>
+    </linearGradient>
+    <radialGradient id="key" cx=".25" cy=".18" r=".88">
+      <stop stop-color="#32a89c"/><stop offset=".47" stop-color="#008a7c"/><stop offset=".8" stop-color="#007e73"/><stop offset="1" stop-color="#005e58"/>
+    </radialGradient>
+    <radialGradient id="lens" cx=".34" cy=".37" r=".6">
+      <stop stop-color="#689399"/><stop offset=".4" stop-color="#345962"/><stop offset=".8" stop-color="#1c3c43"/><stop offset="1" stop-color="#162e37"/>
+    </radialGradient>
+    <filter id="float" x="-.5" y="-.2" width="2" height="1.4"><feGaussianBlur stdDeviation="5.1"/></filter>
+    <filter id="contact" x="-.5" y="-.15" width="2" height="1.3"><feGaussianBlur stdDeviation="2.55"/></filter>
+  </defs>
+  <g transform="translate(110 89) rotate(49)">
+    <use xlink:href="#grip" transform="translate(7 3) scale(1 .972)" fill="#305960" opacity=".18" filter="url(#float)"/>
+    <use xlink:href="#grip" transform="translate(4 1) scale(.98 .982)" fill="#325b60" opacity=".28" filter="url(#contact)"/>
+    <path d="M-16-73-14-97C-13-102-9-105 1-105S17-102 18-97L21-73Z" fill="url(#side)" stroke="#89a0ae" stroke-width=".95"/>
+    <path d="M-14-95C-10-90 12-90 18-95L18.4-91C12-85-10-85-14.4-91Z" fill="url(#band)"/>
+    <ellipse cx="2" cy="-99" rx="15.6" ry="6.65" fill="#eff6f8" stroke="#a7bbc4" stroke-width="1"/>
+    <ellipse cx="2" cy="-99" rx="11" ry="4.66" fill="#93a9b6"/>
+    <ellipse cx="2" cy="-98.5" rx="9.1" ry="3.85" fill="url(#lens)"/>
+    <ellipse cx="-.4" cy="-99.5" rx="2.7" ry=".82" fill="#9ed6db" opacity=".72"/>
+    <path d="M-26-70V-81C-26-87-16-90 0-90C16-90 28-86 28-79L29-69Z" fill="url(#side)" stroke="#91a9b5" stroke-width=".85"/>
+    <path d="M-26-81C-25-73 22-72 28-79L28-75C22-67-24-68-26-77Z" fill="url(#band)"/>
+    <use xlink:href="#grip" fill="url(#side)" stroke="#809aa8" stroke-width="1.1"/>
+    <path d="M11-84C26-82 31-75 32-65L32-31C32-10 24 6 23 26L21 86C21 97 16 102 9 104" fill="none" stroke="#d9e8ed" stroke-width=".9" opacity=".78"/>
+    <path d="M-30-68C-30-75-20-82-7-82C13-82 28-74 28-56L28-29C28-8 20 4 20 27L18.4 89C18 100 8 106-3 106" fill="none" stroke="#7592a1" stroke-width=".95" opacity=".75"/>
+    <use xlink:href="#front" fill="url(#pearl)" stroke="#cedce3" stroke-width=".85"/>
+    <path d="M-30-48C-30-66-23-74-9-75C5-76 17-71 20-64M-30-41V-32C-30-10-21 6-21 27L-20 87Q-20 98-11 100" stroke="#fff" stroke-width="1.65" stroke-linecap="round" fill="none"/>
+    <path d="M-20 34C-16 38 7 39 16.5 34" stroke="#acbec7" fill="none" stroke-width=".9"/>
+    <path d="M-20 35.2C-16 39.2 7 40.2 16.5 35.2" stroke="#fff" fill="none" stroke-width="1"/>
+    <path d="M-17.3-63Q-6-66 8.6-62.4Q17.4-60.8 17.4-51.6L16-24.8Q15.3-16.4 8-15.2Q-5.6-12.8-18.3-16.2Q-25.4-18.2-25.7-25.7L-26.2-53.5Q-26.4-61.5-17.3-63Z" fill="url(#bezel)" stroke="#afc1cc" stroke-width="1"/>
+    <g transform="translate(-4.6 -39.2) rotate(2)">
+      <rect x="-19.7" y="-22.4" width="39.4" height="44.8" rx="8.7" fill="#203b44"/>
+      <rect x="-17.8" y="-20.3" width="35.6" height="40.6" rx="7.1" fill="url(#screen)" stroke="#112f3a" stroke-width=".6"/>
+      <path d="M-17.5 5.2V-13.4Q-17.5-20-10.6-20H9.9Q14.9-20 16.5-16.5Z" fill="#c8e6e8" opacity=".14"/>
+      <path d="M-17-12.6Q-17-19.3-10-19.3H9.9" stroke="#bdd3d7" stroke-opacity=".5" stroke-width=".85" fill="none"/>
+      <path d="M-12.4 20Q12.7 21.7 15 18.6" stroke="#8aa6ad" stroke-width=".8" opacity=".5" fill="none"/>
+    </g>
+    <g transform="translate(-4.4 5.8)">
+      <ellipse cy="1.4" rx="13.3" ry="14.4" fill="#fff"/>
+      <ellipse rx="13.2" ry="14.4" fill="url(#bezel)" stroke="#a5bac6" stroke-width=".65"/>
+      <ellipse cy=".5" rx="11.2" ry="12.5" fill="#075555"/>
+      <ellipse cx="-.65" cy="-.9" rx="10.75" ry="12" fill="url(#key)"/>
+      <path d="M-10-4.4C-8.8-9.4-5.6-12.5.1-12" stroke="#8fd2c7" fill="none" stroke-width=".94" stroke-linecap="round"/>
+      <ellipse cx="-.65" cy="-1.1" rx="7.55" ry="8.45" fill="none" stroke="#007168" stroke-width=".64" opacity=".7"/>
+    </g>
+    <g transform="translate(-4 27)">
+      <rect x="-6.4" y="-3.6" width="12.8" height="7.2" rx="3.6" fill="url(#bezel)" stroke="#a3bac6" stroke-width=".7"/>
+      <rect x="-5.6" y="-3" width="10.9" height="5" rx="2.5" fill="url(#pearl)"/>
+    </g>
+    <g stroke-linecap="round" fill="none">
+      <path d="m-9 82 10 .5m-10 3 10 .5m-10 3 10 .5" stroke="#c1d0d9" stroke-width="1.4"/>
+      <path d="m-9 82.8 10 .5m-10 3 10 .5m-10 3 10 .5" stroke="#fff" stroke-width="1.2"/>
+    </g>
+  </g>
+</svg>
