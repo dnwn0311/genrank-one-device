@@ -19,6 +19,7 @@ import webbrowser
 from data_service import refresh, DataError
 from discovery import Discovery
 from first_page import first_page, SITE
+import plates
 
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "data" / "latest.json"
@@ -39,10 +40,14 @@ CONTENT = {
 }
 TYPES = {".mjs": "text/javascript; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2",
-         ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+         ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+         ".ico": "image/x-icon", ".json": "application/json; charset=utf-8",
+         ".webmanifest": "application/manifest+json; charset=utf-8"}
 LICENSES = {"/licenses/pretendard.txt", "/licenses/lucide.txt"}
-STATIC_PATH = re.compile(r"/static/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9._-]*")
+STATIC_PATH = re.compile(r"/static/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9._-]*|/site\.webmanifest")
 HEAD = Template((HERE/"index.html").read_text(encoding="utf-8")) if (HERE/"index.html").exists() else None
+PAGE = Template((HERE / "page.html").read_text(encoding="utf-8"))
+PLATES = plates.load(HERE / "data")
 
 def iso():
     return datetime.now(timezone.utc).isoformat()
@@ -124,7 +129,7 @@ class Store:
                 self.latest, self.checked = record["snapshot"], record["checked"]
             except (OSError, KeyError, ValueError, TypeError, RecursionError, OverflowError):
                 self.note = "저장본을 읽지 못해 검증한 4주 자료를 표시합니다."
-    def sync(self, force=False):
+    def sync(self, force=False, pause=0):
         if not self.key:
             raise DataError("저장된 API 자료를 보고 있습니다. 최신 자료를 받으려면 서버에 키를 설정해 주세요.")
         if not self.lock.acquire(False):
@@ -134,7 +139,7 @@ class Store:
             if wait > 0:
                 raise DataError(f"{int(wait)+1}초 뒤에 다시 확인해 주세요.",retry_after=int(wait)+1)
             self.retry = time.monotonic() + 60
-            value = refresh(self.key, self.latest, force=force)
+            value = refresh(self.key, self.latest, force=force, pause=pause)
             if value["weeks"][-1] < self.latest["weeks"][-1]:
                 raise DataError("완료된 측정 주가 저장본보다 이전입니다. 기존 자료를 유지합니다.")
             updated = value is not self.latest
@@ -184,14 +189,16 @@ def pages(snapshot):
         routes["/questions/"+item["slug"]]=(code,item["question"])
         for e in item["entities"]:
             routes["/devices/"+e["id"]]=(code,e["name"])
+    # The licence pages take over the home page.
+    routes.update(dict.fromkeys(plates.routes(PLATES)))
     return routes
 
 
 def sitemap(snapshot, origin):
-    """List only stable data pages, never private state, query variants or API endpoints."""
+    """List the public licence pages. The research workbench stays reachable but is not listed."""
     entries = "".join(
         "<url><loc>" + escape(origin + path) + "</loc></url>"
-        for path in pages(snapshot) if path not in ("/history", "/search")
+        for path in plates.routes(PLATES)
     )
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</urlset>')
@@ -203,7 +210,40 @@ def script_json(value):
             .replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026"))
 
 
+def breadcrumb(trail, origin):
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": position, "name": label, "item": origin + route}
+            for position, (route, label) in enumerate(trail, 1)
+        ],
+    }
+
+
+def render_plates(path, origin):
+    page = plates.body(PLATES, path)
+    if page is None:
+        return None
+    url = origin + path
+    name = f"og-{page['cover']}.png"
+    image = origin + "/static/" + (name if (HERE / "static" / name).exists() else "og-plates.png")
+    schema = {"@context": "https://schema.org", "@type": page["kind"], "url": url, "name": page["title"],
+              "description": page["description"], "inLanguage": "ko-KR", "image": image}
+    if page["sources"]:
+        schema["isBasedOn"] = page["sources"]
+    if page.get("trail"):
+        schema["breadcrumb"] = breadcrumb(page["trail"], origin)
+    return PAGE.substitute(
+        title=escape(page["title"]), description=escape(page["description"]), url=escape(url),
+        cover=escape(image), cover_alt=escape(page["title"]), schema=script_json(schema),
+        genrank=plates.GENRANK + ("c/" + page["category"] if page["category"] else ""),
+        body=page["html"], checked=PLATES["checkedOn"], week=(PLATES["weeks"] or [""])[-1])
+
+
 def render(store, path, origin, frozen=False):
+    page = render_plates(path, origin)
+    if page is not None:
+        return page
     data = DEMO if frozen else store.latest
     route = pages(data).get(path)
     if route is None:
@@ -224,20 +264,15 @@ def render(store, path, origin, frozen=False):
         schema["isBasedOn"] = page["sources"]
         schema["temporalCoverage"] = data["weeks"][0] + "/" + data["weeks"][-1]
     if page["trail"]:
-        schema["breadcrumb"] = {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                {"@type": "ListItem", "position": position, "name": label, "item": origin + route}
-                for position, (route, label) in enumerate(page["trail"], 1)
-            ],
-        }
+        schema["breadcrumb"] = breadcrumb(page["trail"], origin)
     data_obj = {"snapshot":data, "code":code, "meta":CONTENT, "hasKey":bool(store.key),
                 "checked":store.checked, "note":store.note, "frozen":frozen,
                 "hasArchive":store.latest["weeks"]!=DEMO["weeks"],"archiveWeeks":DEMO["weeks"]}
     return HEAD.substitute(
         title=escape(page["title"]), description=escape(page["description"]), url=escape(url),
         cover=escape(image), cover_alt=escape(image_alt), category_slug=page["category_slug"],
-        robots="noindex, nofollow" if path == "/history" else "index, follow",
+        # The licence pages answer the same questions for visitors, so only they are meant for search results.
+        robots="noindex, nofollow" if path == "/history" else "noindex, follow",
         first=page["body"], boot=script_json(data_obj), schema=script_json(schema))
 
 class Handler(BaseHTTPRequestHandler):
@@ -471,7 +506,8 @@ def main():
     store=Store(os.environ.pop("GENRANK_API_KEY","").strip())
     if args.sync_only:
         try:
-            store.sync(force=True)
+            # A basic key allows 10 requests a minute and a new week takes 13.
+            store.sync(pause=6.5)
         except DataError as e:
             raise SystemExit(str(e))
         print("API sync OK",store.latest["weeks"],[len(v["responses"]) for v in store.latest["cases"].values()])

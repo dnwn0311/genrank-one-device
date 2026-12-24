@@ -1,0 +1,14 @@
+{
+  "name": "한 기기, 두 이름",
+  "short_name": "한 기기, 두 이름",
+  "description": "AI가 답한 의료기기 이름을 식약처 허가번호로 다시 세는 사이트",
+  "lang": "ko",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#c9cdc8",
+  "theme_color": "#c9cdc8",
+  "icons": [
+    {"src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

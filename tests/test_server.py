@@ -86,7 +86,7 @@ class HTTPTests(IsolatedStore):
             conn.close()
 
     def test_first_html_uses_actual_counts_before_javascript(self):
-        for route, code, base, union in (("/", "baro", 9, 14), ("/review/hfs", "hfs", 2, 3),
+        for route, code, base, union in (("/review/baro", "baro", 9, 14), ("/review/hfs", "hfs", 2, 3),
                                          ("/review/alcon", "alcon", 1, 2)):
             with self.subTest(route=route):
                 headers, body = self.request(route)
@@ -112,13 +112,36 @@ class HTTPTests(IsolatedStore):
                 self.assertEqual(loaded["snapshot"], server.DEMO)
         self.refresh.assert_not_called()
 
+    def test_licence_pages_describe_themselves_to_search_engines(self):
+        slug = next(iter(server.PLATES["devices"]))
+        for route in ("/", "/about", "/licences/" + slug):
+            with self.subTest(route):
+                page = dict(server.plates.body(server.PLATES, route))
+                for trail, sources in ((None, []), ([("/", "처음"), (route, "이름 </script>")], ["https://example.org/a"])):
+                    page.pop("trail", None)
+                    page.update(sources=sources, **({"trail": trail} if trail else {}))
+                    with patch.object(server.plates, "body", return_value=page):
+                        schema = structured(self.request(route)[1].decode())
+                    self.assertEqual(schema.get("isBasedOn", []), sources)
+                    self.assertEqual("isBasedOn" in schema, bool(sources))
+                    items = schema.get("breadcrumb", {}).get("itemListElement", [])
+                    self.assertEqual([(i["position"], i["name"], i["item"]) for i in items],
+                                     [(n, label, self.origin + path) for n, (path, label) in enumerate(trail or [], 1)])
+
+    def test_manifest_is_served_and_data_files_are_not(self):
+        for method in ("GET", "HEAD"):
+            headers, _ = self.request("/site.webmanifest", method=method)
+            self.assertEqual(headers.get_content_type(), "application/manifest+json")
+        for path in ("/data/licences.json", "/licences.json", "/static/site.webmanifest"):
+            self.request(path, 404)
+
     def test_routes_and_search_metadata(self):
-        public = {"/", "/categories/products-health-monitors", "/categories/products-health-contacts"}
+        public = {"/categories/products-health-monitors", "/categories/products-health-contacts"}
         for code, case in server.DEMO["cases"].items():
             public.update(("/review/" + code, "/questions/" + case["slug"]))
             public.update("/devices/" + entity["id"] for entity in case["entities"])
         titles, descriptions = set(), set()
-        common = {"/": "home", "/history": "home", "/search": "home",
+        common = {"/history": "home", "/search": "home",
                   "/categories/products-health-monitors": "monitors"}
         for route in public | {"/history", "/search"}:
             with self.subTest(route=route):
@@ -142,20 +165,21 @@ class HTTPTests(IsolatedStore):
                         self.assertIn(f'href="{escape(source)}"', first(html))
         xml = ElementTree.fromstring(self.request("/sitemap.xml")[1])
         self.assertEqual({loc.text for loc in xml.findall(".//{*}loc")},
-                         {self.origin + route for route in public})
+                         {self.origin + route for route in server.plates.routes(server.PLATES)})
         self.assertIn(self.origin + "/sitemap.xml", self.request("/robots.txt")[1].decode())
         headers, body = self.request("/static/mark.svg", method="HEAD")
         self.assertEqual(body, b"")
         self.assertEqual(headers.get_content_type(), "image/svg+xml")
         self.assertEqual(int(headers["Content-Length"]), len(self.request("/static/mark.svg")[1]))
 
-    def test_home_links_every_public_route_and_category_lists_its_own_examples(self):
-        home = first(self.request("/")[1].decode())
+    def test_home_links_every_licence_page_and_category_lists_its_own_examples(self):
+        home = self.request("/")[1].decode()
         monitor = first(self.request("/categories/products-health-monitors")[1].decode())
         lenses = first(self.request("/categories/products-health-contacts")[1].decode())
-        for route in server.pages(server.DEMO):
-            if route not in ("/", "/history", "/search"):
+        for route in server.plates.routes(server.PLATES):
+            if route.startswith("/licences/"):
                 self.assertIn(f'href="{route}"', home)
+        self.assertIn('href="/review/baro"', home)
         for name in ("바로잰 Fit", "휴비딕 HFS-1000"):
             self.assertIn(name, monitor)
             self.assertNotIn(name, lenses)
@@ -218,7 +242,9 @@ class HTTPTests(IsolatedStore):
                 self.assertIn('href="https://www.genrank.com/ko-kr/c/products-health-contacts"', html)
                 self.assertIn('href="https://www.genrank.com/ko-kr/q/' + item["slug"] + '"', html)
         self.assertEqual(self.store.discovery.reference_ids[item["slug"]], item["entities"][0]["id"])
-        self.assertIn('href="https://www.genrank.com/ko-kr/c/products-health-monitors"', self.request("/")[1].decode())
+        # Every public page links to the GenRank category it is about.
+        for path, category in (("/licences/23-690", "products-health-monitors"), ("/licences/22-4803", "products-baby-feeding")):
+            self.assertIn(f'href="https://www.genrank.com/ko-kr/c/{category}"', self.request(path)[1].decode())
 
     def test_first_html_recounts_after_an_answer_is_unavailable(self):
         self.store.latest = deepcopy(server.DEMO)
@@ -281,7 +307,7 @@ class HTTPTests(IsolatedStore):
         self.store.key = ""
         result = json.loads(self.request("/api/refresh", 503, "POST", self.headers)[1])
         self.assertIn("error", result)
-        boot = bootstrap(self.request("/")[1].decode())
+        boot = bootstrap(self.request("/review/baro")[1].decode())
         self.assertFalse(boot["hasKey"])
         self.assertEqual(boot["snapshot"], server.DEMO)
         self.refresh.assert_not_called()
@@ -290,7 +316,7 @@ class HTTPTests(IsolatedStore):
         self.store.latest = deepcopy(server.DEMO)
         test_text = "테스트 </script> <b>제목</b> & 안내"
         self.store.latest["cases"]["baro"]["question"] = test_text
-        html = self.request("/")[1].decode()
+        html = self.request("/review/baro")[1].decode()
         self.assertNotIn(test_text, html)
         self.assertIn("&lt;b&gt;제목&lt;/b&gt;", html)
         self.assertEqual(bootstrap(html)["snapshot"]["cases"]["baro"]["question"], test_text)

@@ -69,9 +69,8 @@ class SearchExposureTests(TestCase):
         xml = ElementTree.fromstring(self.request("/sitemap.xml", headers=alias)[1])
         urls = [loc.text for loc in xml.findall(".//{*}loc")]
         self.assertEqual(len(urls), len(set(urls)))
-        self.assertEqual(set(urls), {self.origin + path for path in server.pages(server.DEMO)
-                                     if path not in ("/history", "/search")})
-        images = set()
+        self.assertEqual(set(urls), {self.origin + path for path in server.plates.routes(server.PLATES)})
+        titles, images = set(), set()
         for url in urls:
             with self.subTest(url=url):
                 path = url.removeprefix(self.origin)
@@ -82,25 +81,15 @@ class SearchExposureTests(TestCase):
                 self.assertIn('name="robots" content="index, follow"', html)
                 self.assertIn(f'rel="canonical" href="{url}"', html)
                 self.assertIn(f'property="og:url" content="{url}"', html)
+                self.assertEqual(html.count("<h1>"), 1)
                 data = schema(html)
                 self.assertEqual(data["url"], url)
-                self.assertEqual(data["temporalCoverage"], "2026-11-29/2026-12-20")
                 self.assertIn(f'property="og:title" content="{escape(data["name"])}"', html)
                 self.assertIn(f'property="og:description" content="{escape(data["description"])}"', html)
                 self.assertIn(f'property="og:image" content="{data["image"]}"', html)
+                titles.add(data["name"])
                 images.add(data["image"].removeprefix(self.origin))
-                if path == "/":
-                    continue
-                trail = data["breadcrumb"]["itemListElement"]
-                self.assertEqual(trail[0]["item"], self.origin + "/")
-                self.assertEqual(trail[-1]["item"], url)
-                self.assertIn('aria-current="page">' + escape(trail[-1]["name"]), html)
-                for i, item in enumerate(trail, 1):
-                    self.assertIn(item["item"], urls)
-                    self.assertEqual(item["position"], i)
-                    if item != trail[-1]:
-                        self.assertIn(f'href="{item["item"].removeprefix(self.origin)}"', html)
-        self.assertEqual(len(images), 5)
+        self.assertEqual(len(titles), len(urls))
         for path in images:
             headers, image = self.request(path)
             self.assertEqual(headers.get_content_type(), "image/png")
@@ -136,7 +125,8 @@ class SearchExposureTests(TestCase):
         with patch.object(server, "HERE", self.folder):
             folder = self.folder / "static" / "ui"
             folder.mkdir(parents=True)
-            for extension, mime in (("js", "text/javascript"), ("mjs", "text/javascript"), ("css", "text/css")):
+            for extension, mime in (("js", "text/javascript"), ("mjs", "text/javascript"), ("css", "text/css"),
+                                    ("json", "application/json")):
                 file = folder / ("app.min." + extension)
                 file.write_bytes(b"/* v1 */")
                 url = "/static/ui/" + file.name + "?version=1"

@@ -130,7 +130,7 @@ def first_page(path, code, snapshot, content, frozen):
     if path == "/history":
         heading = "판정 기록"
         desc = "이 브라우저에 저장한 판정, 선택한 측정 주와 근거를 확인하고 CSV로 내보냅니다."
-        sections.append("<p>다른 기기나 브라우저의 기록은 표시되지 않습니다. " + link("/", "판정 작업대") + "</p>")
+        sections.append("<p>다른 기기나 브라우저의 기록은 표시되지 않습니다. " + link("/review/baro", "판정 작업대") + "</p>")
     elif path == "/search":
         heading = "의료기기 검색"
         desc = "제품명이나 모델 번호로 GenRank.com에 등록된 의료기기를 찾고, 같은 질문에 나온 두 이름을 비교하세요."

@@ -1,0 +1,109 @@
+// Overlaying two plates is a real print: CSS multiply blends the two inks where the rows agree.
+const $ = id => document.getElementById(id);
+const say = $('say'), MISSING = '확인하지 못함';
+export const still = matchMedia('(prefers-reduced-motion: reduce)');
+/** The home address without its last slash, also under a base path. */
+export const HOME = document.querySelector('.brand').href.replace(/\/$/, '');
+let quiet;
+
+export function tell(text) {
+  say.textContent = text;
+  clearTimeout(quiet);
+  quiet = setTimeout(() => { say.textContent = ''; }, 3500);
+}
+
+function read(pair) {
+  return [...pair.querySelectorAll('.plate')].map(plate => {
+    const [model, licence, maker, seller] = [...plate.querySelectorAll('dd')].map(dd => dd.textContent);
+    // A tag such as "식약처 목록" can stand before the name.
+    return {name: plate.querySelector('h3').lastChild.textContent, model, licence, maker, seller};
+  });
+}
+
+const known = value => value !== MISSING;
+const label = p => p.name + (known(p.model) && !p.name.includes(p.model) ? `(${p.model})` : '');
+
+function question([a, b], unsure) {
+  if (unsure) return `${label(a)}, ${label(b)} 두 제품이 같은 기기인지 확인하려고 합니다. 이 상품의 식약처 허가번호와 모델명을 알려 주세요.`;
+  if (known(a.licence) && a.licence === b.licence)
+    return `${label(a)}, ${label(b)} 두 제품의 허가번호가 ${a.licence}로 같습니다. 무엇이 다른가요? 함께 쓰는 소모품이나 앱이 있다면 서로 바꿔 쓸 수 있나요? 교환과 사용 문의는 어디로 하면 되나요?`;
+  if (known(a.licence) && known(b.licence))
+    return `${label(a)}, ${label(b)} 두 제품의 허가번호가 ${a.licence}와 ${b.licence}로 다릅니다. 기능과 소모품은 무엇이 다른가요? 지금 파는 상품에는 어느 번호가 적혀 있나요?`;
+  return question([a, b], true);
+}
+
+function message([a, b], unsure, gone = '') {
+  const line = p => `${p.name === p.licence ? '' : `${p.name}: `}${known(p.licence) ? p.licence : '허가번호 확인 필요'}${known(p.model) ? `, 모델명 ${p.model}` : ''}`;
+  const result = !known(a.licence) || !known(b.licence) ? '허가번호를 확인하지 못한 제품이 있습니다.'
+    : unsure ? '같은 제품인지 확인하지 못했습니다.'
+    : a.licence === b.licence ? '허가번호가 같습니다. 성능이나 소모품까지 같다는 뜻은 아닙니다.' : '허가번호가 다릅니다. 따로 허가받은 기기입니다.';
+  return `${line(a)}\n${line(b)}\n${result} ${gone}`.trim();
+}
+
+async function copy(text, done) {
+  try {
+    await navigator.clipboard.writeText(text);
+    tell(done);
+  } catch {
+    prompt('아래 문장을 복사하세요.', text);
+  }
+}
+
+async function send(pair) {
+  const [a, b] = read(pair), text = message([a, b], 'unsure' in pair.dataset, pair.dataset.gone);
+  const url = HOME + (pair.dataset.path || `/?${new URLSearchParams({a: a.name, b: b.name})}#answer`);
+  if (!navigator.share) return copy(`${text}\n${url}`, '보낼 내용과 주소를 복사했습니다.');
+  try { await navigator.share({text, url}); } catch { /* The share sheet was closed. */ }
+}
+
+export function setUp(pair) {
+  const stage = pair.querySelector('.stage'), button = pair.querySelector('[data-overlay]');
+  const top = stage.lastElementChild, handle = top.querySelector('h3');
+  pair.dataset.ready = '';
+  function overlay(on, from = top.getBoundingClientRect()) {
+    stage.classList.toggle('over', on);
+    top.style.translate = '';
+    button.textContent = on ? '명판 떼어 보기' : '명판 겹쳐 보기';
+    const to = top.getBoundingClientRect();
+    if (!still.matches) top.animate([{translate: `${from.left - to.left}px ${from.top - to.top}px`}, {translate: '0 0'}],
+      {duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)'});
+    if (on && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(18);
+  }
+  for (const b of pair.querySelectorAll('button')) b.hidden = false;
+  button.removeAttribute('aria-pressed'); // The words already change with the state.
+  button.addEventListener('click', () => overlay(!stage.classList.contains('over')));
+  pair.querySelector('[data-ask]').addEventListener('click', () =>
+    copy(question(read(pair), 'unsure' in pair.dataset), '복사했습니다. 판매처 문의 칸에 붙여 넣으세요.'));
+  pair.querySelector('[data-send]').addEventListener('click', () => send(pair));
+
+  // Dragging is an extra. The button does the same with a keyboard or a screen reader.
+  let start = null;
+  handle.addEventListener('pointerdown', e => {
+    if (stage.classList.contains('over') || e.button) return;
+    start = {x: e.clientX, y: e.clientY};
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove', e => {
+    if (!start) return;
+    const x = Math.max(-top.offsetLeft, Math.min(0, e.clientX - start.x)), y = Math.max(-top.offsetTop, Math.min(0, e.clientY - start.y));
+    top.style.translate = `${x}px ${y}px`;
+  });
+  const drop = e => {
+    if (!start) return;
+    const moved = start.x - e.clientX + start.y - e.clientY;
+    start = null;
+    overlay(e.type === 'pointerup' && moved > (top.offsetLeft + top.offsetTop) * .4);
+  };
+  handle.addEventListener('pointerup', drop);
+  handle.addEventListener('pointercancel', drop);
+}
+
+const {week} = document.body.dataset;
+// Exported pages cannot refresh themselves, so they say when the weekly job has fallen behind.
+if (document.documentElement.hasAttribute('data-static') && week && Date.now() - Date.parse(week) > 13 * 864e5) {
+  const note = document.createElement('p');
+  note.className = 'ask';
+  note.textContent = `새 측정을 아직 받지 못했습니다. ${week.slice(5).split('-').map(Number).join('월 ')}일 주의 답변입니다.`;
+  document.querySelector('.hero').prepend(note);
+}
+document.querySelectorAll('[data-pair]').forEach(setUp);

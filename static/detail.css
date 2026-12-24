@@ -1,0 +1,35 @@
+/* Licence, answer and about pages. */
+nav{font-size:14px;padding-block:6px 12px}
+.lead{margin-top:10px;font-size:17px;font-weight:650}.lead+.lead{margin-top:4px}
+a.main{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.hero>.main+.acts{grid-template-columns:1fr}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pick label{margin:0;font-size:14px;font-weight:700}
+.pick select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 8px;border:2px solid var(--ink);border-radius:5px;background:var(--label);color:inherit;font:inherit;font-size:16px;text-overflow:ellipsis}
+.asked li,.links li{border-bottom:1px solid var(--deep)}
+.asked li{padding-bottom:12px}.asked li>a{font-weight:750}.asked li>b{display:block;padding-top:12px}.asked li p{margin-top:3px}
+/* Links that stand on their own are at least 44 px high. */
+.links li a,.asked li>a{display:block;padding-block:12px}.asked li>a+p{margin-top:-6px}
+.alone a{display:inline-block;padding-block:12px}
+nav a{display:inline-block;padding:14px 10px;margin:-14px -10px}
+.links ul{margin-top:6px}.links li{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.links li span,.links summary span{flex:none;color:var(--soft);font-size:14px}
+.links summary{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+.links summary h2,.links summary h3{margin-right:auto}
+.links summary::after{content:"펼치기";font-size:13px;font-weight:600}.links details[open]>summary::after{content:"접기"}
+.links details+details{border-top:1px solid var(--deep)}.links summary h3{font-size:16px}
+.pairs{margin-top:14px;display:grid;gap:8px}
+.pairs a{display:grid;gap:2px;min-height:48px;padding:10px 14px;border:2px solid var(--ink);border-radius:5px;background:var(--label);text-decoration:none}
+.pairs a:hover b{text-decoration:underline}.pairs span{font-size:14px;color:var(--soft)}
+.report{margin-top:36px}
+.answer{margin-top:18px}.answer h3{font-size:16px;font-weight:600}.answer h3 b{font-weight:800;margin-right:8px}
+.answer ol{margin-top:6px;background:var(--label);border-radius:5px;padding:2px 12px}
+.answer ol li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;padding:9px 0;border-bottom:1px solid #dadedb;font-size:15px}
+.answer ol li:last-child{border:0}.answer li div{display:grid;gap:3px}
+.answer ol li a{white-space:nowrap;font-size:14px;padding-block:12px;margin-block:-9px}.answer ol li span{color:inherit;font-size:inherit}
+.answer .shared{font-weight:750}.answer ol .shared a{border:2px solid;border-radius:4px;padding:10px 7px;margin-block:0;text-decoration:none}
+.answer ol .unknown{color:var(--soft)}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.number{white-space:nowrap}
+.plain{margin:8px 0 0 18px;list-style:disc}.band>.main:first-child{margin-top:0}
+@media(min-width:760px){a.main{width:max-content}}

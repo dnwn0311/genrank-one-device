@@ -7,6 +7,8 @@ import {postDiscovery,searchPage} from './search.mjs';
 import {summarize, modelName, makeCSV} from './analysis.mjs';
 const $ = id => document.getElementById(id);
 const boot = JSON.parse($('bootstrap').textContent);
+// build.py marks exported pages. They have no server, so nothing may call /api/*.
+const isStatic = document.documentElement.hasAttribute('data-static');
 const onDiscovery = location.pathname==='/search';
 const pairId = new URLSearchParams(location.search).get('pair');
 let found = onDiscovery && pairId && history.state?.candidate?.pair===pairId ? history.state.candidate : null;
@@ -58,12 +60,13 @@ const decisionIcons={same:'GitMerge',different:'Split',hold:'Pause'};
 const idsAll=item.entities.map(e=>e.id);
 const entity=id=>item.entities.find(e=>e.id===id);
 const base=idsAll[0];
-const edition=boot.frozen?'?edition=demo':'';
-const deviceRoute=location.pathname.match(/^\/devices\/([^/]+)$/)?.[1];
+// Exported pages are folders, so their addresses end with a slash.
+const edition=isStatic?'/':boot.frozen?'?edition=demo':'';
+const deviceRoute=decodeURIComponent(location.pathname.split('/devices/')[1]||'').replace('/','');
 const category=meta.category||'products-health-monitors';
 const categoryName=meta.categoryName||'가정용 건강 측정기기';
 const heading=location.pathname.startsWith('/categories/')?categoryName:location.pathname.startsWith('/questions/')?item.question:deviceRoute?entity(deviceRoute)?.name:'동일 기기 판정';
-const routeFor=k=>'/review/'+k+(boot.frozen?'?edition=demo':'');
+const routeFor=k=>'/review/'+k+edition;
 // Ignore damaged or unrelated browser records before building links, totals or forms.
 function validRecord(r){
   try {
@@ -153,10 +156,11 @@ dialog.addEventListener('click',event=>{if(event.target===dialog){
 }});
 function top(){
   $('navReview').classList.toggle('active',!isHistory&&!onDiscovery);
-  $('navSearch').classList.toggle('active',onDiscovery);
+  $('navSearch')?.classList.toggle('active',onDiscovery);
   $('navHistory').classList.toggle('active',isHistory);
   $(isHistory?'navHistory':onDiscovery?'navSearch':'navReview').setAttribute('aria-current','page');
   $('badge').textContent=records.length; $('badge').hidden=!records.length;
+  if(isStatic)return;
   $('syncLabel').textContent=boot.hasKey?'GenRank API':'저장된 데이터';
   $('sync').title='데이터 확인 및 새로고침';
   $('sync').setAttribute('aria-label','GenRank API 데이터 확인 및 새로고침');
@@ -342,7 +346,7 @@ function evidence(s){
  <div class="related"><a href="${found?qurl:'/questions/'+encodeURIComponent(item.slug)+edition}">질문별 보기 ${icon('ArrowRight')}</a><a href="${found?'/search':'/categories/'+category+edition}">${found?'다른 기기 검색':esc(categoryName)} ${icon('ArrowRight')}</a></div></div></section>`;
 }
 function historyView(){
-return `<div class="page-title"><div><h1>판정 기록</h1><p>이 브라우저에 저장한 판정과 당시의 측정 자료를 다시 확인하세요.</p></div><a class="btn primary" href="/">판정 작업대${icon('ArrowRight')}</a></div>
+return `<div class="page-title"><div><h1>판정 기록</h1><p>이 브라우저에 저장한 판정과 당시의 측정 자료를 다시 확인하세요.</p></div><a class="btn primary" href="/review/baro">판정 작업대${icon('ArrowRight')}</a></div>
 <section class="panel history">${records.some(r=>r.ids.length>1)?`<div class="map-bar"><div><h2>연구용 판정 대조표</h2><p>등록명별 원본 ID와 판정에 따른 집계용 ID를 한 파일로 받으세요.</p></div>
  <button class="btn" data-action="mapping">${icon('Download')}대조표 CSV</button></div>`:''}${records.length?records.map(r=>{
  const t=summarize(r.data,r.weeks,r.ids,r.common).total;
@@ -351,7 +355,7 @@ return `<div class="page-title"><div><h1>판정 기록</h1><p>이 브라우저�
  <p class="fine">${timestamp(r.time)} 저장 · ${ext(genrank+'q/'+encodeURIComponent(r.data.slug),'출처: GenRank.com')}</p>
  ${r.note?`<p class="histmemo">${esc(r.note)}</p>`:''}</div>
  <div class="rowtools"><button class="btn" data-action="report" data-val="${r.uid}">${icon('FileText')}보고서 요약</button><button data-action="open-record" data-val="${r.uid}" class="btn">판정 상세</button><button class="btn" data-action="record-csv" data-val="${r.uid}">${icon('Download')}CSV</button></div></article>`;
-}).join(''):`<div class="empty">${icon('ClipboardList')}<h2>아직 저장한 판정이 없습니다</h2><p>기기명을 비교하고 판정을 선택하면 기록이 남습니다.</p><a class="btn primary" href="/">첫 판정 시작</a></div>`}</section>`;
+}).join(''):`<div class="empty">${icon('ClipboardList')}<h2>아직 저장한 판정이 없습니다</h2><p>기기명을 비교하고 판정을 선택하면 기록이 남습니다.</p><a class="btn primary" href="/review/baro">첫 판정 시작</a></div>`}</section>`;
 }
 function render(target){
  top();
@@ -470,7 +474,7 @@ function dates(){
  modal('측정 주 선택',`<p>GenRank.com의 측정 시작일을 기준으로 비교할 주를 선택하세요.</p>
  <div class="options">${weeks.map(w=>`<label><input type="checkbox" name="date" value="${w}" ${ws.includes(w)?'checked':''}>${w.replaceAll('-','.')} 주<span>정상 답변 ${item.responses.filter(r=>r.week===w&&r.status==='ok').length}건</span></label>`).join('')}</div>
  <div class="rowtools"><button class="btn" data-action="all-dates">전체 선택</button><button class="btn primary" data-action="apply-dates">적용</button></div>
- <p id="dateerr" role="alert"></p>${boot.hasArchive?`<a class="external" href="/review/${key}${boot.frozen?'':'?edition=demo'}">${boot.frozen?'최신 데이터로 돌아가기':'2026.12.20 검증 자료 열기'}${icon('ArrowRight')}</a>`:''}`);
+ <p id="dateerr" role="alert"></p>${boot.hasArchive&&!isStatic?`<a class="external" href="/review/${key}${boot.frozen?'':'?edition=demo'}">${boot.frozen?'최신 데이터로 돌아가기':'2026.12.20 검증 자료 열기'}${icon('ArrowRight')}</a>`:''}`);
 }
 function sources(){
  const links=[[qurl,item.question,'질문'],[genrank+'c/'+encodeURIComponent(category),categoryName,'분류'],
@@ -515,8 +519,13 @@ async function refreshNow(){
 }
 
 $('method').onclick=method;
-$('sync').onclick=apiInfo;
-$('help').onclick=()=>modal('판정 작업대 이용 안내',`<h3>1. 제품 이름을 대조하세요</h3><p>‘기기 검색’에서 이름이나 모델 번호를 입력해 후보를 찾습니다. 의료기기 언급을 집계할 때 같은 모델의 표기가 달라 생기는 차이를 검토하는 도구입니다. 판정 작업대에서 바로잰, 휴비딕, 알콘 중 하나를 고르세요. 제품 근거와 등록명 옆 화살표를 눌러 ID와 별칭을 확인하세요.</p><h3>2. 결론을 점검하세요</h3><p>‘결론 점검’에서 한 주 또는 AI 한 곳을 뺐을 때 과반이나 중복 여부가 달라지는지 확인하세요. ‘변경’ 행을 누르면 제외한 답변을 볼 수 있습니다.</p><p>기준 ID는 고정입니다. 비교할 이름을 선택하거나 그래프의 주차를 눌러 어떤 답변이 달라지는지 살펴보세요.</p><h3>3. 판정을 선택하고 내보내세요</h3><p>버튼을 누르는 즉시 이 브라우저에 판정이 저장됩니다. 메모를 추가하거나 범위를 바꾼 뒤에는 판정을 다시 선택하세요. 저장 후 ‘보고서 요약’으로 결론과 출처를 복사하세요. ‘판정 기록’에서는 분석에 쓸 ID 대조표도 받을 수 있습니다.</p><p>개인 정보는 입력하지 마세요. 브라우저 데이터를 지우면 기록도 삭제됩니다.</p><button class="btn full" data-action="method">집계 방법 보기</button>`);
+if(isStatic){
+  $('sync')?.remove();
+  const newest=weeks.at(-1);
+  if(Date.now()-Date.parse(newest)>13*86400000)
+    root.insertAdjacentHTML('beforebegin',`<div class="wrap" style="margin-top:16px"><p class="notice">${icon('Info')}${newest.replaceAll('-','.')} 시작 주의 자료입니다. 그 뒤에 측정한 주는 아직 반영되지 않았습니다.</p></div>`);
+}else $('sync').onclick=apiInfo;
+$('help').onclick=()=>modal('판정 작업대 이용 안내',`<h3>1. 제품 이름을 대조하세요</h3><p>${isStatic?'':'‘기기 검색’에서 이름이나 모델 번호를 입력해 후보를 찾습니다. '}의료기기 언급을 집계할 때 같은 모델의 표기가 달라 생기는 차이를 검토하는 도구입니다. 판정 작업대에서 바로잰, 휴비딕, 알콘 중 하나를 고르세요. 제품 근거와 등록명 옆 화살표를 눌러 ID와 별칭을 확인하세요.</p><h3>2. 결론을 점검하세요</h3><p>‘결론 점검’에서 한 주 또는 AI 한 곳을 뺐을 때 과반이나 중복 여부가 달라지는지 확인하세요. ‘변경’ 행을 누르면 제외한 답변을 볼 수 있습니다.</p><p>기준 ID는 고정입니다. 비교할 이름을 선택하거나 그래프의 주차를 눌러 어떤 답변이 달라지는지 살펴보세요.</p><h3>3. 판정을 선택하고 내보내세요</h3><p>버튼을 누르는 즉시 이 브라우저에 판정이 저장됩니다. 메모를 추가하거나 범위를 바꾼 뒤에는 판정을 다시 선택하세요. 저장 후 ‘보고서 요약’으로 결론과 출처를 복사하세요. ‘판정 기록’에서는 분석에 쓸 ID 대조표도 받을 수 있습니다.</p><p>개인 정보는 입력하지 마세요. 브라우저 데이터를 지우면 기록도 삭제됩니다.</p><button class="btn full" data-action="method">집계 방법 보기</button>`);
 root.addEventListener('input',e=>{
  if(e.target.id!=='memo')return;
  note=e.target.value;

@@ -1,0 +1,5648 @@
+{
+ "checkedOn": "2026-12-24",
+ "devices": [
+  {
+   "slug": "23-690",
+   "licence": "제허 23-690호",
+   "kind": "연속혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose-2",
+    "health-monitors-best-glucose"
+   ],
+   "maker": "아이센스",
+   "company": "(주)아이센스송도공장",
+   "plates": [
+    {
+     "name": "케어센스 에어",
+     "model": "CGM-ST-002",
+     "seller": "아이센스",
+     "match": [
+      "케어센스 에어",
+      "케어센스 Air",
+      "CareSens Air",
+      "아이센스 케어센스 에어"
+     ],
+     "sources": [
+      {
+       "title": "앱스토어 의료기기 정보",
+       "url": "https://apps.apple.com/kr/app/id1605701892"
+      },
+      {
+       "title": "케어센스 에어 제품 페이지",
+       "url": "https://caresensair.com/ko_KR/content/product_01/"
+      }
+     ]
+    },
+    {
+     "name": "바로잰 Fit",
+     "model": "CGM-ST-003",
+     "seller": "한독",
+     "match": [
+      "바로잰 Fit",
+      "바로잰 핏",
+      "한독 바로잰 Fit",
+      "한독 바로잰 핏",
+      "Barozen Fit",
+      "바로잰 핏 (Fit)"
+     ],
+     "sources": [
+      {
+       "title": "앱스토어 의료기기 정보",
+       "url": "https://apps.apple.com/kr/app/id6479621095"
+      },
+      {
+       "title": "한독 제품 정보",
+       "url": "https://www.handok.co.kr/product/detail?idx=244"
+      }
+     ]
+    }
+   ],
+   "note": "앱과 상담 창구가 다릅니다. 케어센스 에어는 케어센스 에어 앱과 080-910-0900, 바로잰 Fit은 바로잰 Fit 앱과 080-850-5001을 씁니다. 센서를 다른 쪽 앱에 연결할 수 있다는 안내는 찾지 못했습니다. 식약처 목록에는 이 번호에 CGM-ST-012와 CGM-ST-013도 있습니다. 두 모델이 어느 이름으로 팔리는지는 확인하지 못했습니다."
+  },
+  {
+   "slug": "23-397",
+   "licence": "수허 23-397호",
+   "kind": "연속혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose-2",
+    "health-monitors-best-glucose"
+   ],
+   "maker": "Sanmina (애보트 위탁)",
+   "company": "한국애보트(유)",
+   "plates": [
+    {
+     "name": "프리스타일 리브레 2",
+     "model": "FreeStyle Libre 2",
+     "seller": "한국애보트",
+     "match": [
+      "프리스타일 리브레 2",
+      "FreeStyle Libre 2",
+      "애보트 프리스타일 리브레 2",
+      "리브레 2"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "1세대 프리스타일 리브레는 다른 허가(수허 18-325호)입니다. 상품명에 숫자 2가 있는지 확인하세요."
+  },
+  {
+   "slug": "26-289",
+   "licence": "수허 26-289호",
+   "kind": "연속혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose-2"
+   ],
+   "maker": "Abbott Ireland",
+   "company": "한국애보트(유)",
+   "plates": [
+    {
+     "name": "프리스타일 리브레 3",
+     "model": "FreeStyle Libre 3",
+     "seller": "한국애보트",
+     "match": [
+      "프리스타일 리브레 3",
+      "FreeStyle Libre 3",
+      "애보트 프리스타일 리브레 3",
+      "애보트 리브레 3",
+      "리브레 3"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "2026년 11월 24일에 허가됐습니다. 국내 출시 안내는 찾지 못했습니다."
+  },
+  {
+   "slug": "23-325",
+   "licence": "수허 23-325호",
+   "kind": "연속혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose-2",
+    "health-monitors-best-glucose"
+   ],
+   "maker": "Dexcom",
+   "company": "(주)사이넥스",
+   "plates": [
+    {
+     "name": "Dexcom G7",
+     "model": "Dexcom G7",
+     "seller": "휴온스 (수입 사이넥스)",
+     "match": [
+      "Dexcom G7",
+      "덱스콤 G7"
+     ],
+     "sources": [
+      {
+       "title": "앱스토어 의료기기 정보",
+       "url": "https://apps.apple.com/kr/app/id1569432518"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "26-55",
+   "licence": "수허 26-55호",
+   "kind": "연속혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose-2"
+   ],
+   "maker": "Microtech Medical",
+   "company": "에이치엘비라이프케어(주)",
+   "plates": [
+    {
+     "name": "HLB 피코링",
+     "model": "GX-01S",
+     "seller": "HLB라이프케어",
+     "match": [
+      "HLB 피코링",
+      "피코링"
+     ],
+     "sources": [
+      {
+       "title": "HLB 피코링 허가 기사",
+       "url": "https://www.news1.kr/bio/healthcare/6099468"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "20-35",
+   "licence": "수허 20-35호",
+   "kind": "연속혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose-2"
+   ],
+   "maker": "Dexcom",
+   "company": "(주)사이넥스",
+   "plates": [
+    {
+     "name": "Dexcom G6",
+     "model": "Dexcom G6",
+     "seller": "사이넥스",
+     "match": [
+      "Dexcom G6",
+      "덱스콤 G6"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "G7은 수허 23-325호로 번호가 다릅니다."
+  },
+  {
+   "slug": "22-266",
+   "licence": "수허 22-266호",
+   "kind": "연속혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose-2"
+   ],
+   "maker": "Medtronic",
+   "company": "메드트로닉코리아(유)",
+   "plates": [
+    {
+     "name": "메드트로닉 가디언 4",
+     "model": "Guardian 4 Standalone System",
+     "seller": "메드트로닉코리아",
+     "match": [
+      "가디언4",
+      "메드트로닉 가디언 4",
+      "Medtronic Guardian 4"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "13-1122",
+   "licence": "체외 제허 13-1122호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "아이센스",
+   "company": "(주)아이센스 송도2공장",
+   "plates": [
+    {
+     "name": "케어센스 N",
+     "model": "GM505PAD",
+     "seller": "아이센스",
+     "match": [
+      "케어센스 N",
+      "아이센스 케어센스 N",
+      "CareSens N",
+      "케어센스N 풀세트"
+     ],
+     "sources": [
+      {
+       "title": "제조사 설명서",
+       "url": "https://www.caresens.co.kr/bbs/download.php?bo_table=manual&wr_id=13&no=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "15-1518",
+   "licence": "체외 제허 15-1518호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "아이센스",
+   "company": "(주)아이센스 송도2공장",
+   "plates": [
+    {
+     "name": "케어센스 N 프리미어",
+     "model": null,
+     "seller": "아이센스",
+     "match": [
+      "케어센스 N 프리미어",
+      "아이센스 케어센스 N 프리미어",
+      "CareSens N Premier",
+      "케어센스 N Premier",
+      "아이센스 케어센스 N Premier"
+     ],
+     "sources": [
+      {
+       "title": "일반형 설명서",
+       "url": "https://www.caresens.co.kr/bbs/download.php?bo_table=manual&wr_id=8&no=1"
+      }
+     ]
+    },
+    {
+     "name": "케어센스 N 프리미어 블루투스",
+     "model": null,
+     "seller": "아이센스",
+     "match": [
+      "케어센스 N 프리미어 블루투스",
+      "N 프리미어 블루투스",
+      "N Premier 블루투스",
+      "CareSens N Premier Bluetooth"
+     ],
+     "sources": [
+      {
+       "title": "블루투스형 설명서",
+       "url": "https://www.caresens.co.kr/bbs/download.php?bo_table=manual&wr_id=17&no=1"
+      }
+     ]
+    }
+   ],
+   "note": "블루투스형은 휴대폰 앱과 무선으로 연결됩니다. 설명서의 건전지 수명은 일반형 3,000회, 블루투스형 1,000회입니다."
+  },
+  {
+   "slug": "15-1513",
+   "licence": "체외 제허 15-1513호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "아이센스",
+   "company": "(주)아이센스 송도2공장",
+   "plates": [
+    {
+     "name": "케어센스 N Voice",
+     "model": "GM505UAB",
+     "seller": "아이센스",
+     "match": [
+      "케어센스 N Voice",
+      "CareSens N Voice",
+      "케어센스 N 보이스"
+     ],
+     "sources": [
+      {
+       "title": "제조사 설명서",
+       "url": "https://www.caresens.co.kr/bbs/download.php?bo_table=manual&wr_id=10&no=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "15-1623",
+   "licence": "체외 제허 15-1623호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "아이센스",
+   "company": "(주)아이센스 송도2공장",
+   "plates": [
+    {
+     "name": "바로잰 2",
+     "model": "GM01IAC",
+     "seller": "한독",
+     "match": [
+      "바로잰 2",
+      "바로잰 II",
+      "한독 바로잰 2",
+      "한독약품 바로잰 2"
+     ],
+     "sources": [
+      {
+       "title": "대한당뇨병교육간호사회 제품 정보",
+       "url": "https://www.kadne.or.kr/ver2/pages/product_detail.php?pr_id=19"
+      }
+     ]
+    }
+   ],
+   "note": "케어센스 N 프리미어와 만든 곳은 같지만 허가번호가 다릅니다. 설명서가 정한 검사지도 서로 다릅니다."
+  },
+  {
+   "slug": "25-541",
+   "licence": "체외 제허 25-541호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "녹십자메디스",
+   "company": "(주)녹십자엠에스",
+   "plates": [
+    {
+     "name": "지씨핏",
+     "model": "GGP-100",
+     "seller": "GC녹십자엠에스",
+     "match": [
+      "지씨핏",
+      "녹십자MS 지씨핏",
+      "GC Fit"
+     ],
+     "sources": []
+    },
+    {
+     "name": "네오첵 혈당케어",
+     "model": null,
+     "seller": "GC녹십자엠에스",
+     "match": [
+      "네오첵 혈당케어"
+     ],
+     "sources": []
+    },
+    {
+     "name": "GC Fit Pro",
+     "model": null,
+     "seller": "GC녹십자엠에스",
+     "match": [
+      "GC Fit Pro"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "식약처 목록이 이 허가에 제품명 8개를 함께 적고 있습니다. 이름별 모델명은 상자에서 확인하세요."
+  },
+  {
+   "slug": "12-222",
+   "licence": "체외 제허 12-222호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "녹십자메디스",
+   "company": "(주)녹십자메디스",
+   "plates": [
+    {
+     "name": "그린닥터",
+     "model": "G 400",
+     "seller": "GC녹십자엠에스",
+     "match": [
+      "그린닥터",
+      "녹십자 그린닥터",
+      "그린닥터 혈당측정기"
+     ],
+     "sources": []
+    },
+    {
+     "name": "GCFiT 그립",
+     "model": null,
+     "seller": "GC녹십자엠에스",
+     "match": [
+      "GCFiT 그립",
+      "지씨핏 그립"
+     ],
+     "sources": []
+    },
+    {
+     "name": "국민첵",
+     "model": "G 400",
+     "seller": null,
+     "match": [
+      "국민첵"
+     ],
+     "sources": []
+    },
+    {
+     "name": "글루코케어",
+     "model": "G 400",
+     "seller": null,
+     "match": [
+      "글루코케어"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "식약처 목록에서 G 400 하나에 그린닥터, 국민첵, 글루코케어 등 여러 이름이 붙어 있습니다."
+  },
+  {
+   "slug": "14-834",
+   "licence": "체외 제허 14-834호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "젠바디",
+   "company": "(주)젠바디",
+   "plates": [
+    {
+     "name": "지메이트 오리진",
+     "model": "PG-310",
+     "seller": "젠바디",
+     "match": [
+      "지메이트 오리진",
+      "Gmate Origin"
+     ],
+     "sources": []
+    },
+    {
+     "name": "트러스트체크 AKG1640",
+     "model": null,
+     "seller": null,
+     "match": [
+      "트러스트체크 AKG1640"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "19-163",
+   "licence": "체외 수허 19-163호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "Ascensia Diabetes Care (위탁)",
+   "company": "동국생명과학 주식회사",
+   "plates": [
+    {
+     "name": "컨투어 플러스 원",
+     "model": "Contour Plus ONE",
+     "seller": "동국생명과학",
+     "match": [
+      "컨투어 플러스 원",
+      "바이엘 컨투어 플러스 원",
+      "Contour Plus One",
+      "컨투어플러스원 블루투스 세트",
+      "바이엘/센스코 컨투어 플러스 원"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "18-52",
+   "licence": "체외 수허 18-52호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "Roche Diabetes Care (위탁)",
+   "company": "한국로슈진단(주)",
+   "plates": [
+    {
+     "name": "아큐첵 인스턴트",
+     "model": "Accu-Chek Instant",
+     "seller": "한국로슈진단",
+     "match": [
+      "Accu-Chek Instant",
+      "로슈 아큐첵 인스턴트",
+      "아큐첵 인스턴트"
+     ],
+     "sources": [
+      {
+       "title": "아큐첵 인스턴트 제품 페이지",
+       "url": "https://www.accu-chek.co.kr/products/meters/instant"
+      }
+     ]
+    }
+   ],
+   "note": "끝에 S가 붙은 인스턴트 S는 다른 허가(체외 수허 18-51호)입니다."
+  },
+  {
+   "slug": "18-51",
+   "licence": "체외 수허 18-51호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "Roche Diabetes Care (위탁)",
+   "company": "한국로슈진단(주)",
+   "plates": [
+    {
+     "name": "아큐첵 인스턴트 S",
+     "model": "Accu-Chek Instant S",
+     "seller": "한국로슈진단",
+     "match": [
+      "아큐첵 인스턴트 S",
+      "Accu-Chek Instant S"
+     ],
+     "sources": [
+      {
+       "title": "아큐첵 인스턴트 S 제품 페이지",
+       "url": "https://www.accu-chek.co.kr/products/meters/instant-s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "17-322",
+   "licence": "체외 수허 17-322호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "Roche Diabetes Care (위탁)",
+   "company": "한국로슈진단(주)",
+   "plates": [
+    {
+     "name": "아큐첵 가이드",
+     "model": "Accu-Chek Guide",
+     "seller": "한국로슈진단",
+     "match": [
+      "아큐첵 가이드",
+      "Accu-Chek Guide",
+      "로슈 아큐첵 가이드"
+     ],
+     "sources": [
+      {
+       "title": "아큐첵 가이드 제품 페이지",
+       "url": "https://www.accu-chek.co.kr/products/meters/guide"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "16-367",
+   "licence": "체외 수허 16-367호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "Roche",
+   "company": "한국로슈진단(주)",
+   "plates": [
+    {
+     "name": "아큐첵 액티브",
+     "model": "Accu-Chek Active",
+     "seller": "한국로슈진단",
+     "match": [
+      "아큐첵 액티브",
+      "Accu-Chek Active",
+      "로슈 아큐첵 액티브"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "21-166",
+   "licence": "체외 수허 21-166호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "Roche Diabetes Care (위탁)",
+   "company": "한국로슈진단(주)",
+   "plates": [
+    {
+     "name": "아큐첵 가이드 미",
+     "model": "Accu-Chek Guide Me",
+     "seller": "한국로슈진단",
+     "match": [
+      "아큐첵 가이드 미",
+      "Accu-Chek Guide Me"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "끝에 미가 붙지 않은 아큐첵 가이드는 체외 수허 17-322호입니다."
+  },
+  {
+   "slug": "09-989",
+   "licence": "체외 제허 09-989호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "에스디바이오센서",
+   "company": "에스디바이오센서(주)",
+   "plates": [
+    {
+     "name": "SD 체크골드",
+     "model": "SD CHECK GOLD",
+     "seller": "에스디바이오센서",
+     "match": [
+      "SD 체크골드",
+      "에스디바이오센서 체크골드",
+      "에스디바이오센서 체크골드 가정용 혈당측정기 풀세트",
+      "SD Check Gold"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "체크골드 플러스는 체외 제허 16-844호로 번호가 다릅니다."
+  },
+  {
+   "slug": "09-1068",
+   "licence": "체외 제허 09-1068호",
+   "kind": "혈당측정기",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-glucose"
+   ],
+   "maker": "에스디바이오센서",
+   "company": "에스디바이오센서(주)",
+   "plates": [
+    {
+     "name": "SD 코드프리",
+     "model": "SD CodeFree",
+     "seller": "에스디바이오센서",
+     "match": [
+      "SD 코드프리",
+      "SD CodeFree"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "코드프리 플러스 블루투스는 체외 제허 15-574호로 번호가 다릅니다."
+  },
+  {
+   "slug": "10-213",
+   "licence": "제인 10-213호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "휴비딕",
+   "company": "(주)휴비딕",
+   "plates": [
+    {
+     "name": "휴비딕 FS-300",
+     "model": "FS-300",
+     "seller": "휴비딕",
+     "match": [
+      "휴비딕 FS-300",
+      "FS-300",
+      "휴비딕 써모파인더 FS-300"
+     ],
+     "sources": [
+      {
+       "title": "다나와 FS-300 상품 정보",
+       "url": "https://prod.danawa.com/info/?pcode=1254424"
+      }
+     ]
+    },
+    {
+     "name": "뽀로로 비접촉 체온계",
+     "model": "PS-300",
+     "seller": null,
+     "match": [
+      "뽀로로 비접촉 체온계",
+      "뽀로로 체온계"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "뽀로로 비접촉 체온계라는 이름은 식약처 목록의 이 허가에 함께 적혀 있습니다. PS-300과 짝지은 것은 목록을 보고 판단한 것이라 상자의 모델명으로 확인하세요."
+  },
+  {
+   "slug": "14-360",
+   "licence": "제인 14-360호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "휴비딕",
+   "company": "(주)휴비딕",
+   "plates": [
+    {
+     "name": "휴비딕 HFS-1000",
+     "model": "HFS-1000",
+     "seller": "휴비딕",
+     "match": [
+      "휴비딕 HFS-1000",
+      "HFS-1000",
+      "휴비딕 (HuBDIC) 비접촉 체온계 (HFS-1000)",
+      "휴비딕 써모파인더 플러스 HFS-1000"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "14-2460",
+   "licence": "수인 14-2460호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "KeyTronic",
+   "company": "(주)사이넥스",
+   "plates": [
+    {
+     "name": "브라운 IRT6520",
+     "model": "IRT6520",
+     "seller": "사이넥스 (수입)",
+     "match": [
+      "브라운 IRT6520",
+      "IRT-6520",
+      "브라운 써모스캔7 IRT6520"
+     ],
+     "sources": [
+      {
+       "title": "IRT6520 제품 페이지",
+       "url": "https://kr.braunhealthcare.com/product/thermoscan-7-irt6520/"
+      }
+     ]
+    },
+    {
+     "name": "브라운 IRT6525KO",
+     "model": "IRT6525KO",
+     "seller": "사이넥스 (수입)",
+     "match": [
+      "브라운 IRT6525KO",
+      "브라운 써모스캔 IRT6525KO",
+      "브라운 IRT6525"
+     ],
+     "sources": [
+      {
+       "title": "IRT6525KO 제품 페이지",
+       "url": "https://kr.braunhealthcare.com/product/thermoscan-7-plus-irt6525ko/"
+      }
+     ]
+    },
+    {
+     "name": "브라운 IRT6030",
+     "model": "IRT6030",
+     "seller": "사이넥스 (수입)",
+     "match": [
+      "브라운 귀체온계 IRT-6030",
+      "IRT-6030",
+      "브라운 IRT6030"
+     ],
+     "sources": [
+      {
+       "title": "IRT6030 제품 페이지",
+       "url": "https://kr.braunhealthcare.com/product/thermoscan-5-irt6030/"
+      }
+     ]
+    }
+   ],
+   "note": "한 허가에 모델이 여러 개인 경우입니다. 브라운 설명에 따르면 IRT6520과 IRT6525KO에는 나이별 발열 표시가 있고 IRT6030에는 없습니다."
+  },
+  {
+   "slug": "17-4499",
+   "licence": "수인 17-4499호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "KeyTronic",
+   "company": "(주)사이넥스",
+   "plates": [
+    {
+     "name": "브라운 IRT6510",
+     "model": "IRT6510",
+     "seller": "사이넥스 (수입)",
+     "match": [
+      "IRT-6510",
+      "브라운 IRT6510"
+     ],
+     "sources": [
+      {
+       "title": "IRT6510 제품 페이지",
+       "url": "https://kr.braunhealthcare.com/product/thermoscan-irt6510/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "19-4340",
+   "licence": "수인 19-4340호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "Avita (Wujiang)",
+   "company": "(주)사이넥스",
+   "plates": [
+    {
+     "name": "브라운 BNT400",
+     "model": "BNT400",
+     "seller": "사이넥스 (수입)",
+     "match": [
+      "브라운 BNT400",
+      "BNT400",
+      "브라운 비접촉식 체온계 BNT400"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "20-4630",
+   "licence": "제인 20-4630호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "이즈프로브",
+   "company": "(주)이즈프로브",
+   "plates": [
+    {
+     "name": "붐케어 BC-05",
+     "model": "BC-05",
+     "seller": "이즈프로브",
+     "match": [
+      "붐케어 BC-05",
+      "붐케어 귀 적외선 체온계 BC-05",
+      "BC-05"
+     ],
+     "sources": []
+    },
+    {
+     "name": "하티브 TP50T",
+     "model": "HATIV TP50T",
+     "seller": "뷰노",
+     "match": [
+      "하티브 TP50T",
+      "HATIV TP50T",
+      "뷰노 하티브 TP50T",
+      "TP50T",
+      "하티브 귀체온계 TP50T"
+     ],
+     "sources": [
+      {
+       "title": "뷰노 하티브 기사",
+       "url": "https://medigatenews.com/news/1882547035"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "13-644",
+   "licence": "수인 13-644호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "Kunshan Radiant",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 MC-523",
+     "model": "MC-523",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 MC-523",
+      "오므론 귀적외선 체온계 MC-523",
+      "MC-523"
+     ],
+     "sources": [
+      {
+       "title": "한국오므론 제품 페이지",
+       "url": "https://www.omron-healthcare.co.kr/products/thermometers/view?prductSq=31"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "26-4414",
+   "licence": "수인 26-4414호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "AViTA",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 MC-E530",
+     "model": "MC-E530",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 MC-E530",
+      "MC-E530"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "22-4259",
+   "licence": "제인 22-4259호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "오큘러스",
+   "company": "(주)휴비딕",
+   "plates": [
+    {
+     "name": "휴비딕 HET-3000",
+     "model": "HET-3000",
+     "seller": "휴비딕",
+     "match": [
+      "휴비딕 써모파인더 E3 (HET-3000)",
+      "휴비딕 HET-3000",
+      "HET-3000"
+     ],
+     "sources": []
+    },
+    {
+     "name": "휴비딕 HET-3100",
+     "model": "HET-3100",
+     "seller": "휴비딕",
+     "match": [
+      "휴비딕 HET-3100",
+      "HET-3100"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "22-4504",
+   "licence": "수인 22-4504호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "Jiangsu Yuyue",
+   "company": "(주)녹십자엠에스",
+   "plates": [
+    {
+     "name": "녹십자 YHT-101",
+     "model": "YHT101",
+     "seller": "녹십자엠에스",
+     "match": [
+      "녹십자 YHT-101",
+      "YHT-101"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "21-4079",
+   "licence": "수인 21-4079호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "Shenzhen Pango",
+   "company": "주식회사닥터웰",
+   "plates": [
+    {
+     "name": "닥터웰 DR-365",
+     "model": "DR-365",
+     "seller": "닥터웰",
+     "match": [
+      "닥터웰 DR-365",
+      "DR-365"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "17-4396",
+   "licence": "제인 17-4396호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "이즈프로브",
+   "company": "(주)이즈프로브",
+   "plates": [
+    {
+     "name": "붐케어 BC-03",
+     "model": "BC-03",
+     "seller": "이즈프로브",
+     "match": [
+      "붐케어 BC-03",
+      "BC-03",
+      "붐케어 비접촉 체온계"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "귀에 넣어 재는 붐케어 BC-05는 제인 20-4630호입니다."
+  },
+  {
+   "slug": "06-159",
+   "licence": "수인 06-159호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "AVITA",
+   "company": "(주)녹십자엠에스",
+   "plates": [
+    {
+     "name": "녹십자 TS-7",
+     "model": "TS7",
+     "seller": "녹십자엠에스",
+     "match": [
+      "녹십자 TS-7",
+      "GC녹십자MS 귀 체온계 TS-7"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "식약처 목록에 이 허가는 2025년 12월 23일 취하로 적혀 있습니다. 지금 파는 상품이라면 상자에 적힌 번호를 확인하세요.",
+   "ended": "2025년 12월 23일"
+  },
+  {
+   "slug": "11-214",
+   "licence": "제인 11-214호",
+   "kind": "체온계",
+   "category": "products-health-monitors",
+   "questions": [
+    "health-monitors-best-thermometer"
+   ],
+   "maker": "오큘러스",
+   "company": "(주)휴비딕",
+   "plates": [
+    {
+     "name": "휴비딕 HFS-900",
+     "model": "HFS-900",
+     "seller": "휴비딕",
+     "match": [
+      "휴비딕 HFS-900",
+      "HFS-900"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "이름이 비슷한 HFS-1000은 제인 14-360호로 번호가 다릅니다."
+  },
+  {
+   "slug": "14-897",
+   "licence": "수인 14-897호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Omron 베트남 공장",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 HEM-7121",
+     "model": "HEM-7121",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 HEM-7121",
+      "HEM-7121",
+      "Omron HEM-7121"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "식약처 목록에 이 허가는 2023년 6월 20일 취하로 적혀 있습니다. 지금 파는 상품이라면 상자의 모델명 끝에 J가 있는지 확인하세요. J가 붙은 HEM-7121J는 수인 22-4114호입니다.",
+   "ended": "2023년 6월 20일"
+  },
+  {
+   "slug": "22-4114",
+   "licence": "수인 22-4114호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Omron 베트남 공장",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 HEM-7121J",
+     "model": "HEM-7121J",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 HEM-7121J",
+      "HEM-7121J",
+      "Omron HEM-7121J"
+     ],
+     "sources": [
+      {
+       "title": "한국오므론 제품 페이지",
+       "url": "https://www.omron-healthcare.co.kr/products/blood-pressure-monitors/view?prductSq=105"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "21-4211",
+   "licence": "수인 21-4211호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Omron 베트남 공장",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 HEM-7156",
+     "model": "HEM-7156",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 HEM-7156",
+      "HEM-7156"
+     ],
+     "sources": [
+      {
+       "title": "한국오므론 제품 페이지",
+       "url": "https://www.omron-healthcare.co.kr/products/blood-pressure-monitors/view?prductSq=92"
+      }
+     ]
+    }
+   ],
+   "note": "끝에 T가 붙은 HEM-7156T는 다른 허가이고 블루투스가 있습니다."
+  },
+  {
+   "slug": "21-4485",
+   "licence": "수인 21-4485호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Omron 베트남 공장",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 HEM-7156T",
+     "model": "HEM-7156T",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 HEM-7156T",
+      "HEM-7156T",
+      "오므론 HEM-7156T 블루투스"
+     ],
+     "sources": [
+      {
+       "title": "한국오므론 제품 페이지",
+       "url": "https://www.omron-healthcare.co.kr/products/blood-pressure-monitors/view?prductSq=101"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "22-4121",
+   "licence": "수인 22-4121호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Omron 베트남 공장",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 HEM-7142T2",
+     "model": "HEM-7142T2",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 HEM-7142T2",
+      "HEM-7142T2",
+      "오므론 HEM-7142T2 (앱 연동 모델)"
+     ],
+     "sources": [
+      {
+       "title": "한국오므론 제품 페이지",
+       "url": "https://www.omron-healthcare.co.kr/products/blood-pressure-monitors/view?prductSq=104"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "25-4759",
+   "licence": "수인 25-4759호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Omron 베트남 공장",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 HEM-7180",
+     "model": "HEM-7180",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 HEM-7180",
+      "오므론 EZ Lite HEM-7180",
+      "오므론 EZ Lite",
+      "HEM-7180"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "16-290",
+   "licence": "수허 16-290호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Grandway Technology",
+   "company": "(주)카스",
+   "plates": [
+    {
+     "name": "카스 MD2540",
+     "model": "MD2540",
+     "seller": "카스",
+     "match": [
+      "카스 MD2540",
+      "MD2540",
+      "카스 자동 전자 혈압계 MD-2540"
+     ],
+     "sources": [
+      {
+       "title": "카스 MD2540 제품 페이지",
+       "url": "https://www.cas.co.kr/integration/read.jsp?no=469"
+      }
+     ]
+    },
+    {
+     "name": "카스 MD2680",
+     "model": "MD2680",
+     "seller": "카스",
+     "match": [
+      "카스 MD2680",
+      "MD2680"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "15-4176",
+   "licence": "제인 15-4176호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "휴비딕",
+   "company": "(주)휴비딕",
+   "plates": [
+    {
+     "name": "휴비딕 HBP-1500",
+     "model": "HBP-1500",
+     "seller": "휴비딕",
+     "match": [
+      "휴비딕 HBP-1500",
+      "휴비딕 HBP-1500NEW",
+      "HBP-1500"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "24-162",
+   "licence": "수인 24-162호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Guangdong Transtek",
+   "company": "(주)태양메디텍",
+   "plates": [
+    {
+     "name": "트랜스텍 TMB-2271",
+     "model": "TMB-2271-BK",
+     "seller": "태양메디텍",
+     "match": [
+      "트랜스텍 TMB-2271",
+      "트랜스텍 블루투스 혈압계 TMB-2271"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "16-4962",
+   "licence": "제인 16-4962호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "인바디",
+   "company": "(주)인바디",
+   "plates": [
+    {
+     "name": "인바디 BP170",
+     "model": "BP170",
+     "seller": "인바디",
+     "match": [
+      "인바디 BP170",
+      "BP170",
+      "인바디 가정용 혈압계 BP170"
+     ],
+     "sources": [
+      {
+       "title": "메디365 상품 정보",
+       "url": "https://m.medi365.co.kr/goods/goods_view.php?goodsNo=7960"
+      }
+     ]
+    },
+    {
+     "name": "바로잰 HBP170",
+     "model": "HBP170",
+     "seller": "한독",
+     "match": [
+      "바로잰 HBP170",
+      "HBP170",
+      "한독 바로잰 HBP170"
+     ],
+     "sources": [
+      {
+       "title": "롯데하이마트 상품 정보",
+       "url": "http://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0003355689"
+      },
+      {
+       "title": "인바디와 한독의 공급 계약 기사",
+       "url": "https://www.etoday.co.kr/news/view/1749220"
+      }
+     ]
+    }
+   ],
+   "note": "바로잰 HBP170의 번호는 판매처 상품정보에서 확인했습니다. 식약처 목록의 모델명에는 HBP170이 따로 적혀 있지 않습니다."
+  },
+  {
+   "slug": "23-4571",
+   "licence": "수인 23-4571호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "A&D Electronics",
+   "company": "한국에이엔디(주)",
+   "plates": [
+    {
+     "name": "한국에이엔디 UA-651PLUS",
+     "model": "UA-651plus",
+     "seller": "한국에이엔디",
+     "match": [
+      "한국에이엔디 UA-651PLUS",
+      "UA-651PLUS",
+      "A&D UA-651PLUS",
+      "에이엔디 가정용 혈압계 UA-651PLUS"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "23-4091",
+   "licence": "수인 23-4091호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "HONSUN",
+   "company": "(주)카스",
+   "plates": [
+    {
+     "name": "카스 LD-562",
+     "model": "LD-562",
+     "seller": "카스",
+     "match": [
+      "카스 LD-562",
+      "LD-562"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "24-49",
+   "licence": "제인 24-49호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "와이투케이",
+   "company": "와이투케이(Y2K)",
+   "plates": [
+    {
+     "name": "엠첵 BMC-30",
+     "model": "BMC-30",
+     "seller": null,
+     "match": [
+      "엠첵 BMC-30",
+      "BMC-30"
+     ],
+     "sources": []
+    },
+    {
+     "name": "마이웰 디지털 혈압계",
+     "model": null,
+     "seller": null,
+     "match": [
+      "마이웰 디지털"
+     ],
+     "sources": []
+    },
+    {
+     "name": "닥터라이프 LED 혈압계",
+     "model": null,
+     "seller": null,
+     "match": [
+      "닥터라이프 LED"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "식약처 목록이 이 허가에 마이웰 디지털, 닥터라이프 LED, M.Chek을 함께 적고 있습니다. 이름별 모델명은 상자에서 확인하세요."
+  },
+  {
+   "slug": "24-345",
+   "licence": "수인 24-345호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Transtek",
+   "company": "(주)아이센스",
+   "plates": [
+    {
+     "name": "케어센스 혈압계 TMB-2288-C",
+     "model": "TMB-2288-C",
+     "seller": "아이센스",
+     "match": [
+      "케어센스 가정용 자동전자혈압계 (TMB-2288-C)",
+      "TMB-2288-C",
+      "케어센스 TMB-2288-C"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "24-207",
+   "licence": "수인 24-207호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Transtek",
+   "company": "(주)셀바스헬스케어",
+   "plates": [
+    {
+     "name": "바로잰 펄스 플러스",
+     "model": "BAROZEN HBP-4100",
+     "seller": null,
+     "match": [
+      "바로잰 펄스 플러스",
+      "HBP-4100"
+     ],
+     "sources": []
+    },
+    {
+     "name": "아큐닉 SHB-4100",
+     "model": "ACCUNIQ SHB-4100",
+     "seller": "셀바스헬스케어",
+     "match": [
+      "아큐닉 SHB-4100",
+      "ACCUNIQ SHB-4100"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "플러스가 붙지 않은 바로잰 펄스는 수인 24-208호입니다."
+  },
+  {
+   "slug": "22-4115",
+   "licence": "수인 22-4115호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Omron 베트남 공장",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 HEM-7140T1",
+     "model": "HEM-7140T1",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 HEM-7140T1",
+      "HEM-7140T1"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "18-4283",
+   "licence": "수인 18-4283호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Omron",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 HEM-7600T",
+     "model": "HEM-7600T",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 HEM-7600T",
+      "HEM-7600T"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "21-4315",
+   "licence": "수인 21-4315호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Omron",
+   "company": "한국오므론헬스케어(주)",
+   "plates": [
+    {
+     "name": "오므론 JPN710T",
+     "model": "JPN710T",
+     "seller": "한국오므론헬스케어",
+     "match": [
+      "오므론 JPN710T",
+      "JPN710T",
+      "팔뚝형 자동전자 혈압계 JPN710T(듀얼뷰)"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "22-108",
+   "licence": "수허 22-108호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Andon",
+   "company": "주식회사 보이러코리아",
+   "plates": [
+    {
+     "name": "보이러 BC28",
+     "model": "BC28",
+     "seller": "보이러코리아",
+     "match": [
+      "보이러 BC28"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "17-4533",
+   "licence": "수인 17-4533호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Jiangsu Yuyue",
+   "company": "메디캣",
+   "plates": [
+    {
+     "name": "녹십자 YE650A",
+     "model": "YE650A",
+     "seller": "메디캣",
+     "match": [
+      "녹십자 YE650A",
+      "YE650A"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "14-2346",
+   "licence": "수인 14-2346호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "GMC",
+   "company": "(주)녹십자엠에스",
+   "plates": [
+    {
+     "name": "녹십자 CF155F",
+     "model": "CF155f",
+     "seller": "녹십자엠에스",
+     "match": [
+      "녹십자 CF155F",
+      "녹십자 GC CF155F",
+      "CF155F"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "11-1080",
+   "licence": "수인 11-1080호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "CITIZEN",
+   "company": "디아센스(주)",
+   "plates": [
+    {
+     "name": "시티즌 CH-456",
+     "model": "CH-456",
+     "seller": "디아센스",
+     "match": [
+      "시티즌 CH-456",
+      "CH-456"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "08-709",
+   "licence": "수인 08-709호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "ONBO",
+   "company": "(주)굿라이프",
+   "plates": [
+    {
+     "name": "마이크로라이프 BP3BM1-3",
+     "model": "BP3BM1-3",
+     "seller": "굿라이프",
+     "match": [
+      "마이크로라이프 BP3BM1-3",
+      "BP3BM1-3"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "21-4070",
+   "licence": "수인 21-4070호",
+   "kind": "혈압계",
+   "category": "products-health-monitors",
+   "questions": [
+    "blood-pressure-monitors-seniors-ko"
+   ],
+   "maker": "Shenzhen Pango",
+   "company": "주식회사닥터웰",
+   "plates": [
+    {
+     "name": "닥터웰 SM-1090",
+     "model": "SM-1090",
+     "seller": "닥터웰",
+     "match": [
+      "닥터웰 SM-1090",
+      "SM-1090"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "24-244",
+   "licence": "수인 24-244호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-best-general-3"
+   ],
+   "maker": "Sivantos",
+   "company": "더블유에스오디올로지코리아 유한회사 오퍼레이션 지점",
+   "plates": [
+    {
+     "name": "시그니아 실크 C&G IX",
+     "model": "Silk C&G 2·3·5·7IX",
+     "seller": "WS오디올로지코리아",
+     "match": [
+      "시그니아 실크 C&G IX",
+      "시그니아 실크 차지앤고 IX",
+      "Signia Silk C&G IX",
+      "Signia Silk Charge&Go IX",
+      "Silk Charge&Go IX"
+     ],
+     "sources": []
+    },
+    {
+     "name": "렉스톤 리치 inoX",
+     "model": "Reach iX-CIC Li 30·40·60·80",
+     "seller": "WS오디올로지코리아",
+     "match": [
+      "렉스톤 리치 inoX",
+      "Rexton Reach inoX"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "시그니아 실크는 등급에 따라 허가번호가 다릅니다. 이 번호는 2, 3, 5, 7IX 등급이고 1IX는 수인 24-549호입니다. 보청기는 청력검사 결과에 맞춰 조절해 쓰는 기기입니다."
+  },
+  {
+   "slug": "25-4017",
+   "licence": "D제인 25-4017호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-best-general-3"
+   ],
+   "maker": "디만트코리아",
+   "company": "디만트코리아(주)",
+   "plates": [
+    {
+     "name": "오티콘 Own SI IIC",
+     "model": "Oticon Own SI IIC",
+     "seller": "디만트코리아",
+     "match": [
+      "오티콘 Own SI IIC",
+      "Own SI IIC",
+      "Oticon Own SI IIC"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "22-19",
+   "licence": "수허 22-19호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-contacts-transactional-general"
+   ],
+   "maker": "CIBA VISION (알콘 위탁)",
+   "company": "한국알콘(주)",
+   "plates": [
+    {
+     "name": "알콘 TOTAL30",
+     "model": "TOTAL30",
+     "seller": "한국알콘",
+     "match": [
+      "알콘 TOTAL30",
+      "Alcon Total30",
+      "알콘 토탈30",
+      "알콘 토탈30 워터렌즈"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2501151715_11000"
+      }
+     ]
+    }
+   ],
+   "note": "식약처 목록의 제품명은 워터렌즈 한달용입니다. 난시용은 수허 22-101호, 다초점용은 수허 24-4호입니다."
+  },
+  {
+   "slug": "13-112",
+   "licence": "수허 13-112호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "CIBA VISION (알콘 위탁)",
+   "company": "한국알콘(주)",
+   "plates": [
+    {
+     "name": "데일리스 토탈원",
+     "model": "Dailies Total1",
+     "seller": "한국알콘",
+     "match": [
+      "데일리스 토탈원",
+      "알콘 데일리스 토탈원",
+      "DAILIES TOTAL1",
+      "알콘 데일리스 토탈원 (Alcon Dailies Total 1)",
+      "토탈원 워터렌즈",
+      "워터렌즈 토탈원",
+      "알콘 토탈원",
+      "알콘 데일리스 토탈원 30P"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2005290927_7743"
+      }
+     ]
+    }
+   ],
+   "note": "난시용은 수허 20-63호, 다초점용은 수허 17-553호로 번호가 다릅니다."
+  },
+  {
+   "slug": "14-2404",
+   "licence": "수허 14-2404호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "CooperVision",
+   "company": "쿠퍼비전코리아(주)",
+   "plates": [
+    {
+     "name": "쿠퍼비전 마이데이",
+     "model": "MYDAY",
+     "seller": "쿠퍼비전코리아",
+     "match": [
+      "쿠퍼비전 마이데이",
+      "마이데이",
+      "쿠퍼비전 마이데이 원데이",
+      "다비치 마이데이 원데이"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2209301453_9335"
+      }
+     ]
+    }
+   ],
+   "note": "난시용은 수허 18-281호, 다초점용은 수허 21-108호, 마이데이 에너지스는 수허 26-314호로 번호가 다릅니다."
+  },
+  {
+   "slug": "16-499",
+   "licence": "수허 16-499호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "Johnson & Johnson",
+   "company": "(주)한국존슨앤드존슨비전",
+   "plates": [
+    {
+     "name": "아큐브 오아시스 원데이",
+     "model": "OASYS with HydraLuxe",
+     "seller": "한국존슨앤드존슨비전",
+     "match": [
+      "아큐브 오아시스 원데이",
+      "ACUVUE OASYS 1-Day with HydraLuxe",
+      "ACUVUE OASYS 1-Day"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "이름이 비슷한 아큐브 오아시스(수허 05-310호)와 오아시스 맥스 원데이(수허 22-253호)는 다른 허가입니다."
+  },
+  {
+   "slug": "20-222",
+   "licence": "수허 20-222호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "Bausch & Lomb",
+   "company": "(주)바슈롬코리아",
+   "plates": [
+    {
+     "name": "바슈롬 울트라 원데이",
+     "model": "kalifilcon A",
+     "seller": "바슈롬코리아",
+     "match": [
+      "바슈롬 울트라 원데이",
+      "바슈롬 울트라 원데이 렌즈"
+     ],
+     "sources": [
+      {
+       "title": "바슈롬코리아 안내",
+       "url": "https://www.bauschlomb.co.kr/notice/?bmode=view&idx=14251869"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "19-346",
+   "licence": "수허 19-346호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "CooperVision",
+   "company": "쿠퍼비전코리아(주)",
+   "plates": [
+    {
+     "name": "쿠퍼비전 클래리티 원데이",
+     "model": "Somofilcon A 1day",
+     "seller": "쿠퍼비전코리아",
+     "match": [
+      "쿠퍼비전 클래리티 원데이",
+      "Clariti 1 Day",
+      "클래리티 원데이"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G1903071649_4412"
+      }
+     ]
+    },
+    {
+     "name": "오렌즈 워터파인",
+     "model": "WATER FINE",
+     "seller": "오렌즈",
+     "match": [
+      "오렌즈 워터파인",
+      "워터파인"
+     ],
+     "sources": [
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20147"
+      }
+     ]
+    }
+   ],
+   "note": "난시용 클래리티는 수허 20-165호입니다. 다비치마켓의 클래리티 90개들이에는 2026년 6월 26일 취하된 수허 15-322호가 적혀 있으니 상자의 번호를 확인하세요."
+  },
+  {
+   "slug": "17-520",
+   "licence": "수허 17-520호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "Johnson & Johnson",
+   "company": "(주)한국존슨앤드존슨비전",
+   "plates": [
+    {
+     "name": "아큐브 오아시스 원데이 난시용",
+     "model": "HydraLuxe for ASTIGMATISM",
+     "seller": "한국존슨앤드존슨비전",
+     "match": [
+      "아큐브 오아시스 원데이 난시용",
+      "Acuvue Oasys 1-Day for Astigmatism"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G1911141711_7057"
+      }
+     ]
+    }
+   ],
+   "note": "난시용이 아닌 아큐브 오아시스 원데이는 수허 16-499호입니다."
+  },
+  {
+   "slug": "22-253",
+   "licence": "수허 22-253호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "Johnson & Johnson",
+   "company": "(주)한국존슨앤드존슨비전",
+   "plates": [
+    {
+     "name": "아큐브 오아시스 맥스 원데이",
+     "model": "ACUVUE OASYS MAX 1-Day",
+     "seller": "한국존슨앤드존슨비전",
+     "match": [
+      "아큐브 오아시스 맥스 원데이",
+      "아큐브 오아시스 MAX 원데이"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2505091133_11322"
+      }
+     ]
+    }
+   ],
+   "note": "원데이가 붙지 않은 오아시스 맥스는 2026년 11월 27일 허가된 수허 26-299호입니다. 난시용은 수허 24-225호, 멀티포컬은 수허 23-190호입니다."
+  },
+  {
+   "slug": "13-584",
+   "licence": "수허 13-584호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "Bausch & Lomb",
+   "company": "(주)바슈롬코리아",
+   "plates": [
+    {
+     "name": "바슈롬 바이오트루 원데이",
+     "model": "nesofilcon A",
+     "seller": "바슈롬코리아",
+     "match": [
+      "바슈롬 바이오트루 원데이",
+      "Biotrue ONEday"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2101271515_8573"
+      }
+     ]
+    }
+   ],
+   "note": "난시용은 수허 16-386호, 다초점용은 수허 16-17호로 번호가 다릅니다."
+  },
+  {
+   "slug": "19-380",
+   "licence": "수허 19-380호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "CIBA VISION (알콘 위탁)",
+   "company": "한국알콘(주)",
+   "plates": [
+    {
+     "name": "알콘 프리시전 원",
+     "model": "Precision1",
+     "seller": "한국알콘",
+     "match": [
+      "알콘 프리시전 원"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2408060940_10871"
+      }
+     ]
+    }
+   ],
+   "note": "난시용은 수허 21-47호이고, 일주일용인 프리시전 7은 수허 25-76호입니다."
+  },
+  {
+   "slug": "08-131",
+   "licence": "수허 08-131호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-contacts-transactional-general"
+   ],
+   "maker": "CooperVision",
+   "company": "쿠퍼비전코리아(주)",
+   "plates": [
+    {
+     "name": "쿠퍼비전 바이오피니티",
+     "model": "Biofinity",
+     "seller": "쿠퍼비전코리아",
+     "match": [
+      "쿠퍼비전 바이오피니티",
+      "바이오피니티"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2205271519_8961"
+      }
+     ]
+    }
+   ],
+   "note": "난시용인 바이오피니티 토릭은 수허 10-1406호입니다."
+  },
+  {
+   "slug": "10-1406",
+   "licence": "수허 10-1406호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-transactional-general"
+   ],
+   "maker": "CooperVision",
+   "company": "쿠퍼비전코리아(주)",
+   "plates": [
+    {
+     "name": "쿠퍼비전 바이오피니티 토릭",
+     "model": "Biofinity Toric",
+     "seller": "쿠퍼비전코리아",
+     "match": [
+      "쿠퍼비전 바이오피니티 토릭",
+      "바이오피니티 토릭"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2205271342_8957"
+      }
+     ]
+    }
+   ],
+   "note": "난시용이 아닌 바이오피니티는 수허 08-131호입니다."
+  },
+  {
+   "slug": "15-1250",
+   "licence": "수허 15-1250호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-contacts-transactional-general"
+   ],
+   "maker": "Bausch & Lomb",
+   "company": "(주)바슈롬코리아",
+   "plates": [
+    {
+     "name": "바슈롬 울트라 한달용",
+     "model": "ULTRA",
+     "seller": "바슈롬코리아",
+     "match": [
+      "바슈롬 울트라 한달용"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2101121623_8557"
+      }
+     ]
+    }
+   ],
+   "note": "2025년 8월에 허가된 수허 25-122호도 제품명이 울트라입니다. 새로 산 상자에는 그 번호가 적혀 있을 수 있습니다. 울트라 원데이는 수허 20-222호입니다."
+  },
+  {
+   "slug": "16-568",
+   "licence": "수허 16-568호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-transactional-general"
+   ],
+   "maker": "Johnson & Johnson",
+   "company": "(주)한국존슨앤드존슨비전",
+   "plates": [
+    {
+     "name": "아큐브 비타",
+     "model": "ACUVUE VITA",
+     "seller": "한국존슨앤드존슨비전",
+     "match": [
+      "아큐브 비타"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2010081349_8326"
+      }
+     ]
+    }
+   ],
+   "note": "난시용은 수허 18-97호로 번호가 다릅니다."
+  },
+  {
+   "slug": "17-148",
+   "licence": "수허 17-148호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2",
+    "health-contacts-transactional-general"
+   ],
+   "maker": "CIBA VISION (알콘 위탁)",
+   "company": "한국알콘(주)",
+   "plates": [
+    {
+     "name": "에어옵틱스 하이드라글라이드",
+     "model": "AIR OPTIX plus HydraGlyde",
+     "seller": "한국알콘",
+     "match": [
+      "에어옵틱스 하이드라글라이드",
+      "알콘 에어옵틱스 하이드라글라이드",
+      "Air Optix HydraGlyde",
+      "알콘 에어옵틱스 하이드라"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "난시용은 수허 20-111호, 다초점용은 수허 20-72호입니다. 에어옵틱스 나이트앤데이는 또 다른 번호입니다."
+  },
+  {
+   "slug": "18-281",
+   "licence": "수허 18-281호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "CooperVision",
+   "company": "쿠퍼비전코리아(주)",
+   "plates": [
+    {
+     "name": "쿠퍼비전 마이데이 난시용",
+     "model": "Stenfilcon A 1day Toric",
+     "seller": "쿠퍼비전코리아",
+     "match": [
+      "쿠퍼비전 마이데이 난시용",
+      "CooperVision MyDay Toric"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2209301831_9345"
+      }
+     ]
+    }
+   ],
+   "note": "난시용이 아닌 마이데이는 수허 14-2404호입니다."
+  },
+  {
+   "slug": "20-63",
+   "licence": "수허 20-63호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "CIBA VISION (알콘 위탁)",
+   "company": "한국알콘(주)",
+   "plates": [
+    {
+     "name": "데일리스 토탈원 난시용",
+     "model": "TOTAL1 for Astigmatism",
+     "seller": "한국알콘",
+     "match": [
+      "데일리스 토탈원 난시용",
+      "Alcon DAILIES TOTAL1 for Astigmatism",
+      "알콘 데일리스 토탈원 난시용"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2212191142_9698"
+      }
+     ]
+    }
+   ],
+   "note": "난시용이 아닌 토탈원은 수허 13-112호, 한 달용 토탈30 난시용은 수허 22-101호입니다."
+  },
+  {
+   "slug": "22-101",
+   "licence": "수허 22-101호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-transactional-general"
+   ],
+   "maker": "CIBA VISION (알콘 위탁)",
+   "company": "한국알콘(주)",
+   "plates": [
+    {
+     "name": "알콘 토탈30 난시용",
+     "model": "TOTAL30 for Astigmatism",
+     "seller": "한국알콘",
+     "match": [
+      "알콘 토탈30 난시용",
+      "워터렌즈 한달용(토탈30) 난시",
+      "알콘 TOTAL30 난시용"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2501151809_11001"
+      }
+     ]
+    }
+   ],
+   "note": "난시용이 아닌 토탈30은 수허 22-19호입니다."
+  },
+  {
+   "slug": "05-310",
+   "licence": "수허 05-310호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2"
+   ],
+   "maker": "Johnson & Johnson",
+   "company": "(주)한국존슨앤드존슨비전",
+   "plates": [
+    {
+     "name": "아큐브 오아시스 2주용",
+     "model": "ACUVUE OASYS Brand Contact Lenses with HYDRACLEAR PLUS",
+     "seller": "한국존슨앤드존슨비전",
+     "match": [
+      "아큐브 오아시스 2주용",
+      "아큐브 오아시스® (2주용)"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2010121001_8350"
+      }
+     ]
+    }
+   ],
+   "note": "아큐브 오아시스 원데이는 수허 16-499호, 오아시스 맥스 원데이는 수허 22-253호입니다."
+  },
+  {
+   "slug": "06-1",
+   "licence": "수허 06-1호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-contact-lens"
+   ],
+   "maker": "Johnson & Johnson",
+   "company": "(주)한국존슨앤드존슨비전",
+   "plates": [
+    {
+     "name": "원데이 아큐브 모이스트",
+     "model": "1-Day ACUVUE MOIST",
+     "seller": "한국존슨앤드존슨비전",
+     "match": [
+      "원데이 아큐브 모이스트",
+      "아큐브 원데이 모이스트",
+      "1-Day Acuvue Moist"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2206291901_9079"
+      }
+     ]
+    }
+   ],
+   "note": "난시용은 수허 11-384호, 멀티포컬은 수허 15-1673호입니다."
+  },
+  {
+   "slug": "26-314",
+   "licence": "수허 26-314호",
+   "kind": "콘택트렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-best-general-2"
+   ],
+   "maker": "CooperVision",
+   "company": "쿠퍼비전코리아(주)",
+   "plates": [
+    {
+     "name": "쿠퍼비전 마이데이 에너지스",
+     "model": "Stenfilcon A 1day Energys",
+     "seller": "쿠퍼비전코리아",
+     "match": [
+      "쿠퍼비전 마이데이 에너지스",
+      "마이데이 에너지스",
+      "MyDay Energys"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "2026년 12월 14일에 허가됐습니다. 에너지스가 붙지 않은 마이데이는 수허 14-2404호입니다."
+  },
+  {
+   "slug": "14-922",
+   "licence": "제허 14-922호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-contact-lens",
+    "health-vision-best-color-lens"
+   ],
+   "maker": "지오메디칼",
+   "company": "(주)지오메디칼",
+   "plates": [
+    {
+     "name": "오렌즈 비비링 원데이",
+     "model": "1-DAY EYENIQ",
+     "seller": "오렌즈",
+     "match": [
+      "오렌즈 비비링 원데이",
+      "오렌즈 비비링 원데이 초코",
+      "오렌즈 비비링 원데이 브라운/베이지",
+      "오렌즈 비비링 원데이 브라운",
+      "오렌즈 비비링 원데이 베이지",
+      "오렌즈 비비링 원데이 그레이",
+      "비비링 원데이"
+     ],
+     "sources": [
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20005"
+      },
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20007"
+      }
+     ]
+    },
+    {
+     "name": "오렌즈 리얼링 원데이",
+     "model": "1-DAY EYENIQ",
+     "seller": "오렌즈",
+     "match": [
+      "오렌즈 리얼링 원데이",
+      "오렌즈 리얼링 원데이 브라운",
+      "오렌즈 리얼링 원데이 그레이",
+      "오렌즈 리얼링 원데이 (색상 미지정)",
+      "리얼링 원데이"
+     ],
+     "sources": [
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20011"
+      },
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20010"
+      }
+     ]
+    },
+    {
+     "name": "오렌즈 무드나잇 원데이 무드브라운",
+     "model": "1-DAY EYENIQ",
+     "seller": "오렌즈",
+     "match": [
+      "오렌즈 무드나잇 원데이 무드브라운"
+     ],
+     "sources": [
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20149"
+      }
+     ]
+    },
+    {
+     "name": "오렌즈 샤인터치 원데이",
+     "model": "1-DAY EYENIQ",
+     "seller": "오렌즈",
+     "match": [
+      "오렌즈 샤인터치 원데이",
+      "오렌즈 샤인터치 원데이 밀키브라운",
+      "오렌즈 샤인터치 원데이 밀키초코"
+     ],
+     "sources": [
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20687"
+      },
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20689"
+      }
+     ]
+    },
+    {
+     "name": "오렌즈 내츄럴데이 브라운",
+     "model": "1-DAY EYENIQ",
+     "seller": "오렌즈",
+     "match": [
+      "오렌즈 내츄럴데이 브라운"
+     ],
+     "sources": [
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20759"
+      }
+     ]
+    },
+    {
+     "name": "오렌즈 글로이 원데이",
+     "model": "1-DAY EYENIQ",
+     "seller": "오렌즈",
+     "match": [
+      "오렌즈 글로이 원데이",
+      "오렌즈 글로이 원데이 블랙",
+      "오렌즈 글로이 원데이 브라운",
+      "글로이 원데이"
+     ],
+     "sources": [
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20001"
+      },
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20000"
+      }
+     ]
+    },
+    {
+     "name": "오렌즈 무드나잇 원데이 무드초코",
+     "model": "1-DAY EYENIQ",
+     "seller": "오렌즈",
+     "match": [
+      "오렌즈 무드나잇 원데이 무드초코"
+     ],
+     "sources": [
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20796"
+      }
+     ]
+    }
+   ],
+   "note": "같은 허가라도 무늬와 색이 다른 제품입니다. 이름이 같은 한 달용은 번호가 다릅니다. 한 달용 비비링은 제허 11-964호, 리얼링은 제허 14-765호, 글로이는 제허 08-899호입니다. 한 달용 무드나잇 무드브라운의 상품 정보에도 이 번호가 적혀 있습니다. 같은 한 달용 무드초코와 무드그레이는 제허 11-964호이니 상자의 번호를 확인하세요."
+  },
+  {
+   "slug": "11-482",
+   "licence": "제허 11-482호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-contact-lens",
+    "health-vision-best-color-lens"
+   ],
+   "maker": "인터로조",
+   "company": "(주)인터로조",
+   "plates": [
+    {
+     "name": "콰이어트 크리스틴 원데이",
+     "model": "HAPA KRISTIN 1Day",
+     "seller": "하파크리스틴",
+     "match": [
+      "콰이어트 크리스틴 원데이",
+      "하파크리스틴 콰이어트 크리스틴 원데이",
+      "하파크리스틴 콰이어트 크리스틴 원데이 글로우 블랙",
+      "하파크리스틴 콰이어트 크리스틴 원데이 글로우 브라운"
+     ],
+     "sources": [
+      {
+       "title": "하파크리스틴 상품 정보",
+       "url": "https://hapakristin.co.kr/products/20579/"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 라일리로즈",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 라일리로즈",
+      "라일리로즈"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000090"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 라일리크리미",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 라일리크리미",
+      "라일리크리미 브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001064"
+      }
+     ]
+    }
+   ],
+   "note": "콰이어트 크리스틴 한 달용은 제허 09-690호로 번호가 다릅니다."
+  },
+  {
+   "slug": "25-105",
+   "licence": "제허 25-105호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-transactional-general",
+    "health-vision-best-color-lens"
+   ],
+   "maker": "영원플러스",
+   "company": "주식회사 영원플러스",
+   "plates": [
+    {
+     "name": "다비치 헤이비 3DAY",
+     "model": "HEYB 3DAY",
+     "seller": "다비치안경",
+     "match": [
+      "다비치 헤이비 3DAY",
+      "다비치렌즈 헤이비 3DAY",
+      "헤이비 3DAY"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2609291126_13067"
+      },
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2609291047_13065"
+      }
+     ]
+    },
+    {
+     "name": "다비치 셀레네 루나 브라운",
+     "model": "SELENE LUNA BROWN 3DAY",
+     "seller": "다비치안경",
+     "match": [
+      "다비치 셀레네 루나 브라운",
+      "셀레네 루나 브라운"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2604271810_12812"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 시티오브블랙 먼슬리",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 시티오브블랙 먼슬리",
+      "시티오브블랙 먼슬리"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001103"
+      }
+     ]
+    }
+   ],
+   "note": "시티오브블랙 원데이는 제허 21-589호로 번호가 다릅니다."
+  },
+  {
+   "slug": "18-431",
+   "licence": "제허 18-431호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-contacts-transactional-general",
+    "health-vision-best-color-lens"
+   ],
+   "maker": "뉴바이오",
+   "company": "뉴바이오(주)",
+   "plates": [
+    {
+     "name": "다비치 뮤트 블랙",
+     "model": "O2O-UV COSMETIC",
+     "seller": "다비치안경",
+     "match": [
+      "다비치 뮤트 블랙",
+      "뮤트 블랙"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2407081637_10847"
+      }
+     ]
+    },
+    {
+     "name": "다비치 라이트 워터벨 그레이",
+     "model": "LIGHT WATERBELL GRAY",
+     "seller": "다비치안경",
+     "match": [
+      "다비치 라이트 워터벨 그레이",
+      "라이트 59 워터벨 그레이"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2611121012_13265"
+      }
+     ]
+    },
+    {
+     "name": "렌즈미 러버블 미니 그레이",
+     "model": null,
+     "seller": "렌즈미",
+     "match": [
+      "렌즈미 러버블 미니 그레이",
+      "러버블 미니 그레이"
+     ],
+     "sources": [
+      {
+       "title": "렌즈미 상품 정보",
+       "url": "https://www.lens-me.com/shop/goods_detail.php?ps_uid=69588&ps_price=A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "25-610",
+   "licence": "제허 25-610호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "영원플러스",
+   "company": "주식회사 영원플러스",
+   "plates": [
+    {
+     "name": "다비치 라이트 오브제 난시 초코",
+     "model": "LIGHT OBJET TORIC CHOCO",
+     "seller": "다비치안경",
+     "match": [
+      "다비치 라이트 오브제 난시 초코",
+      "라이트 오브제 난시 초코"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2610271450_13099"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 로맨티 픽시 듀이 티어",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 로맨티 픽시 듀이 티어",
+      "로맨티 픽시 듀이 티어 브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001099"
+      }
+     ]
+    },
+    {
+     "name": "다비치 포레아 벤티 픽싱 카멜",
+     "model": "FORAEA VENTI FIXING CAMEL",
+     "seller": "다비치안경",
+     "match": [
+      "다비치 포레아 벤티 픽싱 카멜",
+      "포레아 벤티 픽싱 카멜"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2609031146_12955"
+      }
+     ]
+    }
+   ],
+   "note": "난시용이 아닌 라이트 오브제 초코는 다른 번호입니다."
+  },
+  {
+   "slug": "21-589",
+   "licence": "제허 21-589호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "영원플러스",
+   "company": "주식회사 영원플러스",
+   "plates": [
+    {
+     "name": "렌즈타운 오드아이즈 원데이",
+     "model": "odd I's",
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 오드아이즈 원데이",
+      "렌즈타운 오드아이즈 원데이 소프트브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000979"
+      }
+     ]
+    },
+    {
+     "name": "다비치 벨르 브라운",
+     "model": null,
+     "seller": "다비치안경",
+     "match": [
+      "다비치 벨르 브라운",
+      "벨르 브라운"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2501311859_11007"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 시티오브블랙 원데이",
+     "model": "City Of Black",
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 시티오브블랙 원데이",
+      "시티오브블랙 원데이"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001025"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 라일리클래식 플러스 브라운",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 라일리클래식 플러스 브라운",
+      "라일리클래식 플러스 브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001038"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 247봄 원데이",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 247봄 원데이"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000991"
+      },
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001006"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 247봄 먼슬리",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 247봄 먼슬리"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000991"
+      },
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001006"
+      }
+     ]
+    }
+   ],
+   "note": "오드아이즈 한 달용은 제허 03-261호, 플러스가 붙지 않은 라일리클래식은 제허 13-2014호입니다."
+  },
+  {
+   "slug": "13-2014",
+   "licence": "제허 13-2014호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "비젼사이언스",
+   "company": "(주)비젼사이언스",
+   "plates": [
+    {
+     "name": "렌즈타운 라일리클래식 브라운",
+     "model": "Lighly Classic Brown",
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 라일리클래식 브라운",
+      "라일리클래식 브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000081"
+      }
+     ]
+    }
+   ],
+   "note": "이름이 거의 같은 라일리클래식 플러스 브라운은 제허 21-589호입니다."
+  },
+  {
+   "slug": "18-697",
+   "licence": "제허 18-697호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "씨아이비전",
+   "company": "씨아이비전",
+   "plates": [
+    {
+     "name": "렌즈랑 코지",
+     "model": null,
+     "seller": "렌즈랑",
+     "match": [
+      "렌즈랑 코지"
+     ],
+     "sources": []
+    },
+    {
+     "name": "렌즈랑 아임빅",
+     "model": null,
+     "seller": "렌즈랑",
+     "match": [
+      "렌즈랑 아임빅",
+      "렌즈랑 아임빅 시리즈"
+     ],
+     "sources": []
+    },
+    {
+     "name": "렌즈타운 초코퐁 밀크초코",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 초코퐁 밀크초코",
+      "초코퐁 밀크초코"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000585"
+      }
+     ]
+    }
+   ],
+   "note": "렌즈랑 상품 페이지에는 번호가 없어 식약처 목록의 제품명으로 확인했습니다."
+  },
+  {
+   "slug": "11-1308",
+   "licence": "수허 11-1308호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-contact-lens",
+    "health-vision-best-color-lens"
+   ],
+   "maker": "Johnson & Johnson",
+   "company": "(주)한국존슨앤드존슨비전",
+   "plates": [
+    {
+     "name": "아큐브 디파인",
+     "model": "1 DAY ACUVUE DEFINE",
+     "seller": "한국존슨앤드존슨비전",
+     "match": [
+      "아큐브 디파인",
+      "아큐브 디파인 래디언트 시크",
+      "아큐브 디파인 비비드 스타일",
+      "아큐브 뉴 디파인 원데이 내추럴 샤인",
+      "아큐브 뉴 디파인 원데이 래디언트 스윗"
+     ],
+     "sources": [
+      {
+       "title": "아큐브 제품 페이지",
+       "url": "https://www.acuvue.co.kr/products/define-family"
+      }
+     ]
+    }
+   ],
+   "note": "래디언트 시크, 비비드 스타일, 내추럴 샤인은 한 제품의 색상 이름입니다."
+  },
+  {
+   "slug": "21-86",
+   "licence": "제허 21-86호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-contact-lens",
+    "health-vision-best-color-lens"
+   ],
+   "maker": "인터로조",
+   "company": "(주)인터로조",
+   "plates": [
+    {
+     "name": "클라렌 오투오투 컬러 원데이",
+     "model": "Clalen O2O2 Color 1Day",
+     "seller": "클라렌",
+     "match": [
+      "클라렌 오투오투 컬러 원데이",
+      "인터로조 클라렌 오투오투 컬러 원데이 클래식 시리즈"
+     ],
+     "sources": [
+      {
+       "title": "클라렌 제품 페이지",
+       "url": "https://www.clalen.com/product/view?idx=21"
+      }
+     ]
+    },
+    {
+     "name": "클라렌 오투오투 컬러 원데이 미셀리아",
+     "model": null,
+     "seller": "클라렌",
+     "match": [
+      "클라렌 오투오투 컬러 원데이 미셀리아",
+      "클라렌 오투오투 컬러 원데이 미셀리아 페일 초코"
+     ],
+     "sources": [
+      {
+       "title": "클라렌 제품 페이지",
+       "url": "https://www.clalen.com/product/view?idx=321"
+      }
+     ]
+    }
+   ],
+   "note": "미셀리아 한 달용은 제허 20-932호, 난시용 컬러 원데이 토릭은 제허 22-324호입니다."
+  },
+  {
+   "slug": "20-293",
+   "licence": "제허 20-293호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "네오비젼",
+   "company": "(주)네오비젼",
+   "plates": [
+    {
+     "name": "다비치 다이크 블랙",
+     "model": "DAIK BLACK 1DAY",
+     "seller": "다비치안경",
+     "match": [
+      "다비치 다이크 블랙",
+      "다이크 블랙"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2610271649_13102"
+      }
+     ]
+    },
+    {
+     "name": "다비치 문링 브라운",
+     "model": "MOONRING BROWN 1DAY",
+     "seller": "다비치안경",
+     "match": [
+      "다비치 문링 브라운",
+      "문링 브라운"
+     ],
+     "sources": [
+      {
+       "title": "다비치마켓 상품 정보",
+       "url": "https://www.davichmarket.com/products/G2604271830_12814"
+      }
+     ]
+    },
+    {
+     "name": "렌즈미 악마 원데이 이베나 그레이",
+     "model": null,
+     "seller": "렌즈미",
+     "match": [
+      "렌즈미 악마 원데이 이베나 그레이",
+      "악마 원데이 이베나 그레이"
+     ],
+     "sources": [
+      {
+       "title": "렌즈미 상품 정보",
+       "url": "https://www.lens-me.com/shop/goods_detail.php?ps_uid=74369&ps_price=A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "03-261",
+   "licence": "제허 03-261호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "프라임칼라비젼",
+   "company": "(주)프라임칼라비젼",
+   "plates": [
+    {
+     "name": "렌즈타운 잇츠미 그란데",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 잇츠미 그란데"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001029"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 로맨티젤리",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 로맨티젤리",
+      "로맨티젤리 젤리브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001104"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 오드아이즈 V 페블",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 오드아이즈 V 페블",
+      "오드아이즈 V 페블 브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001106"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 247이츠워터밤",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 247이츠워터밤",
+      "렌즈타운 247 이츠워터밤 워터브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001008"
+      }
+     ]
+    }
+   ],
+   "note": "오드아이즈 원데이는 제허 21-589호로 번호가 다릅니다."
+  },
+  {
+   "slug": "23-27",
+   "licence": "제허 23-27호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "영원플러스",
+   "company": "주식회사 영원플러스",
+   "plates": [
+    {
+     "name": "렌즈타운 로맨티링",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 로맨티링"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000901"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 로맨티무드",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 로맨티무드",
+      "로맨티무드 새틴브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000891"
+      }
+     ]
+    },
+    {
+     "name": "렌즈타운 247위드미",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 247위드미",
+      "247위드미 브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000674"
+      }
+     ]
+    }
+   ],
+   "note": "이름이 비슷한 로맨티젤리는 제허 03-261호입니다."
+  },
+  {
+   "slug": "18-508",
+   "licence": "제허 18-508호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-contact-lens",
+    "health-vision-best-color-lens"
+   ],
+   "maker": "메디오스",
+   "company": "(주)메디오스",
+   "plates": [
+    {
+     "name": "렌즈미 포그베일 원데이",
+     "model": "Twinkle color",
+     "seller": "렌즈미",
+     "match": [
+      "렌즈미 포그베일 원데이",
+      "렌즈미 포그베일 원데이 그레이"
+     ],
+     "sources": [
+      {
+       "title": "렌즈미 상품 정보",
+       "url": "https://www.lens-me.com/shop/goods_detail.php?ps_uid=78138&ps_price=A"
+      }
+     ]
+    },
+    {
+     "name": "슈거하이 크리스틴 원데이 애쉬 초코",
+     "model": "Twinkle color",
+     "seller": "하파크리스틴",
+     "match": [
+      "슈거하이 크리스틴 원데이 애쉬 초코",
+      "하파크리스틴 슈거하이 크리스틴 원데이 애쉬 초코"
+     ],
+     "sources": [
+      {
+       "title": "하파크리스틴 상품 정보",
+       "url": "https://hapakristin.co.kr/products/10529/"
+      }
+     ]
+    }
+   ],
+   "note": "포그베일 한 달용은 제허 18-462호입니다. 슈거하이 크리스틴 원데이는 색에 따라 번호가 다를 수 있습니다."
+  },
+  {
+   "slug": "13-2003",
+   "licence": "제허 13-2003호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "비에스코퍼레이션",
+   "company": "(주)비에스코퍼레이션",
+   "plates": [
+    {
+     "name": "렌즈타운 누디코코",
+     "model": "누디코코",
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 누디코코",
+      "렌즈타운 누디코코 브라운",
+      "누디코코 브라운"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000846"
+      },
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000000140"
+      }
+     ]
+    }
+   ],
+   "note": "렌즈타운은 원데이와 한 달용 누디코코에 같은 번호를 적고 있습니다. 난시용 상품 정보에는 번호가 없습니다."
+  },
+  {
+   "slug": "11-787",
+   "licence": "제허 11-787호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "영원플러스",
+   "company": "주식회사 영원플러스",
+   "plates": [
+    {
+     "name": "렌즈타운 데이지드림",
+     "model": null,
+     "seller": "렌즈타운",
+     "match": [
+      "렌즈타운 데이지드림",
+      "데이지드림"
+     ],
+     "sources": [
+      {
+       "title": "렌즈타운 상품 정보",
+       "url": "https://www.lenstown.co.kr/home/product/detail.php?prdcode=G1000001022"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "14-764",
+   "licence": "제허 14-764호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "메디오스",
+   "company": "(주)메디오스",
+   "plates": [
+    {
+     "name": "오렌즈 글로이 내츄럴 원데이",
+     "model": "Magic star",
+     "seller": "오렌즈",
+     "match": [
+      "오렌즈 글로이 내츄럴 원데이",
+      "오렌즈 글로이 내츄럴 원데이 모카브라운",
+      "오렌즈 글로이 내츄럴 원데이 라떼브라운"
+     ],
+     "sources": [
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20652"
+      },
+      {
+       "title": "오렌즈 상품 정보",
+       "url": "https://o-lens.com/product/20653"
+      }
+     ]
+    }
+   ],
+   "note": "한 달용 글로이 내츄럴은 제허 11-964호입니다. 상품명에 원데이가 있는지 확인하세요."
+  },
+  {
+   "slug": "09-809",
+   "licence": "수허 09-809호",
+   "kind": "컬러렌즈",
+   "category": "products-health-contacts",
+   "questions": [
+    "health-vision-best-color-lens"
+   ],
+   "maker": "CIBA VISION",
+   "company": "한국알콘(주)",
+   "plates": [
+    {
+     "name": "프레쉬룩 일루미네이트",
+     "model": "FreshLook Illuminate",
+     "seller": "한국알콘",
+     "match": [
+      "프레쉬룩 일루미네이트",
+      "프레쉬룩 일루미네이트 리치 브라운"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "22-4803",
+   "licence": "제인 22-4803호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "시밀레",
+   "company": "(주)시밀레",
+   "plates": [
+    {
+     "name": "시밀레 프리티3 에코",
+     "model": "CIMILRE Free-T3 eco",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 프리티3 에코",
+      "Cimilre Free-T3 Eco",
+      "시밀레 T3 eco 프리티 유축기"
+     ],
+     "sources": [
+      {
+       "title": "시밀레 대리점 상품 정보",
+       "url": "https://www.cimilre.co.kr/product/x/400/"
+      }
+     ]
+    },
+    {
+     "name": "시밀레 프리티5 에코",
+     "model": "CIMILRE Free-T5 eco",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 프리티5 에코",
+      "Cimilre Free-T 5 Eco"
+     ],
+     "sources": [
+      {
+       "title": "시밀레 대리점 상품 정보",
+       "url": "https://www.cimilre.co.kr/product/x/661/"
+      }
+     ]
+    }
+   ],
+   "note": "끝이 플러스인 프리티3 플러스와 프리티5 플러스는 제인 23-4845호로 번호가 다릅니다."
+  },
+  {
+   "slug": "23-4845",
+   "licence": "제인 23-4845호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "시밀레",
+   "company": "(주)시밀레",
+   "plates": [
+    {
+     "name": "시밀레 프리티3 플러스",
+     "model": "Cimilre Free-T3 Plus",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 프리티3 플러스"
+     ],
+     "sources": [
+      {
+       "title": "시밀레 대리점 상품 정보",
+       "url": "https://www.cimilre.co.kr/product/x/410/"
+      }
+     ]
+    },
+    {
+     "name": "시밀레 프리티5 플러스",
+     "model": "Cimilre Free-T5 Plus",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 프리티5 플러스",
+      "프리티5 plus",
+      "시밀레 프리티5 plus",
+      "시밀레 프리티5 plus 웨어러블 유축기"
+     ],
+     "sources": [
+      {
+       "title": "시밀레 대리점 상품 정보",
+       "url": "https://www.cimilre.co.kr/product/x/662/"
+      }
+     ]
+    }
+   ],
+   "note": "끝이 에코인 프리티3 에코와 프리티5 에코는 제인 22-4803호로 번호가 다릅니다."
+  },
+  {
+   "slug": "20-4852",
+   "licence": "제인 20-4852호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "시밀레",
+   "company": "(주)시밀레",
+   "plates": [
+    {
+     "name": "시밀레 S6 플러스",
+     "model": "CIMILRE S6 plus",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 S6 플러스",
+      "시밀레 S6 Plus"
+     ],
+     "sources": [
+      {
+       "title": "시밀레 대리점 상품 정보",
+       "url": "https://www.cimilre.co.kr/product/x/398/"
+      }
+     ]
+    },
+    {
+     "name": "시밀레 S8 플러스",
+     "model": "CIMILRE S8 plus",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 S8 플러스",
+      "시밀레 S8 Plus"
+     ],
+     "sources": [
+      {
+       "title": "시밀레 대리점 상품 정보",
+       "url": "https://www.cimilre.co.kr/product/x/676/"
+      }
+     ]
+    }
+   ],
+   "note": "플러스가 붙지 않은 S6는 제인 16-4167호입니다."
+  },
+  {
+   "slug": "21-4626",
+   "licence": "제인 21-4626호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "시밀레",
+   "company": "(주)시밀레",
+   "plates": [
+    {
+     "name": "시밀레 프리티2 에코",
+     "model": "CIMILRE Free-T2 eco",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 프리티2 에코"
+     ],
+     "sources": [
+      {
+       "title": "시밀레 대리점 상품 정보",
+       "url": "https://www.cimilre.co.kr/product/x/399/"
+      }
+     ]
+    }
+   ],
+   "note": "프리티2 플러스는 제인 21-4953호로 번호가 다릅니다."
+  },
+  {
+   "slug": "16-4141",
+   "licence": "제인 16-4141호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "시밀레",
+   "company": "(주)시밀레",
+   "plates": [
+    {
+     "name": "시밀레 F1",
+     "model": "CIMILRE F1",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 F1",
+      "시밀레 F1 휴대용 충전식 유축기"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "시밀레 E1은 제인 22-4804호, P1은 제인 20-5032호입니다."
+  },
+  {
+   "slug": "18-4060",
+   "licence": "제인 18-4060호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유니맘",
+   "company": "유니맘",
+   "plates": [
+    {
+     "name": "유니맘 미뉴엣 LCD",
+     "model": "미뉴엣 LCD",
+     "seller": "유니맘",
+     "match": [
+      "유니맘 미뉴엣 LCD"
+     ],
+     "sources": []
+    },
+    {
+     "name": "유니맘 프리미엄 돌체",
+     "model": "돌체",
+     "seller": "유니맘",
+     "match": [
+      "유니맘 프리미엄 돌체",
+      "유니맘 프리미엄 돌체 전동 유축기",
+      "유니맘 돌체"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "LCD가 붙지 않은 미뉴엣은 제인 16-4362호입니다. 식약처 목록에는 '프리미엄' 없이 돌체로 적혀 있습니다."
+  },
+  {
+   "slug": "21-4200",
+   "licence": "제인 21-4200호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 Q 플러스",
+     "model": "SPECTRA Q Plus",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 Q 플러스",
+      "스펙트라 Q 플러스 전동식 유축기 세트"
+     ],
+     "sources": [
+      {
+       "title": "스펙트라 본사몰 상품 정보",
+       "url": "https://www.spectrababy.co.kr/product/x/45/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "21-4125",
+   "licence": "제인 21-4125호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 웨어러블 1세대",
+     "model": "SPECTRA WEARABLE",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 웨어러블 1세대"
+     ],
+     "sources": [
+      {
+       "title": "스펙트라 본사몰 상품 정보",
+       "url": "https://www.spectrababy.co.kr/product/x/54/"
+      }
+     ]
+    }
+   ],
+   "note": "웨어러블2는 제인 24-353호, 웨어러블3은 제인 26-4485호입니다. AI 답변에는 세대 없이 \"웨어러블\"로만 나오는 때가 많습니다."
+  },
+  {
+   "slug": "24-353",
+   "licence": "제인 24-353호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 웨어러블2",
+     "model": "SPECTRA WEARABLE 2",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 웨어러블2",
+      "Spectra Wearable 2"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "첫 웨어러블은 제인 21-4125호, 웨어러블3은 제인 26-4485호입니다."
+  },
+  {
+   "slug": "26-4485",
+   "licence": "제인 26-4485호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 웨어러블3",
+     "model": "Spectra Wearable 3",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 웨어러블3"
+     ],
+     "sources": [
+      {
+       "title": "스펙트라 본사몰 상품 정보",
+       "url": "https://www.spectrababy.co.kr/product/x/128/"
+      }
+     ]
+    }
+   ],
+   "note": "2026년 6월 2일에 인증됐습니다. 첫 웨어러블은 제인 21-4125호, 웨어러블2는 제인 24-353호입니다."
+  },
+  {
+   "slug": "13-1264",
+   "licence": "제인 13-1264호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 S1 플러스",
+     "model": "SPECTRA S1Plus",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 S1 플러스",
+      "Spectra S1 Plus",
+      "스펙트라 S1+",
+      "스펙트라 S1 Plus"
+     ],
+     "sources": []
+    },
+    {
+     "name": "스펙트라 S1",
+     "model": "SPECTRA S1",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 S1",
+      "Spectra S1"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "S1 Pro는 제인 24-354호로 번호가 다릅니다."
+  },
+  {
+   "slug": "24-354",
+   "licence": "제인 24-354호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 S1 Pro",
+     "model": "Spectra S1 Pro",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 S1 Pro",
+      "Spectra S1 Pro"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "S1과 S1 플러스는 제인 13-1264호입니다."
+  },
+  {
+   "slug": "13-1263",
+   "licence": "제인 13-1263호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 S2 플러스",
+     "model": "SPECTRA S2Plus",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 S2 플러스",
+      "스펙트라 S2+",
+      "스펙트라 S2 Plus",
+      "Spectra S2 Plus"
+     ],
+     "sources": []
+    },
+    {
+     "name": "스펙트라 S2",
+     "model": "Spectra S2",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 S2",
+      "Spectra S2"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "S2 Pro는 제인 24-68호로 번호가 다릅니다."
+  },
+  {
+   "slug": "24-68",
+   "licence": "제인 24-68호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 S2 Pro",
+     "model": "Spectra S2 Pro",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 S2 Pro"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "S2와 S2 플러스는 제인 13-1263호입니다."
+  },
+  {
+   "slug": "13-1266",
+   "licence": "제인 13-1266호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 9 플러스",
+     "model": "Spectra 9 Plus",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 9 플러스",
+      "스펙트라 9+",
+      "스펙트라 9+ 전동식 모유착유기"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "20-4200",
+   "licence": "제인 20-4200호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 듀얼 컴팩트",
+     "model": "SPECTRA dual compact",
+     "seller": "스펙트라",
+     "match": [
+      "스펙트라 듀얼 컴팩트",
+      "Spectra Dual Compact"
+     ],
+     "sources": [
+      {
+       "title": "스펙트라 본사몰 상품 정보",
+       "url": "https://www.spectrababy.co.kr/product/x/34/"
+      }
+     ]
+    }
+   ],
+   "note": "이름이 비슷한 듀얼 S는 제인 19-4566호입니다."
+  },
+  {
+   "slug": "21-4987",
+   "licence": "제인 21-4987호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "아이마니",
+   "company": "아이마니",
+   "plates": [
+    {
+     "name": "아이마니 i2 플러스",
+     "model": "imani i2Plus",
+     "seller": "아이마니",
+     "match": [
+      "아이마니 i2 플러스",
+      "아이마니 i2 Plus",
+      "아이마니 i2 Plus 핸즈프리 유축기"
+     ],
+     "sources": [
+      {
+       "title": "아이마니 본사몰 상품 정보",
+       "url": "https://www.imani.co.kr/"
+      }
+     ]
+    },
+    {
+     "name": "아이마니 i2 플러스 프로",
+     "model": "imani i2Plus Pro",
+     "seller": "아이마니",
+     "match": [
+      "아이마니 i2 플러스 프로",
+      "Aimani i2 Plus Pro",
+      "아이마니 i2 Plus Pro"
+     ],
+     "sources": [
+      {
+       "title": "아이마니 본사몰 상품 정보",
+       "url": "https://www.imani.co.kr/shop_view/?idx=1"
+      }
+     ]
+    }
+   ],
+   "note": "플러스가 붙지 않은 i2는 제인 19-4426호입니다."
+  },
+  {
+   "slug": "13-280",
+   "licence": "경인제신 13-280호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 와이드 수동유축기",
+     "model": "Spectra wide 수동유축기",
+     "seller": "유진메디케어",
+     "match": [
+      "스펙트라 와이드 수동유축기"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "번호 앞의 '경인'도 번호의 일부입니다. 이름이 비슷한 핸디 플러스는 경인제신 11-239호입니다. 스펙트라 본사몰의 상품정보 표에는 경인제인으로 적혀 있지만, 같은 페이지의 라벨 그림과 식약처 목록은 경인제신입니다."
+  },
+  {
+   "slug": "25-1949",
+   "licence": "수신 25-1949호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "Qingyuan Junbao",
+   "company": "주식회사 바비즈코리아",
+   "plates": [
+    {
+     "name": "마더스베이비 셀프 이지 유축기 110ml",
+     "model": "MB99RCF15",
+     "seller": "바비즈코리아",
+     "match": [
+      "마더스베이비 셀프 이지 수동식 110ml",
+      "셀프 이지 유축기",
+      "셀프 이지 유축기 110ml",
+      "마더스베이비 셀프 이지 유축기 110ml"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "26-4321",
+   "licence": "제인 26-4321호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump",
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유진메디케어",
+   "company": "(주)유진메디케어",
+   "plates": [
+    {
+     "name": "스펙트라 플래티넘 미니",
+     "model": "Spectra Platinum Mini",
+     "seller": "유진메디케어",
+     "match": [
+      "스펙트라 플래티넘 미니",
+      "Spectra Platinum Mini"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "미니가 붙지 않은 플래티넘은 제인 25-4602호로 번호가 다릅니다."
+  },
+  {
+   "slug": "04-629",
+   "licence": "수인 04-629호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "Medela",
+   "company": "(주)맥진메디칼",
+   "plates": [
+    {
+     "name": "메델라 심포니",
+     "model": "Symphony Breast Pump(024.0101)",
+     "seller": "맥진메디칼",
+     "match": [
+      "메델라 심포니",
+      "Medela Symphony"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "22-4097",
+   "licence": "수인 22-4097호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump"
+   ],
+   "maker": "Medela",
+   "company": "(주)맥진메디칼",
+   "plates": [
+    {
+     "name": "메델라 스윙 플렉스",
+     "model": "101036230",
+     "seller": "맥진메디칼",
+     "match": [
+      "메델라 스윙 플렉스",
+      "Medela Swing Flex"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "스윙 맥시는 수인 13-893호입니다. 처음 나온 스윙(수인 06-1235호)은 2026년 3월 1일 만료로 적혀 있습니다."
+  },
+  {
+   "slug": "20-5032",
+   "licence": "제인 20-5032호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump"
+   ],
+   "maker": "시밀레",
+   "company": "(주)시밀레",
+   "plates": [
+    {
+     "name": "시밀레 P1",
+     "model": "CIMILRE P1",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 P1",
+      "Cimilre P1"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "시밀레 E1은 제인 22-4804호, F1은 제인 16-4141호입니다."
+  },
+  {
+   "slug": "22-4804",
+   "licence": "제인 22-4804호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "시밀레",
+   "company": "(주)시밀레",
+   "plates": [
+    {
+     "name": "시밀레 E1",
+     "model": "Cimilre E1",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 E1",
+      "시밀레 E1 휴대용 양쪽 유축기",
+      "Cimilre E1"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "시밀레 P1은 제인 20-5032호, F1은 제인 16-4141호입니다."
+  },
+  {
+   "slug": "21-4953",
+   "licence": "제인 21-4953호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "시밀레",
+   "company": "(주)시밀레",
+   "plates": [
+    {
+     "name": "시밀레 프리티2 플러스",
+     "model": "CIMILRE Free-T2 Plus",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 프리티2 플러스",
+      "시밀레 프리티2 plus",
+      "Cimilre Free-T 2 Plus"
+     ],
+     "sources": []
+    },
+    {
+     "name": "시밀레 프리티4 플러스",
+     "model": "CIMILRE Free-T4 Plus",
+     "seller": "시밀레",
+     "match": [
+      "시밀레 프리티4 플러스",
+      "Cimilre Free-T 4 Plus"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "끝이 에코인 프리티2 에코는 제인 21-4626호로 번호가 다릅니다."
+  },
+  {
+   "slug": "19-3006",
+   "licence": "수신 19-3006호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump"
+   ],
+   "maker": "FITSON",
+   "company": "(주)코엔코",
+   "plates": [
+    {
+     "name": "헤겐 수동유축기",
+     "model": "헤겐 수동유축기",
+     "seller": "코엔코",
+     "match": [
+      "헤겐 수동유축기",
+      "헤겐 수동"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "17-868",
+   "licence": "수신 17-868호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "baby-feeding-best-breast-pump"
+   ],
+   "maker": "Zhejiang Huilun",
+   "company": "아토피타코리아",
+   "plates": [
+    {
+     "name": "스노우베어 수동유축기",
+     "model": "FORMOM수동유축기",
+     "seller": "아토피타코리아",
+     "match": [
+      "스노우베어 수동유축기",
+      "스노우베어 수동"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "12-415",
+   "licence": "제인 12-415호",
+   "kind": "유축기",
+   "category": "products-baby-feeding",
+   "questions": [
+    "breast-pumps-working-mothers-ko"
+   ],
+   "maker": "유니맘",
+   "company": "유니맘",
+   "plates": [
+    {
+     "name": "유니맘 포르테샵",
+     "model": "포르테#",
+     "seller": "유니맘",
+     "match": [
+      "유니맘 포르테샵",
+      "유니맘 포르테샵 전동식 유축기",
+      "유니맘 포르테#"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "14-1353",
+   "licence": "제인 14-1353호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "세라젬",
+   "company": "(주)세라젬",
+   "plates": [
+    {
+     "name": "세라젬 마스터 더 뉴 V4",
+     "model": null,
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 더 뉴 V4",
+      "세라젬 마스터 THE NEW V4",
+      "세라젬 더 뉴 마스터 V4"
+     ],
+     "sources": []
+    },
+    {
+     "name": "세라젬 마스터 V4",
+     "model": null,
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 V4",
+      "세라젬 V4"
+     ],
+     "sources": []
+    },
+    {
+     "name": "세라젬 마스터 V3",
+     "model": null,
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 V3"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "V5는 제인 26-4042호, V6는 제인 18-4296호로 번호가 다릅니다."
+  },
+  {
+   "slug": "26-4042",
+   "licence": "제인 26-4042호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "세라젬",
+   "company": "(주)세라젬",
+   "plates": [
+    {
+     "name": "세라젬 마스터 V5",
+     "model": "CGM MB-2601",
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 V5",
+      "세라젬 V5"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "18-4296",
+   "licence": "제인 18-4296호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "세라젬",
+   "company": "(주)세라젬",
+   "plates": [
+    {
+     "name": "세라젬 마스터 V6",
+     "model": "CGM MB-1701",
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 V6",
+      "세라젬 V6"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "23-4291",
+   "licence": "제인 23-4291호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "세라젬",
+   "company": "(주)세라젬",
+   "plates": [
+    {
+     "name": "세라젬 마스터 V7",
+     "model": "CGM MB-2301",
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 V7",
+      "세라젬 V7"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "2027년형 V7은 제인 26-4150호로 번호가 다릅니다. V7 2025년형은 이 번호입니다."
+  },
+  {
+   "slug": "26-4150",
+   "licence": "제인 26-4150호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "세라젬",
+   "company": "(주)세라젬",
+   "plates": [
+    {
+     "name": "세라젬 마스터 V7 2027",
+     "model": "CGM MB-2605",
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 V7 2027",
+      "세라젬 V7 2027"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "연도가 붙지 않은 V7과 2025년형은 제인 23-4291호입니다."
+  },
+  {
+   "slug": "24-433",
+   "licence": "제인 24-433호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "세라젬",
+   "company": "(주)세라젬",
+   "plates": [
+    {
+     "name": "세라젬 마스터 V9 (S)",
+     "model": null,
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 V9 (S)"
+     ],
+     "sources": []
+    },
+    {
+     "name": "세라젬 마스터 V9 (L)",
+     "model": null,
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 V9 (L)"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "크기 표시가 없는 세라젬 마스터 V9은 이 번호와 제인 24-331호 두 곳에 올라 있어 이름만으로는 번호를 정할 수 없습니다. 식약처 목록에는 크기별 모델명이 나뉘어 있지 않습니다."
+  },
+  {
+   "slug": "24-945",
+   "licence": "제인 24-945호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "성우메디텍 (코웨이 위탁)",
+   "company": "코웨이(주)",
+   "plates": [
+    {
+     "name": "코웨이 비렉스 코어셋",
+     "model": "MB-R03M",
+     "seller": "코웨이",
+     "match": [
+      "코웨이 비렉스 코어셋",
+      "비렉스 코어셋",
+      "코어셋"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "비렉스 리클라이닝 코어셋은 제인 25-4645호입니다."
+  },
+  {
+   "slug": "25-4644",
+   "licence": "제인 25-4644호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "성우메디텍 (코웨이 위탁)",
+   "company": "코웨이(주)",
+   "plates": [
+    {
+     "name": "코웨이 비렉스 리클라이닝 마사지셋",
+     "model": "MB-M05M",
+     "seller": "코웨이",
+     "match": [
+      "코웨이 비렉스 리클라이닝 마사지셋"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "리클라이닝이 붙지 않은 마사지셋은 제인 24-946호입니다."
+  },
+  {
+   "slug": "23-4062",
+   "licence": "제인 23-4062호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "누가의료기",
+   "company": "(주)누가의료기",
+   "plates": [
+    {
+     "name": "누가베스트 엔모션프로",
+     "model": "N7",
+     "seller": "누가베스트",
+     "match": [
+      "누가베스트 엔모션프로",
+      "NUGABEST 엔모션프로"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "엔모션은 제인 23-4989호, 엔모션프로 베이직은 제인 26-4527호입니다."
+  },
+  {
+   "slug": "12-437",
+   "licence": "제인 12-437호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "미건라이프사이언스",
+   "company": "주식회사 미건라이프사이언스",
+   "plates": [
+    {
+     "name": "미건라이프 리:본",
+     "model": "MH01",
+     "seller": "미건라이프사이언스",
+     "match": [
+      "미건라이프 리:본",
+      "미건 척추온열의료기 리:본"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "25-4279",
+   "licence": "제인 25-4279호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "세라젬",
+   "company": "(주)세라젬",
+   "plates": [
+    {
+     "name": "세라젬 마스터 V11",
+     "model": "CGM MB-2501",
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 V11",
+      "마스터 V11",
+      "세라젬 V11"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "26-4123",
+   "licence": "제인 26-4123호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "세라젬",
+   "company": "(주)세라젬",
+   "plates": [
+    {
+     "name": "세라젬 마스터 V9 2027",
+     "model": "CGM MB-2602",
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 V9 2027",
+      "세라젬 의료기기 마스터 V9 2027",
+      "세라젬 V9 2027"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "이름 끝에 (S)가 붙은 V9 2027은 제인 26-4977호입니다. 연도가 없는 V9은 번호가 여러 개라 상자에서 확인해야 합니다."
+  },
+  {
+   "slug": "23-4588",
+   "licence": "제인 23-4588호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "세라젬",
+   "company": "(주)세라젬",
+   "plates": [
+    {
+     "name": "세라젬 마스터 S4",
+     "model": "CGM MS-2301",
+     "seller": "세라젬",
+     "match": [
+      "세라젬 마스터 S4",
+      "세라젬 S4"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "23-4989",
+   "licence": "제인 23-4989호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "누가의료기",
+   "company": "(주)누가의료기",
+   "plates": [
+    {
+     "name": "누가베스트 엔모션",
+     "model": "N7-S",
+     "seller": "누가의료기",
+     "match": [
+      "누가베스트 엔모션",
+      "NUGABEST 엔모션",
+      "엔모션"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "엔모션프로는 제인 23-4062호, 엔모션 베이직은 제인 26-4528호입니다."
+  },
+  {
+   "slug": "15-146",
+   "licence": "제인 15-146호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "누가의료기",
+   "company": "(주)누가의료기",
+   "plates": [
+    {
+     "name": "누가의료기 N5",
+     "model": "N5",
+     "seller": "누가의료기",
+     "match": [
+      "누가의료기 N5"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "24-946",
+   "licence": "제인 24-946호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "성우메디텍 (코웨이 위탁)",
+   "company": "코웨이(주)",
+   "plates": [
+    {
+     "name": "코웨이 비렉스 마사지셋",
+     "model": "MB-M03M",
+     "seller": "코웨이",
+     "match": [
+      "코웨이 비렉스 마사지셋",
+      "비렉스 마사지셋",
+      "마사지셋"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "리클라이닝 마사지셋은 제인 25-4644호로 번호가 다릅니다."
+  },
+  {
+   "slug": "22-5036",
+   "licence": "제인 22-5036호",
+   "kind": "척추 온열기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "대유에이텍",
+   "company": "주식회사 대유에이텍",
+   "plates": [
+    {
+     "name": "위니아미 닥터마사지",
+     "model": null,
+     "seller": null,
+     "match": [
+      "위니아미 닥터마사지",
+      "위니아me 닥터마사지",
+      "위니아 미 접이식 온열 척추건강의료기기"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "식약처 목록에 이 허가는 2024년 6월 7일 취하로 적혀 있습니다. 목록에서 찾은 위니아미 온열기는 이 번호 하나입니다. 파는 곳에 언제 만든 제품인지, 수리를 받을 수 있는지 물어보세요.",
+   "ended": "2024년 6월 7일"
+  },
+  {
+   "slug": "26-4484",
+   "licence": "제인 26-4484호",
+   "kind": "전위 발생기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "세라젬",
+   "company": "(주)세라젬",
+   "plates": [
+    {
+     "name": "세라젬 셀트론 순환 매트",
+     "model": null,
+     "seller": "세라젬",
+     "match": [
+      "세라젬 셀트론 순환 매트",
+      "셀트론 순환 매트"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "매트가 아닌 셀트론 체어는 제인 24-831호입니다."
+  },
+  {
+   "slug": "14-1883",
+   "licence": "제인 14-1883호",
+   "kind": "의료용 진동기",
+   "category": "products-health-massage",
+   "questions": [
+    "health-massage-best-thermal-massage"
+   ],
+   "maker": "온누리헬스케어",
+   "company": "(주)온누리헬스케어",
+   "plates": [
+    {
+     "name": "온누리헬스케어 베스트원",
+     "model": "베스트원",
+     "seller": "온누리헬스케어",
+     "match": [
+      "온누리헬스케어 베스트원"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "23-5184",
+   "licence": "제인 23-5184호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-best-general-3",
+    "health-hearing-transactional-general"
+   ],
+   "maker": "스타키코리아",
+   "company": "(주)스타키코리아",
+   "plates": [
+    {
+     "name": "스타키 제네시스 AI 24 IIC NW",
+     "model": "GENESIS AI 24 IIC NW",
+     "seller": "스타키코리아",
+     "match": [
+      "스타키 제네시스 AI 24 IIC NW",
+      "정부지원보청기 청각장애인전용 제네시스AI 24 IIC NW 인공지능 초소형보청기"
+     ],
+     "sources": []
+    },
+    {
+     "name": "스타키 제네시스 AI 20 IIC NW",
+     "model": "GENESIS AI 20 IIC NW",
+     "seller": "스타키코리아",
+     "match": [
+      "스타키 제네시스 AI 20 IIC NW"
+     ],
+     "sources": []
+    },
+    {
+     "name": "스타키 제네시스 AI 16 IIC NW",
+     "model": "GENESIS AI 16 IIC NW",
+     "seller": "스타키코리아",
+     "match": [
+      "스타키 제네시스 AI 16 IIC NW"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "16, 20, 24는 등급 이름입니다. 같은 제네시스 AI라도 CIC NW는 제인 23-5182호, RIC RT는 수인 23-4827호입니다."
+  },
+  {
+   "slug": "22-4106",
+   "licence": "수인 22-4106호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "Sivantos",
+   "company": "더블유에스오디올로지코리아 유한회사 오퍼레이션 지점",
+   "plates": [
+    {
+     "name": "시그니아 퓨어 C&G 5AX",
+     "model": "Pure C&G 5AX",
+     "seller": "WS오디올로지코리아",
+     "match": [
+      "시그니아 퓨어 C&G 5AX"
+     ],
+     "sources": []
+    },
+    {
+     "name": "시그니아 퓨어 C&G 3AX",
+     "model": "Pure C&G 3AX",
+     "seller": "WS오디올로지코리아",
+     "match": [
+      "시그니아 퓨어 C&G 3AX"
+     ],
+     "sources": []
+    },
+    {
+     "name": "렉스톤 R12 스텔라",
+     "model": "BiCore R-Li",
+     "seller": "WS오디올로지코리아",
+     "match": [
+      "렉스톤 R12 스텔라"
+     ],
+     "sources": [
+      {
+       "title": "렉스톤 제품 페이지",
+       "url": "https://www.rexton.com/ko-kr/hearing-aids/bicore/r-li/"
+      }
+     ]
+    },
+    {
+     "name": "히어닷컴 호라이즌 AX RIC-R",
+     "model": "HORIZON AX RIC-R",
+     "seller": "히어닷컴코리아",
+     "match": [
+      "히어닷컴 호라이즌 AX RIC-R"
+     ],
+     "sources": [
+      {
+       "title": "히어닷컴 상품 정보",
+       "url": "https://www.hearcom.shop/"
+      }
+     ]
+    }
+   ],
+   "note": "3AX와 5AX는 등급 이름입니다. 텔레코일형은 수인 22-4107호입니다. 보청기는 청력검사 결과에 맞춰 조절해 쓰는 기기입니다."
+  },
+  {
+   "slug": "24-1086",
+   "licence": "제인 24-1086호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "올리브유니온",
+   "company": "올리브유니온주식회사",
+   "plates": [
+    {
+     "name": "올리브 에어",
+     "model": null,
+     "seller": "올리브유니온",
+     "match": [
+      "올리브 에어",
+      "올리브 에어 (BK)",
+      "올리브유니온 올리브 에어",
+      "올리브에어 베이직"
+     ],
+     "sources": [
+      {
+       "title": "올리브유니온 상품 정보",
+       "url": "https://oliveunion.shop/"
+      }
+     ]
+    },
+    {
+     "name": "올리브프라임",
+     "model": null,
+     "seller": "올리브유니온",
+     "match": [
+      "올리브프라임"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "이름이 비슷한 올리브맥스는 제인 23-4951호입니다."
+  },
+  {
+   "slug": "23-4951",
+   "licence": "제인 23-4951호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "올리브유니온",
+   "company": "올리브유니온주식회사",
+   "plates": [
+    {
+     "name": "올리브맥스",
+     "model": null,
+     "seller": "올리브유니온",
+     "match": [
+      "올리브맥스"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "올리브 에어는 제인 24-1086호입니다."
+  },
+  {
+   "slug": "25-4639",
+   "licence": "수인 25-4639호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "Huizhou Jinghao",
+   "company": "삼지아이티 주식회사",
+   "plates": [
+    {
+     "name": "피스넷 히어링",
+     "model": "PISnet Hearing",
+     "seller": "삼지아이티",
+     "match": [
+      "피스넷 히어링"
+     ],
+     "sources": [
+      {
+       "title": "롯데온 상품 정보",
+       "url": "https://www.lotteon.com/p/product/LO2408396287"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "25-4225",
+   "licence": "수인 25-4225호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "Huizhou Jinghao",
+   "company": "메드파크(주)",
+   "plates": [
+    {
+     "name": "돌핀스 보청기",
+     "model": "JH-DW5A",
+     "seller": "메드파크",
+     "match": [
+      "돌핀스 보청기",
+      "양쪽 돌핀스"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "23-4024",
+   "licence": "수인 23-4024호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "Sonova",
+   "company": "소노바코리아(유)",
+   "plates": [
+    {
+     "name": "포낙 오데오 루미티",
+     "model": "Audeo L30·L50·L70·L90",
+     "seller": "소노바코리아",
+     "match": [
+      "포낙 오데오 루미티",
+      "포낙 오데오 L30-R",
+      "Phonak Audéo Lumity"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "L30은 루미티의 등급 이름입니다. 식약처 목록에는 루미티라는 이름 없이 Audeo L로 적혀 있습니다."
+  },
+  {
+   "slug": "20-4747",
+   "licence": "수인 20-4747호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "Sonova",
+   "company": "소노바코리아(유)",
+   "plates": [
+    {
+     "name": "포낙 오데오 P30-R",
+     "model": "Phonak Audeo P30-R",
+     "seller": "소노바코리아",
+     "match": [
+      "포낙 오데오 P30-R"
+     ],
+     "sources": []
+    },
+    {
+     "name": "포낙 오데오 P50-R",
+     "model": "Phonak Audeo P50-R",
+     "seller": "소노바코리아",
+     "match": [
+      "포낙 오데오 P50-R"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "P30과 P50은 등급 이름입니다."
+  },
+  {
+   "slug": "24-609",
+   "licence": "D수인 24-609호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "Sonova",
+   "company": "소노바코리아(유)",
+   "plates": [
+    {
+     "name": "포낙 오데오 인피니오 스피어",
+     "model": "Audeo I70·I90-Sphere",
+     "seller": "소노바코리아",
+     "match": [
+      "포낙 오데오 인피니오 스피어",
+      "포낙 인피니오 스피어 계열",
+      "Phonak Audéo Infinio Sphere"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "스피어가 아닌 오데오 인피니오 R은 D수인 24-627호입니다."
+  },
+  {
+   "slug": "24-170",
+   "licence": "D수인 24-170호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "Demant",
+   "company": "디만트코리아(주)",
+   "plates": [
+    {
+     "name": "오티콘 인텐트 miniRITE",
+     "model": "Oticon Intent miniRITE",
+     "seller": "디만트코리아",
+     "match": [
+      "오티콘 인텐트 miniRITE",
+      "오티콘 Intent miniRITE"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "이름이 비슷한 오티콘 질은 수인 26-4267호입니다."
+  },
+  {
+   "slug": "26-4267",
+   "licence": "수인 26-4267호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-best-general-3"
+   ],
+   "maker": "Demant",
+   "company": "디만트코리아(주)",
+   "plates": [
+    {
+     "name": "오티콘 질",
+     "model": "Zeal 1·2·3·4 nxtCIC R",
+     "seller": "디만트코리아",
+     "match": [
+      "오티콘 질",
+      "오티콘 질 (Zeal)",
+      "Oticon Zeal"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "1부터 4까지는 등급 이름이고 모두 이 번호입니다. 보청기는 청력검사 결과에 맞춰 조절해 쓰는 기기입니다."
+  },
+  {
+   "slug": "24-36",
+   "licence": "수인 24-36호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "GN Hearing",
+   "company": "(주)지엔히어링코리아",
+   "plates": [
+    {
+     "name": "SER1762S-DRWC",
+     "model": "SER1762S-DRWC",
+     "seller": "지엔히어링코리아",
+     "match": [
+      "SER1762S-DRWC"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "24-580",
+   "licence": "제인 24-580호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "지엔히어링코리아",
+   "company": "(주)지엔히어링코리아",
+   "plates": [
+    {
+     "name": "SER17ITC-DWC",
+     "model": "SER17ITC-DWC",
+     "seller": "지엔히어링코리아",
+     "match": [
+      "SER17ITC-DWC"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "모델명 끝에 LP, MP, HP, UP가 더 붙은 제품은 수인 24-354호입니다."
+  },
+  {
+   "slug": "24-681",
+   "licence": "제인 24-681호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-best-general-3"
+   ],
+   "maker": "스타키코리아",
+   "company": "(주)스타키코리아",
+   "plates": [
+    {
+     "name": "스타키 시그니처 IIC NW",
+     "model": "SIGNATURE 16·20·24 IIC NW",
+     "seller": "스타키코리아",
+     "match": [
+      "스타키 시그니처 IIC NW",
+      "Starkey Signature IIC NW",
+      "Starkey 시그니처(IIC)"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "충전식인 CIC R NW는 제인 24-682호, 건전지를 쓰는 CIC NW는 제인 24-679호입니다."
+  },
+  {
+   "slug": "24-682",
+   "licence": "제인 24-682호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-best-general-3"
+   ],
+   "maker": "스타키코리아",
+   "company": "(주)스타키코리아",
+   "plates": [
+    {
+     "name": "스타키 시그니처 CIC R NW",
+     "model": "SIGNATURE 12·16·20·24 CIC R NW",
+     "seller": "스타키코리아",
+     "match": [
+      "스타키 시그니처 CIC R NW",
+      "Starkey Signature CIC R NW",
+      "스타키 시그니처 충전형"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "더 작은 IIC NW는 제인 24-681호로 번호가 다릅니다."
+  },
+  {
+   "slug": "18-4482",
+   "licence": "수인 18-4482호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-best-general-3"
+   ],
+   "maker": "Sivantos",
+   "company": "더블유에스오디올로지코리아 유한회사 오퍼레이션 지점",
+   "plates": [
+    {
+     "name": "시그니아 실크 Nx",
+     "model": "Silk 3Nx·5Nx·7Nx",
+     "seller": "WS오디올로지코리아",
+     "match": [
+      "시그니아 실크 Nx",
+      "Signia Silk Nx",
+      "Signia Silk Nx CIC"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "새로 나온 실크 C&G IX는 수인 24-244호와 수인 24-549호입니다."
+  },
+  {
+   "slug": "22-4107",
+   "licence": "수인 22-4107호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "Sivantos",
+   "company": "더블유에스오디올로지코리아 유한회사 오퍼레이션 지점",
+   "plates": [
+    {
+     "name": "시그니아 퓨어 C&G T 5AX",
+     "model": "Pure C&G T 5AX",
+     "seller": "WS오디올로지코리아",
+     "match": [
+      "시그니아 퓨어 C&G T 5AX"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "이름에 T가 없는 퓨어 C&G 5AX는 수인 22-4106호입니다."
+  },
+  {
+   "slug": "22-4098",
+   "licence": "수인 22-4098호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-transactional-general"
+   ],
+   "maker": "Starkey",
+   "company": "(주)스타키코리아",
+   "plates": [
+    {
+     "name": "스타키 이볼브 AI 2000 RIC R",
+     "model": "Starkey Evolv AI 2000 RIC R",
+     "seller": "스타키코리아",
+     "match": [
+      "스타키 이볼브 AI 2000 RIC R",
+      "Starkey Evolv AI 2000 RIC R"
+     ],
+     "sources": []
+    }
+   ],
+   "note": "2000은 등급 이름입니다. 같은 이볼브 AI 2000이라도 귓속형은 번호가 다릅니다."
+  },
+  {
+   "slug": "22-4329",
+   "licence": "수인 22-4329호",
+   "kind": "보청기",
+   "category": "products-health-hearing",
+   "questions": [
+    "health-hearing-best-general-3"
+   ],
+   "maker": "Sonova",
+   "company": "소노바코리아(유)",
+   "plates": [
+    {
+     "name": "포낙 비르토 P 티타늄",
+     "model": "Phonak Virto P70-Titanium·P90-Titanium",
+     "seller": "소노바코리아",
+     "match": [
+      "포낙 비르토 P 티타늄",
+      "Virto P-Titanium",
+      "Phonak Virto P-Titanium"
+     ],
+     "sources": []
+    }
+   ]
+  }
+ ],
+ "outside": {
+  "브랜드·제품군": [
+   "247봄",
+   "ACUVUE brand",
+   "Acuve",
+   "Alcon",
+   "Braun ThermoScan",
+   "Cimilre Free-T3",
+   "CooperVision",
+   "CooperVision (콘택트렌즈 제조사)",
+   "Genesis AI IIC",
+   "Haakaa 실리콘 수동 유축기",
+   "HuBDIC",
+   "HydraLuxe",
+   "InBody",
+   "Jabra",
+   "Medela",
+   "Medela Freestyle breast pump line",
+   "Medela breast pump",
+   "Oticon",
+   "Oticon F300 / Zircon hearing-aid entry-level line",
+   "Own IIC",
+   "Phonak",
+   "Signia",
+   "Signia Insio IX",
+   "Signia Silk series",
+   "Spectra",
+   "Starkey",
+   "Starkey Genesis AI",
+   "Starkey Genesis AI 20",
+   "Widex",
+   "녹십자",
+   "녹십자 혈당측정기",
+   "누가베스트 (Nuga Best)",
+   "다비치 라이트 시리즈",
+   "다비치렌즈",
+   "덱스콤",
+   "렌즈타운 247봄",
+   "루미문",
+   "루미티",
+   "리브레",
+   "리사운드",
+   "마이데이 (콘택트렌즈)",
+   "마이크로라이프",
+   "메델라",
+   "메델라 스윙",
+   "메디컬 팬텀 시리즈",
+   "메디텍 자동 전자 혈압계",
+   "바디프랜드",
+   "바디프랜드 메디컬 시리즈",
+   "바로잰 (혈당측정기)",
+   "바슈롬 레이셀",
+   "베스트케어 (혈압계 브랜드)",
+   "벨톤",
+   "벨톤 세린 17",
+   "벨톤 어메이즈",
+   "벨톤 인비전",
+   "보이러 상완형 자동 전자 혈압계",
+   "보이러(Beurer)",
+   "붐케어",
+   "브라운 irt 시리즈",
+   "브라운 귀체온계",
+   "브라운 귀체온계 (IRT-6030 / IRT-6510 / IRT-6520)",
+   "브라운 체온계",
+   "브라운(Braun) 적외선 귀 체온계",
+   "비렉스 (코웨이) 척추온열 제품",
+   "비르토",
+   "비르토 (Virto)",
+   "비르토 파라다이스 (Virto Paradise)",
+   "비타그램",
+   "세라젬",
+   "세라젬 마스터 V 시리즈",
+   "세라젬 마스터 V 컬렉션",
+   "세라젬 마스터 시리즈",
+   "세린",
+   "스타키 Evolv AI 1200",
+   "스타키 Genesis AI 16",
+   "스타키 Genesis AI 24",
+   "스타키 시그니처 시리즈",
+   "스타키 엣지AI",
+   "스타키 제네시스 AI 16",
+   "스타키 제네시스 AI 충전식 귓속형",
+   "스펙트라 S시리즈",
+   "스펙트라 Wearable",
+   "스펙트라 수동유축기",
+   "시그니아 Active",
+   "시그니아 Styletto",
+   "시그니아 실크",
+   "시그니아 인시오",
+   "시그니아 퓨어 2AX",
+   "시그니아 퓨어 C&G IX",
+   "시그니처 (보청기 시리즈)",
+   "시밀레 에코",
+   "시밀레 프리티",
+   "시밀레 프리티 V3",
+   "시밀레 프리티 플러스 유축기",
+   "시밀레 핸즈프리",
+   "시티즌 혈압측정기",
+   "아이센스 케어센스 N 시리즈",
+   "아이센스 케어센스 시리즈",
+   "아큐-첵(Accu-Chek)",
+   "아큐첵",
+   "알콘",
+   "애보트 프리스타일 리브레",
+   "에어옵틱스",
+   "오렌즈",
+   "오렌즈 (O-LENS) 먼슬리 라인",
+   "오므론",
+   "오므론 (Omron)",
+   "오므론 360° 피트커프",
+   "오므론(Omron)의 팔뚝형 자동 전자 혈압계",
+   "오운",
+   "오티콘 F 시리즈",
+   "오티콘 F200",
+   "오티콘 F300",
+   "오티콘 F400 (Oticon)",
+   "오티콘 F500",
+   "오티콘 Own 시리즈",
+   "오티콘 루비",
+   "오티콘 모어",
+   "오티콘 모어 3",
+   "오티콘 오운 IIC",
+   "오티콘 초소형 고막형 (IIC) 라인업",
+   "인시오 (Insio)",
+   "인텐트",
+   "제스파",
+   "존슨앤드존슨 - 아큐브 오아시스",
+   "카스 (CAS)",
+   "케어센스",
+   "쿠퍼비전 바이오메딕스",
+   "크림앤스윗",
+   "클라렌",
+   "클라렌 오투오투(O2O2) 컬러 시리즈",
+   "트랜스텍 자동전자 혈압측정기",
+   "파라다이스 P30",
+   "파라다이스 P50",
+   "퍼스콘",
+   "포낙 P30",
+   "포낙 루미티 L30",
+   "포낙 오데오",
+   "포낙 오데오 파라다이스",
+   "포티니",
+   "폴리그린",
+   "퓨어 IX",
+   "하카 실리콘 유축기",
+   "한양의료기",
+   "한일의료기",
+   "헤겐",
+   "휴비딕 비접촉 체온계"
+  ],
+  "번호가 여럿": [
+   "Bausch & Lomb ULTRA",
+   "Oticon Ruby miniRITE R",
+   "Signia Insio IX IIC",
+   "글루코랩",
+   "다비치렌즈 라이트 오브제 초코",
+   "라이트 셀레네 브라운",
+   "라이트 하이틴트 브라운",
+   "렌즈타운 시티오브 블랙",
+   "리얼링 브라운 콘택트렌즈",
+   "마이피픈 포레아 카멜",
+   "미셀리아 페일 초코",
+   "비비링 브라운 콘택트렌즈",
+   "세라젬 마스터 V9",
+   "시그니아 Insio C&G IX CIC",
+   "시밀레 M1",
+   "알콘 나이트 앤 데이",
+   "알콘 에어옵틱스 나이트앤데이 (Alcon Night & Day Aqua)",
+   "오렌즈 글로이 내츄럴 모카 브라운",
+   "오렌즈 글로이 내츄럴 콘택트렌즈",
+   "오렌즈 글로이 블랙",
+   "오렌즈 글로이 콘택트렌즈",
+   "오렌즈 글로이티어",
+   "오렌즈 글로이티어 브라운",
+   "오렌즈 누디링",
+   "오렌즈 누디링 차콜블랙",
+   "오렌즈 누디링 퓨어베이지",
+   "오렌즈 레인 모카",
+   "오렌즈 리얼링 그레이",
+   "오렌즈 비비링",
+   "오렌즈 오투에디션",
+   "오상헬스케어 글루코랩",
+   "오아시스 맥스",
+   "오투에디션",
+   "유니맘 미뉴엣",
+   "유한양행 당큐첵",
+   "케어센스 듀얼",
+   "케어센스2 플러스",
+   "클라렌 오투오투 원데이",
+   "탑앤탑 VG 8.5",
+   "하카 실리콘 유축기 2세대"
+  ],
+  "판매처·서비스": [
+   "렌즈미",
+   "다비치안경",
+   "다비치 (안경원)",
+   "렌즈타운",
+   "렌즈뱅크",
+   "렌즈아울렛",
+   "으뜸50안경",
+   "으뜸50",
+   "올리브영",
+   "카카오쇼핑",
+   "카카오톡 채널",
+   "SSG",
+   "세라젬몰",
+   "세라젬 웰카페",
+   "세라젬 웰라운지",
+   "코스트코 보청기센터",
+   "롯데하이마트",
+   "국민건강보험공단",
+   "빅코너몰",
+   "JY인터몰",
+   "케어센스몰 자가혈당측정기"
+  ],
+  "앱": [
+   "SmartLog",
+   "스마트로그",
+   "Sense365",
+   "글루코핏 혈당관리 베이직"
+  ],
+  "음성증폭기": [
+   "대경플러스 원음 VA20",
+   "VA20",
+   "키미mall A3",
+   "귓속형 보청기 초소형 노인 어르신 보청기 a3 음성 증폭기",
+   "스타키 블루투스 충전식 음성증폭기 CS10",
+   "캔디 골전도 음성증폭기 BE-33",
+   "골전도 음성증폭기 BE-22",
+   "메디위 BE-22",
+   "지음 음성증폭기 충전식 2개 1세트",
+   "주닉스 EG7",
+   "루이모 노인보청 음성 증폭기",
+   "휘스몰 블루투스음성증폭기",
+   "휘스몰 초소형 증폭기",
+   "탑퀄리티 3세대",
+   "탑퀄리티 최고급 3세대 초소형 청력보조기 음성증폭기 일상생활용 피부톤 3컬러",
+   "럽럽아이"
+  ],
+  "렌즈 관리용품": [
+   "드림아이 드롭 15ml 렌즈 습윤제 소프트 하드 컬러렌즈 건조함 완화",
+   "DreamEye Drop",
+   "드롭 드림아이2",
+   "가이아코리아 아이프리미엄 플러스 습윤액 15ml 3병",
+   "가이아코리아 애니데이 드롭 렌즈 습윤액",
+   "드롭오투 히알루론산 함유 렌즈습윤제",
+   "코오롱제약 더아이즈 U렌즈 드롭액 (16ml, 1개)",
+   "닥터하이드로픽 아이케어 히알루론산 프로비타민 콘택트 렌즈 습윤제 보습액",
+   "렌즈 습윤제V2 데이케어 히알루론산 습윤액 소프트 하드 드림",
+   "닉스케어 콘택트렌즈 보존액 소프트 360ml 3개",
+   "아이원케어 드림렌즈 프리미엄 식염수 데이워시 160ml 10개 히알루론산 트레할로스 함유",
+   "옵티프리 렌즈세척액 에이오셉 360ml 2개 + 퓨어모이스트 300ml 1개",
+   "옵티프리 렌즈세척액 에이오셉 플러스 360ml 2개",
+   "옵티프리 렌즈세척액 에이오셉 플러스 360ml 1개",
+   "퍼렌즈 아이오프너 초보자 렌즈착용도구 렌즈 끼는 도구 인서터 눈고정 넣는기구 케이스 세트",
+   "퍼주는사장님 토끼 렌즈 케이스",
+   "한울숨 하드렌즈 흡착 집게 렌즈용품 렌즈착용 렌즈스틱 안경용품",
+   "에이치플러스몰 렌즈집게 소프트렌즈 렌즈관리 렌즈착용 렌즈케이스",
+   "메루루 원데이 소프트 콘택트렌즈 착용분리 툴",
+   "NEW A09R 일회용 소프트 렌즈 컬러 콘택트렌즈 RGP 및 오르쓰 Orth 용 휴대용 초음파 콘택트렌즈 클리너",
+   "스토어-이유 콘택트렌즈세척기 반자동 회전 렌즈세척기 스카이"
+  ],
+  "식약처 목록에 없음": [
+   "몸코지 M5",
+   "맘코지 S12 Pro",
+   "맘코지 시리즈",
+   "eufy S1 Pro",
+   "Elvie",
+   "Elvie Stride",
+   "Elvie Pump",
+   "Willow Go",
+   "란시노 디스크리트듀오",
+   "프리다맘 수동 유축기",
+   "MDHearing NEO XS PRO",
+   "MDHearing VOLT MAX 2",
+   "MDHearing Volt 4",
+   "Audien Atom Pro 2",
+   "Audien Atom X",
+   "ELEHEAR Delight",
+   "Elehear Beyond Pro",
+   "Lexie B2 (Bose 기반)",
+   "Yeasound RIC800",
+   "Sony CRE-C20",
+   "Phonak Lyric",
+   "Phonak Lyric 4",
+   "금강보청기 뫼비우스 4",
+   "금강보청기 뫼비우스 16",
+   "금강보청기 뫼비우스4 초소형보청기 청각사방문관리",
+   "올커뮤니케이션 스마트힐 CIC",
+   "Anytime CT3",
+   "Anytime 4",
+   "Anytime 5",
+   "테루모 메디세이프핏 스마일",
+   "Oxiline Pressure XS Pro",
+   "Vicks SpeedRead V912US",
+   "인퓨즈",
+   "바슈롬 인퓨스 (INFUSE)",
+   "Bausch + Lomb INFUSE Daily Disposable"
+  ]
+ }
+}
