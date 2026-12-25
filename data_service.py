@@ -4,6 +4,7 @@ from datetime import date, datetime, timezone
 from http.client import HTTPSConnection, HTTPException
 import json
 import re
+import time
 import unicodedata
 from urllib.parse import urlencode
 
@@ -19,9 +20,10 @@ _MAX_BYTES = 8 * 1024 * 1024
 class DataError(Exception):
     """Messages are safe for the UI. Never include response bodies or credentials."""
 
-    def __init__(self, message, *, retry_after=None):
+    def __init__(self, message, *, retry_after=None, status=None):
         super().__init__(message)
         self.retry_after = retry_after
+        self.status = status  # HTTP status, when the server answered
 
 
 def _unique_fields(pairs):
@@ -47,11 +49,11 @@ def _get(key, path, **params):
             reason = ("GenRank.com API 요청 한도에 도달했습니다."
                       if res.status == 429 else "GenRank.com이 잠시 응답하지 않습니다.")
             when = f"{delay}초 후" if delay else "잠시 후"
-            raise DataError(f"{reason} {when} 다시 시도해 주세요.", retry_after=delay)
+            raise DataError(f"{reason} {when} 다시 시도해 주세요.", retry_after=delay, status=res.status)
         if res.status in (401, 403):
-            raise DataError("GenRank.com API 키와 조회 권한을 확인해 주세요.")
+            raise DataError("GenRank.com API 키와 조회 권한을 확인해 주세요.", status=res.status)
         if res.status != 200:
-            raise DataError("GenRank.com에서 해당 주의 자료를 가져오지 못했습니다.")
+            raise DataError("GenRank.com에서 해당 주의 자료를 가져오지 못했습니다.", status=res.status)
         if res.getheader("X-GenRank-Stale") is not None:
             raise DataError("GenRank.com에 이전 응답만 있어 갱신을 보류했습니다.")
         size = res.getheader("Content-Length")
@@ -115,7 +117,7 @@ def _require_week(responses):
         raise DataError("한 주의 AI 응답이 모두 실패해 해당 기간의 집계를 보류했습니다.")
 
 
-def _read_case(key, weeks, case, previous):
+def _read_case(key, weeks, case, previous, pause=0):
     slug = _SLUGS[case]
     # Preserve the original display order and verified aliases from the snapshot.
     # The results route supplies names and slugs, not an alias directory.
@@ -136,6 +138,7 @@ def _read_case(key, weeks, case, previous):
         return eid
 
     for week in weeks:
+        time.sleep(pause)
         payload = _get(key, f"questions/{slug}/results", week=week)
         if payload["week_start"] != week or payload["question"]["slug"] != slug:
             raise DataError("요청한 질문 또는 측정 주와 응답이 일치하지 않습니다.")
@@ -175,7 +178,7 @@ def _read_case(key, weeks, case, previous):
     return dict(slug=slug, question=question, entities=list(devices.values()), responses=answers)
 
 
-def refresh(key: str, previous: dict, *, force=False) -> dict:
+def refresh(key: str, previous: dict, *, force=False, pause=0) -> dict:
     """Check once, then fetch four weekly results per case without mutating the snapshot."""
     if not isinstance(key, str) or not re.fullmatch(r"grk_[!-~]+", key):
         raise DataError("GenRank.com API 키를 확인해 주세요.")
@@ -185,7 +188,7 @@ def refresh(key: str, previous: dict, *, force=False) -> dict:
             return previous
         if len(weeks) != 4:
             raise DataError("측정을 완료한 4개 주를 모두 확인할 수 없습니다.")
-        cases = {case: _read_case(key, weeks, case, previous["cases"][case])
+        cases = {case: _read_case(key, weeks, case, previous["cases"][case], pause)
                  for case in _SLUGS}
         snapshot = dict(weeks=weeks, fetchedAt=datetime.now(timezone.utc).isoformat(), cases=cases)
         if key in json.dumps(snapshot, ensure_ascii=False):

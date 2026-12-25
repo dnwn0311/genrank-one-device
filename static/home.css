@@ -1,0 +1,25 @@
+/* Home page lists and the comparison form. */
+.when{margin-top:8px;font-size:16px;font-weight:650}
+.others{margin-top:14px;font-size:14px}
+.others li,.list li{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid var(--deep)}
+.others span,.list span{flex:none;color:var(--soft)}.list li{align-items:center;min-height:44px}
+.list small{display:block;font-size:13px;color:var(--soft)}.list summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid var(--deep);font-weight:750;cursor:pointer}.list summary::after{content:"펼치기";font-size:13px;font-weight:600;margin-left:12px}.list summary span{margin-left:auto}.list details[open]>summary::after{content:"접기"}.list details>ul{padding:2px 0 14px 12px}
+/* The whole height of a row is the touch target, not only the words. */
+.list li{padding-block:0}.list li>a,.list li div>a{display:block;padding-block:10px}.list li small{margin-top:-8px;padding-bottom:10px}
+.alike li{padding-block:7px}.alike li>div{flex:1}.alike li p{display:flex;flex-wrap:wrap;gap:0 12px;line-height:28px;white-space:nowrap}.alike li p span{margin-left:auto;text-align:right}.alike li a{flex:none;display:flex;align-items:center;min-height:44px}
+form{display:grid;gap:18px;margin-top:16px}
+.row{display:flex;align-items:center;gap:4px;min-height:44px}
+label{font-size:14px;font-weight:700}.row label{margin-right:auto}
+.row button{flex:none;min-height:44px;padding:0 6px;border:0;background:none;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+input{width:100%;min-height:50px;padding:0 12px;border:2px solid var(--ink);border-radius:5px;background:var(--label);font-size:16px}
+.boxno{margin-top:12px}.boxno input{margin:4px 0 6px}
+.keep{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}.keep input{flex:none;width:20px;min-height:20px;margin:0;accent-color:var(--ink)}
+form .main{margin-top:0}
+.note{margin-top:12px;padding:10px 12px;border:2px solid var(--ink);border-radius:5px;font-size:14px}
+.note button{border:0;background:none;padding:0;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* Shown only when the script is late or missing. */
+.wait{animation:late 0s 3s both}@keyframes late{from{visibility:hidden}to{visibility:visible}}
+#answer{margin-top:20px;scroll-margin-top:16px;font-size:18px;font-weight:700}#answer:empty{display:none}#answer span{white-space:nowrap}
+#shown>a{display:inline-flex;align-items:center;min-height:44px}#shown>.plate{margin-top:12px}
+.plate h3 small{margin-right:8px;padding:2px 6px;border:1px solid;border-radius:3px;font-size:12px;font-weight:700;vertical-align:2px}
+@media(min-width:760px){form{grid-template-columns:1fr 1fr;column-gap:16px}form .main{justify-self:start}}

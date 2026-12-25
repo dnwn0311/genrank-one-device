@@ -1,0 +1,109 @@
+/* The page is the back of a device: grey housing, white rating plates, two printing inks. */
+/* fonts: written by make_fonts.py, do not edit by hand */
+@font-face{font-family:"Plate KR";src:url(font/1.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+A0-235}
+@font-face{font-family:"Plate KR";src:url(font/2.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+236-3D2}
+@font-face{font-family:"Plate KR";src:url(font/3.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+3D3-1E22}
+@font-face{font-family:"Plate KR";src:url(font/4.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+1E23-1FC1}
+@font-face{font-family:"Plate KR";src:url(font/5.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+1FC2-24F3}
+@font-face{font-family:"Plate KR";src:url(font/6.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+24F4-33C3}
+@font-face{font-family:"Plate KR";src:url(font/7.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+33C4-ADA1}
+@font-face{font-family:"Plate KR";src:url(font/8.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+ADA2-AF3D}
+@font-face{font-family:"Plate KR";src:url(font/9.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+AF3E-B0DC}
+@font-face{font-family:"Plate KR";src:url(font/10.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+B0DD-B27B}
+@font-face{font-family:"Plate KR";src:url(font/11.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+B27C-B42E}
+@font-face{font-family:"Plate KR";src:url(font/12.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+B42F-B5CF}
+@font-face{font-family:"Plate KR";src:url(font/13.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+B5D0-B763}
+@font-face{font-family:"Plate KR";src:url(font/14.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+B764-B90C}
+@font-face{font-family:"Plate KR";src:url(font/15.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+B90D-BABE}
+@font-face{font-family:"Plate KR";src:url(font/16.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+BABF-BC60}
+@font-face{font-family:"Plate KR";src:url(font/17.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+BC61-BE06}
+@font-face{font-family:"Plate KR";src:url(font/18.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+BE07-BF9C}
+@font-face{font-family:"Plate KR";src:url(font/19.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+BF9D-C13B}
+@font-face{font-family:"Plate KR";src:url(font/20.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+C13D-C2E5}
+@font-face{font-family:"Plate KR";src:url(font/21.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+C2E6-C479}
+@font-face{font-family:"Plate KR";src:url(font/22.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+C47A-C639}
+@font-face{font-family:"Plate KR";src:url(font/23.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+C63A-C7F3}
+@font-face{font-family:"Plate KR";src:url(font/24.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+C7F4-C99E}
+@font-face{font-family:"Plate KR";src:url(font/25.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+C99F-CB38}
+@font-face{font-family:"Plate KR";src:url(font/26.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+CB39-CCD5}
+@font-face{font-family:"Plate KR";src:url(font/27.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+CCD6-CE77}
+@font-face{font-family:"Plate KR";src:url(font/28.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+CE79-D018}
+@font-face{font-family:"Plate KR";src:url(font/29.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+D019-D1C1}
+@font-face{font-family:"Plate KR";src:url(font/30.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+D1C2-D35E}
+@font-face{font-family:"Plate KR";src:url(font/31.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+D35F-D4FB}
+@font-face{font-family:"Plate KR";src:url(font/32.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+D4FC-D6AD}
+@font-face{font-family:"Plate KR";src:url(font/33.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+D6AE-E0C9}
+@font-face{font-family:"Plate KR";src:url(font/34.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+E0CA-1F137}
+@font-face{font-family:"Plate KR";src:url(font/35.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+1F138-F0002}
+@font-face{font-family:"Plate KR";src:url(font/core.woff2) format("woff2");font-weight:500 850;font-display:swap;unicode-range:U+20-7E,U+AE,U+B7,U+DF,U+E9,U+3C2-3C3,U+2018-2019,U+201C-201D,U+2026,U+203A,U+2120,U+2122,U+3001,U+3139,U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC11,U+AC15,U+AC19,U+AC1C,U+AC70,U+AC74,U+AC78,U+AC80,U+AC83,U+AC8C,U+AC90,U+ACA8,U+ACB0,U+ACB9,U+ACBC-ACBD,U+ACC4,U+ACE0,U+ACE8,U+ACF3,U+ACF5,U+ACFC,U+AD00,U+AD04,U+AD11,U+AD50,U+AD6C-AD6D,U+AD70,U+AD7F,U+AD8C,U+ADC0,U+ADD3,U+ADF8,U+ADFC,U+AE00,U+AE08-AE09,U+AE30,U+AE34,U+AE4C,U+AED8,U+AF34,U+AFB8,U+AFC9,U+AFD4,U+B00C,U+B010,U+B04A,U+B05D,U+B07C,U+B098-B099,U+B09C,U+B0A0,U+B0A8,U+B0B4,U+B0BC,U+B108,U+B118,U+B123-B125,U+B137,U+B144,U+B178-B179,U+B1E8,U+B204,U+B208,U+B20C,U+B258,U+B274,U+B284,U+B290,U+B294,U+B2A5,U+B2AC,U+B2C8-B2C9,U+B2CC,U+B2D8-B2D9,U+B2DD,U+B2E4-B2E5,U+B2E8,U+B2EC,U+B2F4-B2F5,U+B2F7,U+B2F9,U+B300,U+B311,U+B354,U+B36E,U+B370-B371,U+B378,U+B381,U+B3C4-B3C5,U+B3CC,U+B3D9,U+B410,U+B418,U+B41C,U+B429,U+B450,U+B454,U+B458,U+B4A4,U+B4B7,U+B4C0,U+B4DC,U+B4E0,U+B4E4,U+B4F1,U+B514-B515,U+B530,U+B54C,U+B5A4,U+B5BB-B5BC,U+B610,U+B69D,U+B73B,U+B744,U+B77C,U+B780,U+B78C,U+B791,U+B798-B799,U+B79C,U+B7AC,U+B7EC,U+B7F4,U+B7FC,U+B808-B809,U+B80C,U+B824-B825,U+B838,U+B85C-B85D,U+B860,U+B86C,U+B86F,U+B8CC,U+B8E8-B8E9,U+B958,U+B974,U+B978,U+B97C,U+B984-B985,U+B9AC-B9AD,U+B9B0,U+B9BC-B9BD,U+B9C1,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9D0,U+B9D8,U+B9DE,U+B9E4-B9E5,U+B9E8,U+BA38,U+BA3C,U+BA40,U+BA54,U+BA5C,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BAB0,U+BABB,U+BB34,U+BB36,U+BB38,U+BB3C,U+BB50,U+BBA4,U+BBC0,U+BBF8,U+BBFC,U+BC00,U+BC14-BC15,U+BC18,U+BC1B-BC1C,U+BC24,U+BC29,U+BC30,U+BC84,U+BC88,U+BC95,U+BCA0,U+BCA4,U+BCA8,U+BCC0,U+BCC4,U+BCD1,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD04-BD05,U+BD24,U+BD80,U+BD84,U+BD88,U+BD90,U+BD99,U+BDF0,U+BE0C,U+BE14,U+BE44-BE45,U+BE60,U+BF40,U+C0AC,U+C0B0,U+C0B4,U+C0BC,U+C0C1,U+C0C8-C0C9,U+C0DD,U+C0E4,U+C0F5,U+C11C,U+C120,U+C124,U+C131,U+C138,U+C13C,U+C140,U+C149,U+C14B-C14C,U+C158,U+C18C-C18D,U+C190,U+C19C,U+C1A1,U+C1FC,U+C218,U+C21C,U+C22B,U+C26C,U+C288,U+C2A4,U+C2A8,U+C2AC,U+C2B5,U+C2B7,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C2EC-C2ED,U+C2F1,U+C368,U+C4F0,U+C4F4,U+C4F8,U+C501,U+C528,U+C544-C545,U+C548,U+C54A,U+C54C,U+C555,U+C558,U+C55E,U+C560-C561,U+C564,U+C571,U+C57C-C57D,U+C591,U+C5B4-C5B5,U+C5B8,U+C5BC,U+C5C4-C5C8,U+C5D0,U+C5D4,U+C5D8,U+C5E0,U+C5E3,U+C5EC-C5ED,U+C5F0,U+C5F4,U+C5FC,U+C601,U+C606,U+C608,U+C624,U+C628,U+C62C,U+C62E,U+C634-C635,U+C640,U+C644,U+C654,U+C678,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C1,U+C6CC,U+C6D0,U+C6D4,U+C6E0,U+C6E8,U+C6F0,U+C704,U+C717,U+C719,U+C720-C721,U+C724,U+C73C,U+C740,U+C744,U+C74C,U+C758,U+C774,U+C778,U+C77C-C77D,U+C784-C785,U+C787-C788,U+C790-C791,U+C798,U+C7A5,U+C7AC,U+C7B0,U+C7B4,U+C800-C801,U+C804,U+C808,U+C810-C811,U+C815,U+C81C,U+C820,U+C824,U+C82C,U+C838,U+C83C,U+C84C,U+C870-C871,U+C874,U+C885,U+C88B,U+C8FC,U+C900,U+C90D,U+C911,U+C918,U+C988,U+C98C,U+C99D,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D1,U+C9DC-C9DD,U+C9E7,U+C9F8,U+CABD,U+CC28-CC29,U+CC3D-CC3E,U+CC44,U+CC98-CC99,U+CC9C,U+CCAB,U+CCAD,U+CCB4-CCB5,U+CCD0,U+CD08-CD09,U+CD1D,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA9,U+CDB0,U+CDC4,U+CDE8,U+CE04,U+CE20-CE21,U+CE58,U+CE68,U+CE6D,U+CE74,U+CE78,U+CE7C,U+CE94,U+CEA1,U+CEA3,U+CEE4,U+CEE8,U+CEEC,U+CEF4,U+CF00,U+CF13,U+CF54,U+CF58,U+CF5C,U+CF64,U+CF70,U+CFE0,U+D050,U+D058,U+D06C,U+D074,U+D0A4,U+D0B9,U+D0C0-D0C1,U+D0C8,U+D0D0,U+D0DC-D0DD,U+D0E0,U+D0ED,U+D130,U+D134,U+D138,U+D14C-D14D,U+D150,U+D154,U+D15C,U+D1A0,U+D1A4,U+D1B5,U+D22C,U+D2B8-D2B9,U+D2BC,U+D2C0,U+D2F0-D2F1,U+D2F4,U+D30C,U+D310,U+D314,U+D328-D329,U+D37C,U+D384,U+D398-D399,U+D3B8,U+D3BC,U+D3EC,U+D3F0,U+D401,U+D45C,U+D480,U+D488,U+D4E8,U+D504,U+D50C,U+D53C-D53D,U+D540,U+D544,U+D54F,U+D551,U+D558-D559,U+D55C,U+D560,U+D568-D569,U+D56D,U+D574,U+D578,U+D588-D589,U+D5C8,U+D5D8,U+D5E4,U+D5EC,U+D5F7,U+D600,U+D604,U+D608,U+D615,U+D638,U+D654-D655,U+D658,U+D68C,U+D6A8,U+D734,U+D788,U+D78C,U+D7A3}
+/* end of fonts */
+:root{color-scheme:light;--case:#c9cdc8;--deep:#b7bcb6;--ink:#141816;--soft:#434a46;--label:#fff;--red:#cf2318;--cyan:#007a8a;--key:#141816}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--case);color:var(--ink);font:500 16px/1.55 "Plate KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-feature-settings:"tnum";word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;overflow-x:clip;letter-spacing:-.01em}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* A larger target for a finger. It moves no line, because the links are inline. */
+p a{padding-block:4px}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+/* Buttons wait for the script but keep their place, so nothing jumps when it arrives. page.html undoes this without one. */
+[data-overlay][hidden],.acts button[hidden]{display:flex!important;visibility:hidden}
+.skip{position:absolute;top:-100px}.skip:focus{top:8px;left:8px;background:#fff;padding:12px;z-index:9}
+header,main,footer{width:min(100% - 32px,560px);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-size:14px}
+header a{display:flex;align-items:center;min-height:44px}
+.brand{font-weight:800;font-size:16px;text-decoration:none}
+h1{font-size:clamp(25px,7.2vw,38px);line-height:1.22;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:21px;line-height:1.35;font-weight:780;letter-spacing:-.025em;text-wrap:balance}
+.ask{margin-top:8px;font-size:14px;color:var(--soft)}
+.fine,.limit{font-size:13px;color:var(--soft);line-height:1.6}
+
+.stage{position:relative;display:grid;gap:10px;margin-top:12px;isolation:isolate}
+.plate{background:var(--label);border:2px solid currentColor;border-radius:5px;padding:9px 12px 8px;color:var(--key);display:grid;grid-template-rows:1fr auto}
+.plate.red{color:var(--red)}.plate.cyan{color:var(--cyan);mix-blend-mode:multiply}
+/* Only the name row is a drag handle, so a finger on the plate still scrolls the page. */
+[data-ready] :not(.over)>.cyan h3{touch-action:none;cursor:grab;background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 6px) right center/22px 14px no-repeat;padding-right:30px}
+.plate h3{font-size:clamp(15px,4.7vw,19px);line-height:1.37;font-weight:800;letter-spacing:-.02em}
+.plate dl{border-top:2px solid;margin-top:5px}
+.plate dl div{display:grid;grid-template-columns:clamp(3.7em,18vw,4.5em) 1fr;align-items:baseline;padding:2px 0;border-bottom:1px solid;line-height:1.4}
+.plate dl div:last-child{border:0}
+.plate dt{font-size:12.5px;font-weight:600}.plate dd{font-size:clamp(13px,3.9vw,15px);font-weight:700}
+.plate div:nth-child(2) dd{font-size:clamp(18px,5.7vw,22px);font-weight:850}
+/* Equal rows print twice in one place and turn black. Rows that differ stack, the red plate always above.
+   Both plates use the rows of the stage, so a long name on one of them also moves the lines of the other. */
+@supports(grid-template-rows:subgrid){
+.over{grid-template-rows:repeat(10,auto);gap:0}
+.over .plate{grid-area:1/1/-1/-1}
+.over .plate,.over dl{display:grid;grid-template-rows:subgrid}
+.over .red h3{grid-row:1}.over .cyan h3{grid-row:2}.over dl{grid-row:3/-1}
+.over dl div{grid-row:span 2}.over .diff{grid-template-rows:subgrid}
+.over .diff dt{grid-row:1/3;align-self:center}.over .red .diff dd{grid-row:1}.over .cyan .diff dd{grid-row:2}
+}
+
+.main{width:100%;min-height:52px;margin-top:12px;border:2px solid var(--ink);border-radius:5px;background:var(--ink);color:#fff;font-weight:750;font-size:17px}
+.main:hover{background:#2c332f}
+.result{margin-top:16px;font-size:16px}
+.result div{display:grid;grid-template-columns:4.2em 1fr;gap:4px;padding:6px 0}
+.result dt{font-weight:800}.result dd{font-weight:600}
+.limit{margin-top:6px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.acts button,.acts a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 10px;border:2px solid var(--ink);border-radius:5px;background:none;font-size:15px;font-weight:700;text-decoration:none;text-wrap:balance}
+.acts button:first-child{grid-column:1/-1;background:var(--label)}
+.acts>:nth-child(2):last-child{grid-column:1/-1}
+.acts button:hover,.acts a:hover{background:var(--label)}
+
+.band{margin-top:44px;padding-top:20px;border-top:2px solid var(--ink)}
+.band>p{margin-top:8px}
+
+#say{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:5px;padding:11px 16px;font-size:14px;width:max-content;max-width:calc(100% - 32px)}
+/* Empty, it stays in the page: a screen reader does not announce a region that has just appeared. */
+#say:empty{padding:0}
+footer{margin-top:56px;padding:20px 0 48px;border-top:1px solid var(--deep);font-size:13px;color:var(--soft)}footer p+p{margin-top:8px}footer p:last-child a{display:inline-block;padding-block:12px}
+/* 700 px: a phone on its side, less the notch margins, shows both plates at once. */
+@media(min-width:700px){header,main,footer{width:min(100% - 64px,860px)}.stage{grid-template-columns:1fr 1fr}.main{width:auto;padding:0 44px}.acts{grid-template-columns:repeat(3,1fr)}.acts>*{grid-column:auto!important}}
+/* With a dark contrast theme, multiply would hide the red plate. */
+@media(forced-colors:active){.over .cyan{mix-blend-mode:normal;background:transparent}}
+@media print{body{background:none}.skip,header a+a,.main,.acts,form,.pick{display:none!important}.plate,.answer,li{break-inside:avoid}}

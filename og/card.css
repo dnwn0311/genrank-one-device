@@ -1,0 +1,18 @@
+/* The rating plate of static/plate.css, drawn for a 1200 x 630 picture. Its own copy, so a change to the site does not redo every picture. */
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;padding:44px 60px;display:flex;flex-direction:column;justify-content:space-between;background:#c9cdc8;color:#141816;font:500 30px/1.5 Card,"Apple SD Gothic Neo",sans-serif;font-feature-settings:"tnum";letter-spacing:-.01em;word-break:keep-all}
+.stage{display:grid;isolation:isolate}
+.plate{background:#fff;border:5px solid currentColor;border-radius:10px;padding:16px 30px 14px}
+.plate.red{color:#cf2318}.plate.cyan{color:#007a8a;mix-blend-mode:multiply}
+.plate h3{font-size:46px;line-height:58px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plate dl{border-top:5px solid;margin-top:10px}
+.plate dl div{display:grid;grid-template-columns:190px 1fr;align-items:baseline;border-bottom:2px solid;line-height:50px}
+.plate dl div:nth-child(2){line-height:88px}
+.plate dt{font-size:27px;font-weight:600}.plate dd{font-size:32px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plate div:nth-child(2) dd{font-size:70px;font-weight:850}
+.plate dl div:last-child{border:0}.over dl div:nth-child(3){display:none}
+.over .plate{grid-area:1/1}.over .red h3{padding-bottom:58px}.over .cyan h3{padding-top:58px}
+.over .diff{line-height:44px!important;height:90px;align-items:center!important}
+.over .red .diff dd{align-self:start}.over .cyan .diff dd{align-self:end}
+h1{font-size:84px;line-height:1.22;font-weight:800;letter-spacing:-.035em;text-wrap:balance;padding:60px 20px 70px}
+p{font-weight:750;display:flex;justify-content:space-between;gap:40px}

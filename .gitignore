@@ -4,4 +4,4 @@ data/discovery/
 *.dpapi
 __pycache__/
 *.log
-
+dist/
