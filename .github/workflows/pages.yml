@@ -1,0 +1,164 @@
+name: Pages
+
+# No pull_request trigger, so code from a fork never runs next to the API key.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 20 * * *" # 05:17 in Korea. GenRank measures on Sunday from 00:10 to about 02:30.
+
+permissions: {}
+
+# One run at a time. A run that waits is replaced by a newer one, which publishes the same branch.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04 # brings Python 3.12, Node 22 and gh
+    timeout-minutes: 90
+    permissions:
+      contents: write # only for the data/answers.json commit below
+      pages: read # configure-pages reads the site address
+    outputs:
+      artifact: ${{ steps.name.outputs.artifact }}
+      build: ${{ steps.build.outputs.build }}
+      notes: ${{ steps.notes.outputs.notes }}
+    steps:
+      # The branch, not the commit of the event: a run that waited must not publish older data.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Check the code and the stored data
+        id: checks
+        timeout-minutes: 15
+        run: bash .github/scripts/checks.sh
+
+      # data/latest.json is not committed. Without this, one failed sync would
+      # put the workbench back to the older weeks in data/demo.json.
+      - name: Restore the last synced weeks
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data/latest.json
+          key: latest-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: latest-
+
+      # Both scripts write only fixed messages to stderr, never a response or the key.
+      - name: Collect answers
+        id: collect
+        continue-on-error: true
+        timeout-minutes: 50
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python3 -B -X utf8 collect.py 2>> "$RUNNER_TEMP/notes"
+      - name: Sync the workbench
+        id: sync
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python3 -B -X utf8 server.py --sync-only 2>> "$RUNNER_TEMP/notes"
+
+      - name: Read the Pages address
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Build and check the site
+        id: build
+        timeout-minutes: 10
+        env:
+          ORIGIN: ${{ steps.pages.outputs.origin }}
+          BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          python3 -B -X utf8 build.py --origin "$ORIGIN" --base "$BASE" --out dist 2>> "$RUNNER_TEMP/notes"
+          echo "build=$(cat dist/build.txt)" >> "$GITHUB_OUTPUT"
+      # A repeated attempt needs its own name: deploy-pages refuses two artifacts with one name in a run.
+      - name: Name the artifact
+        id: name
+        run: echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          name: ${{ steps.name.outputs.artifact }}
+          path: dist
+          retention-days: 14 # how far back docs/operations.md can return to an earlier deployment
+
+      # Only data that made a complete site is stored.
+      - name: Commit refreshed answers
+        id: save
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/push.sh "GenRank 측정 자료 갱신" data/answers.json
+
+      - name: Pass on what went wrong
+        id: notes
+        if: always()
+        run: >-
+          bash .github/scripts/notes.sh
+          "${{ steps.checks.outcome == 'failure' && '테스트가 실패해 자료를 받거나 사이트를 만들지 않았습니다.' || '' }}"
+          "${{ steps.collect.outcome == 'failure' && 'AI 답변을 새로 받지 못해 저장된 자료를 썼습니다.' || '' }}"
+          "${{ steps.sync.outcome == 'failure' && '연구용 판정 작업대(/review/)의 자료를 새로 받지 못했습니다. 다른 쪽에는 영향이 없습니다.' || '' }}"
+          "${{ steps.save.outcome == 'failure' && '새 자료를 저장소에 올리지 못했습니다. 사이트에는 새 자료가 실립니다.' || '' }}"
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}
+
+  live:
+    needs: [build, deploy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      notes: ${{ steps.notes.outputs.notes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open the public address
+        env:
+          URL: ${{ needs.deploy.outputs.url }}
+          BUILD: ${{ needs.build.outputs.build }}
+        run: python3 .github/scripts/live_check.py "$URL" "$BUILD" 2>> "$RUNNER_TEMP/notes"
+      - name: Pass on what went wrong
+        id: notes
+        if: failure()
+        run: bash .github/scripts/notes.sh
+
+  report:
+    needs: [build, deploy, live]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: python3 .github/scripts/issue.py "사이트 자동 갱신에 확인할 것이 있습니다"
