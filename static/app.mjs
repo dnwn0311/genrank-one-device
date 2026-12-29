@@ -2,6 +2,8 @@ import {sensitivity,checkText,versions} from './sensitivity.mjs';
 import {checkLink,checkView} from './check-view.mjs';
 import {finding,reportText} from './report.mjs';
 import {mappingCSV} from './mapping.mjs';
+import {weeklyTools} from './weekly.mjs';
+import {prefix as weeklyPrefix} from './follow.mjs';
 import {grade, reviewedOn, reviewFor, savedReview} from './verification.mjs';
 import {postDiscovery,searchPage} from './search.mjs';
 import {summarize, modelName, makeCSV} from './analysis.mjs';
@@ -9,6 +11,7 @@ const $ = id => document.getElementById(id);
 const boot = JSON.parse($('bootstrap').textContent);
 // build.py marks exported pages. They have no server, so nothing may call /api/*.
 const isStatic = document.documentElement.hasAttribute('data-static');
+const originalCases=boot.snapshot.cases;
 const onDiscovery = location.pathname==='/search';
 const pairId = new URLSearchParams(location.search).get('pair');
 let found = onDiscovery && pairId && history.state?.candidate?.pair===pairId ? history.state.candidate : null;
@@ -103,9 +106,10 @@ function readRecords(){
   return valid;
 }
 let records=readRecords();
-const digest = data=>JSON.stringify([data.entities.map(e=>[e.id,e.name]),data.responses.map(r=>[r.week,r.model,r.version,r.status,r.ids])]);
+const digest = data=>JSON.stringify([data.slug,data.question,data.entities.map(e=>[e.id,e.name]),data.responses.map(r=>[r.week,r.model,r.version,r.status,r.ids])]);
 const applies = r=>r.key===key && digest(r.data)===digest(item);
-const last=records.find(applies);
+const directReview=location.hash==='#weekly-review';
+const last=directReview?undefined:records.find(applies);
 let selected=last?.ids.filter(x=>idsAll.includes(x)) || [...idsAll];
 let ws=last?.weeks||[...weeks], common=last?.common||false;
 let note=last?.note||'', memoOpen=!!note;
@@ -138,6 +142,7 @@ function persist(added,removed){
     records=next;volatile=true;
     storageWarn='저장 공간이나 권한이 부족합니다. 이번 판정은 화면을 떠나기 전에 CSV로 받으세요.';
   }
+  if(removed&&!volatile){try{localStorage.removeItem(weeklyPrefix+removed);}catch{speak('이 판정의 주간 기록을 지우지 못했습니다.');}}
   return true;
 }
 function speak(text){
@@ -168,7 +173,7 @@ function top(){
 }
 function headingBlock(){
  return `<div class="page-title"><div><h1>${esc(heading)}</h1>
- <p>${found?'검색한 두 등록명의 근거와 실제 답변을 확인한 뒤 판정하세요.':'의료 AI 보고서를 쓰기 전, 같은 기기의 이름을 합쳐도 결론이 유지되는지 점검하세요.'}</p></div>
+ <p>${found?'검색한 두 등록명의 근거와 실제 답변을 확인한 뒤 판정하세요.':'의료 AI 주간 보고서를 쓰기 전, 기기 이름과 언급한 AI가 어떻게 바뀌었는지 확인하세요.'}</p></div>
  <div class="tools"><button class="btn date-btn" data-action="dates">${icon('CalendarDays')}${range(ws)}${icon('ChevronDown')}</button>
  <button class="btn primary" data-action="export">${icon('Download')}CSV 내보내기</button></div></div>
  ${[notice,volatile?storageWarn:'',boot.frozen?'시연용으로 저장한 GenRank 측정 자료입니다.':''].filter(Boolean).map(t=>`<div class="notice ${boot.frozen&&t.startsWith('시연용')?'archive':''}">${icon('Info')}${esc(t)}</div>`).join('')}`;
@@ -345,15 +350,21 @@ function evidence(s){
  ${ext(answerUrl,'GenRank.com 질문과 답변 보기')}</div>
  <div class="related"><a href="${found?qurl:'/questions/'+encodeURIComponent(item.slug)+edition}">질문별 보기 ${icon('ArrowRight')}</a><a href="${found?'/search':'/categories/'+category+edition}">${found?'다른 기기 검색':esc(categoryName)} ${icon('ArrowRight')}</a></div></div></section>`;
 }
+const weekly=weeklyTools({esc,icon,ext,genrank,downloadCSV,downloadFile,postDiscovery:isStatic?null:postDiscovery,goTo,speak,records:()=>records,cases:{...originalCases,...cases},blocked:()=>volatile});
+function weeklyContext(){
+ const record=current();
+ return {item,ids:selected,dates:ws,record,decision:record?.decision||(holdDemo||selected.length<2?'hold':'same')};
+}
 function historyView(){
 return `<div class="page-title"><div><h1>판정 기록</h1><p>이 브라우저에 저장한 판정과 당시의 측정 자료를 다시 확인하세요.</p></div><a class="btn primary" href="/review/baro">판정 작업대${icon('ArrowRight')}</a></div>
+${weekly.mounts(null)}
 <section class="panel history">${records.some(r=>r.ids.length>1)?`<div class="map-bar"><div><h2>연구용 판정 대조표</h2><p>등록명별 원본 ID와 판정에 따른 집계용 ID를 한 파일로 받으세요.</p></div>
  <button class="btn" data-action="mapping">${icon('Download')}대조표 CSV</button></div>`:''}${records.length?records.map(r=>{
  const t=summarize(r.data,r.weeks,r.ids,r.common).total;
  return `<article><div><span class="tag">${decisionLabels[r.decision]}</span><h2>${esc(caseName(r))}</h2>${r.match?`<p class="second-name">대조 대상 · ${esc(r.data.entities[1].name)}</p>`:''}
  <p>${range(r.weeks)} · ${r.common?'공통 AI':'전체 AI'} · ${t.base}건 → ${r.decision==='same'?t.merged:t.base}건 / ${t.valid}건</p>
  <p class="fine">${timestamp(r.time)} 저장 · ${ext(genrank+'q/'+encodeURIComponent(r.data.slug),'출처: GenRank.com')}</p>
- ${r.note?`<p class="histmemo">${esc(r.note)}</p>`:''}</div>
+ ${r.note?`<p class="histmemo">${esc(r.note)}</p>`:''}<div id="wk-actions-${r.uid}">${weekly.shortcuts(r)}</div></div>
  <div class="rowtools"><button class="btn" data-action="report" data-val="${r.uid}">${icon('FileText')}보고서 요약</button><button data-action="open-record" data-val="${r.uid}" class="btn">판정 상세</button><button class="btn" data-action="record-csv" data-val="${r.uid}">${icon('Download')}CSV</button></div></article>`;
 }).join(''):`<div class="empty">${icon('ClipboardList')}<h2>아직 저장한 판정이 없습니다</h2><p>기기명을 비교하고 판정을 선택하면 기록이 남습니다.</p><a class="btn primary" href="/review/baro">첫 판정 시작</a></div>`}</section>`;
 }
@@ -366,10 +377,11 @@ function render(target){
    return;
  }
  const s=summarize(item,ws,selected,common);
- root.innerHTML=headingBlock()+routeContext()+`<div class="workspace"><section class="panel review" aria-label="이름 대조">${tabs()}${device()}${reviewFoot(s)}${namesBlock()}${decisions(s)}</section>${comparison(s)}</div>
+ root.innerHTML=headingBlock()+routeContext()+`<div id="wk-resume">${weekly.reminder()}</div>`+weekly.mounts(weeklyContext())+`<div class="workspace"><section class="panel review" aria-label="이름 대조">${tabs()}${device()}${reviewFoot(s)}${namesBlock()}${decisions(s)}</section>${comparison(s)}</div>
  ${inspectOpen&&s.total.valid?checkView(s,audit(s),axis,range(ws)+' · '+(common?'공통 AI':'전체 AI'),source(),icon,esc):'<div id="check" hidden></div>'}
  ${evidence(s)}
  <div class="mobile-tools" role="group" aria-label="작업대 바로가기">
+ <button data-action="go-weekly">${icon('GitFork')}주간 변화</button>
  <button data-action="return-review">${icon('GitMerge')}판정</button>
  <button data-action="jump-results">${icon('ChartNoAxesColumn')}비교</button>
  <button data-action="go-check" ${s.total.valid?'':'disabled'}>${icon('Microscope')}결론 점검</button>
@@ -382,7 +394,7 @@ function highlightSection(){
  if(!tools||!tools.offsetHeight)return;
  const threshold=window.innerHeight*.34;
  const visible=sel=>{const el=root.querySelector(sel);return el&&el.offsetHeight&&el.getBoundingClientRect().top<=threshold;};
- const here=visible('#details')?'go-evidence':visible('#check')?'go-check':visible('.results')?'jump-results':'return-review';
+ const here=visible('#details')?'go-evidence':visible('#check')?'go-check':visible('.results')?'jump-results':visible('.review')?'return-review':root.querySelector('.wk-panel')?'go-weekly':'return-review';
  for(const button of tools.querySelectorAll('button')){
    const active=String(button.dataset.action===here);
    if(button.getAttribute('aria-current')!==active)button.setAttribute('aria-current',active);
@@ -410,19 +422,21 @@ function loadChanges(){
   }catch{volatile=true;}
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)loadChanges();});
-window.addEventListener('storage',e=>{if(e.key===storeKey||e.key===null)loadChanges();});
+window.addEventListener('storage',e=>{if(e.key===storeKey||e.key===null)loadChanges();else if(e.key?.startsWith(weeklyPrefix)&&!volatile)render();});
 function save(decision){
  if(!Object.hasOwn(decisionLabels,decision)||selected.length<2||(comparePair&&selected.length!==2))return;
  const r={uid:crypto.randomUUID(),v:1,key,data:item,reviewedOn:holdDemo?reviewedOn:undefined,
    match:found?{reason:found.reason,level:found.level,kind:found.kind,reviewedOn:review?reviewedOn:undefined}:undefined,ids:[...selected],weeks:[...ws],common,note:note.trim(),decision,time:new Date().toISOString(),fetchedAt};
  if(current()?.decision===decision){speak('같은 내용으로 이미 저장했습니다.');return;}
  criterion=undefined;persist(r);render(`[data-val="${decision}"]`);
+ weekly.afterDecision(weeklyContext());
  speak(volatile?storageWarn:`‘${decisionLabels[decision]}’ 판정을 저장했습니다.`);
 }
-function downloadCSV(csv,filename){
- const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+function downloadCSV(csv,filename){downloadFile(csv,filename,'text/csv;charset=utf-8','CSV 파일을 만들었습니다.');}
+function downloadFile(content,filename,type,message){
+ const url=URL.createObjectURL(new Blob([content],{type}));
  const a=document.createElement('a');a.href=url;a.download=filename;
- document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);speak('CSV 파일을 만들었습니다.');
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);speak(message);
 }
 function download(r){
  try{
@@ -525,7 +539,7 @@ if(isStatic){
   if(Date.now()-Date.parse(newest)>13*86400000)
     root.insertAdjacentHTML('beforebegin',`<div class="wrap" style="margin-top:16px"><p class="notice">${icon('Info')}${newest.replaceAll('-','.')} 시작 주의 자료입니다. 그 뒤에 측정한 주는 아직 반영되지 않았습니다.</p></div>`);
 }else $('sync').onclick=apiInfo;
-$('help').onclick=()=>modal('판정 작업대 이용 안내',`<h3>1. 제품 이름을 대조하세요</h3><p>${isStatic?'':'‘기기 검색’에서 이름이나 모델 번호를 입력해 후보를 찾습니다. '}의료기기 언급을 집계할 때 같은 모델의 표기가 달라 생기는 차이를 검토하는 도구입니다. 판정 작업대에서 바로잰, 휴비딕, 알콘 중 하나를 고르세요. 제품 근거와 등록명 옆 화살표를 눌러 ID와 별칭을 확인하세요.</p><h3>2. 결론을 점검하세요</h3><p>‘결론 점검’에서 한 주 또는 AI 한 곳을 뺐을 때 과반이나 중복 여부가 달라지는지 확인하세요. ‘변경’ 행을 누르면 제외한 답변을 볼 수 있습니다.</p><p>기준 ID는 고정입니다. 비교할 이름을 선택하거나 그래프의 주차를 눌러 어떤 답변이 달라지는지 살펴보세요.</p><h3>3. 판정을 선택하고 내보내세요</h3><p>버튼을 누르는 즉시 이 브라우저에 판정이 저장됩니다. 메모를 추가하거나 범위를 바꾼 뒤에는 판정을 다시 선택하세요. 저장 후 ‘보고서 요약’으로 결론과 출처를 복사하세요. ‘판정 기록’에서는 분석에 쓸 ID 대조표도 받을 수 있습니다.</p><p>개인 정보는 입력하지 마세요. 브라우저 데이터를 지우면 기록도 삭제됩니다.</p><button class="btn full" data-action="method">집계 방법 보기</button>`);
+$('help').onclick=()=>modal('판정 작업대 이용 안내',`<h3>1. 제품 이름을 대조하세요</h3><p>${isStatic?'':'‘기기 검색’에서 이름이나 모델 번호를 입력해 후보를 찾습니다. '}의료기기 언급을 집계할 때 같은 모델의 표기가 달라 생기는 차이를 검토하는 도구입니다. 판정 작업대에서 바로잰, 휴비딕, 알콘 중 하나를 고르세요. 제품 근거와 등록명 옆 화살표를 눌러 ID와 별칭을 확인하세요.</p><h3>2. 결론을 점검하세요</h3><p>‘결론 점검’에서 한 주 또는 AI 한 곳을 뺐을 때 과반이나 중복 여부가 달라지는지 확인하세요. ‘변경’ 행을 누르면 제외한 답변을 볼 수 있습니다.</p><p>기준 ID는 고정입니다. 비교할 이름을 선택하거나 그래프의 주차를 눌러 어떤 답변이 달라지는지 살펴보세요.</p><h3>3. 판정을 선택하고 내보내세요</h3><p>버튼을 누르는 즉시 이 브라우저에 판정이 저장됩니다. 메모를 추가하거나 범위를 바꾼 뒤에는 판정을 다시 선택하세요. 저장 후 ‘보고서 요약’으로 결론과 출처를 복사하세요. ‘판정 기록’에서는 분석에 쓸 ID 대조표도 받을 수 있습니다.</p><h3>4. 다음 주에도 같은 질문을 확인하세요</h3><p>‘AI별 대조’에서 두 주와 질문을 정하세요. ‘판정하고 추적하기’로 제품 근거를 확인하고 판정한 뒤 비교를 저장하세요. ‘판정 기록’에서 ‘추적 이어보기’를 누르면 같은 질문으로 다음 주를 검토할 수 있습니다. 새 데이터는 직접 확인해야 합니다.</p><p>개인 정보는 입력하지 마세요. 브라우저 데이터를 지우면 기록도 삭제됩니다.</p><button class="btn full" data-action="method">집계 방법 보기</button>`);
 root.addEventListener('input',e=>{
  if(e.target.id!=='memo')return;
  note=e.target.value;
@@ -533,6 +547,7 @@ root.addEventListener('input',e=>{
  const area=root.querySelector('.decisions');
  const s=summarize(item,ws,selected,common);
  const box=document.createElement('div');box.innerHTML=decisions(s);
+ $('weekly').outerHTML=weekly.mounts(weeklyContext());
  root.querySelector('.results').outerHTML=comparison(s);
  root.querySelector('.review-foot').outerHTML=reviewFoot(s);
  if(inspectOpen&&s.total.valid)$('check').outerHTML=checkView(s,audit(s),axis,range(ws)+' · '+(common?'공통 AI':'전체 AI'),source(),icon,esc);
@@ -545,6 +560,7 @@ root.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target;
+ if(el.id?.startsWith('wk-')){weekly.change(el);return;}
  if(el.id==='criterion'){criterion=el.value;render('#criterion');return;}
  if(el.id==='emodel'){tracedModel=el.value;fromCheck=false;render('#emodel');return;}
  if(el.hasAttribute('data-select')){
@@ -554,7 +570,16 @@ document.addEventListener('change',e=>{
  }else if(el.id==='eweek'){dataWeek=el.value;fromCheck=false;render('#eweek');}
  else if(el.id==='matches'){viewRows=el.value;fromCheck=false;render('#matches');}
 });
+function hasWatch(uid){
+ try{return localStorage.getItem(weeklyPrefix+uid)!==null;}catch{return true;}
+}
+function confirmRemoval(r){
+ const what=hasWatch(r.uid)?'판정과 메모, 연결된 주간 기록이 모두':'판정과 메모가';
+ modal('이 판정 기록을 삭제할까요?',`<p>${what} 이 브라우저에서 삭제됩니다.</p><div class="rowtools"><button class="btn" data-action="close">취소</button><button class="btn danger" data-action="remove" data-val="${r.uid}">기록 삭제</button></div>`);
+}
 document.addEventListener('click',async e=>{
+ const wp=e.target.closest('[data-weekly]');
+ if(wp){await weekly.click(wp,isHistory?null:weeklyContext(),render);return;}
  const btn=e.target.closest('[data-action]');if(!btn||btn.disabled)return;
  const {action,val}=btn.dataset;
  const r=records.find(row=>row.uid===val);
@@ -602,9 +627,15 @@ document.addEventListener('click',async e=>{
  case 'product':modal('제품 근거 확인',`<div class="proof"><img src="/static/${meta.picture}.svg" alt="기기 예시 그림"><h3>${esc(meta.name)}</h3><p>${esc(meta.evidence)}</p>${ext(meta.link,meta.vendor+' 제품 페이지 열기')}</div><p>등록명과 별칭을 실제 모델 번호에 맞춰 검토하세요. 그림은 기기 종류를 설명하는 예시입니다.</p>${source()}`);break;
  case 'memo':memoOpen=!memoOpen;render(memoOpen?'#memo':'.memo');break;
  case 'decide':save(val);break;
- case 'undo':if(r&&persist(null,r.uid)!==false){render();speak(volatile?'이 화면에서만 되돌렸습니다.':'방금 저장한 판정을 되돌렸습니다.');}break;
+ case 'undo':if(r&&hasWatch(r.uid)){confirmRemoval(r);break;}if(r&&persist(null,r.uid)!==false){render();speak(volatile?'이 화면에서만 되돌렸습니다.':'방금 저장한 판정을 되돌렸습니다.');}break;
  case 'method':method();break;
  case 'trace':showEvidence('all',val);break;
+ case 'go-weekly':{
+   const title=$('wk-title');
+   if(title)goTo(title);
+   else if(root.querySelector('[data-weekly="open"]'))root.querySelector('[data-weekly="open"]').click();
+   else goTo($('weekly'));
+   break;}
  case 'return-review':{
    const el=root.querySelector('.decisions h3');el.tabIndex=-1;el.focus({preventScroll:true});
    el.scrollIntoView({block:'center'});break;}
@@ -625,12 +656,15 @@ document.addEventListener('click',async e=>{
  case 'export-as':dialog.close();save(val);if(current())download(current());break;
  case 'record-csv':if(r)download(r);break;
  case 'open-record':if(r)recordDetail(r);break;
- case 'delete':if(r)modal('이 판정 기록을 삭제할까요?',`<p>선택한 기록과 메모가 이 브라우저에서 삭제됩니다.</p><div class="rowtools"><button class="btn" data-action="close">취소</button><button class="btn danger" data-action="remove" data-val="${r.uid}">기록 삭제</button></div>`);break;
+ case 'delete':if(r)confirmRemoval(r);break;
  case 'remove':dialog.close();if(r&&persist(null,val)!==false){render();speak(volatile?'현재 화면에서만 지웠습니다. 원래 저장본은 유지됩니다.':'기록을 삭제했습니다.');}break;
  case 'refresh':await refreshNow();break;
  case 'close':dialog.close();break;
  }
 });
-try { render(); }
+try {
+ render();
+ if(directReview)root.querySelector('[data-weekly="open"]')?.click();
+}
 catch { root.insertAdjacentHTML('afterbegin','<div class="notice">분석 화면을 불러오지 못했습니다. 저장된 데이터를 확인하거나 페이지를 다시 열어 주세요.</div>'); }
 
