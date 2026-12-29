@@ -23,6 +23,10 @@ def schema(html):
     return json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])
 
 
+def bootstrap(html):
+    return json.loads(re.search(r'id="bootstrap">(.*?)</script>', html, re.S)[1])
+
+
 class SearchExposureTests(TestCase):
     def setUp(self):
         self.folder = Path(self.enterContext(TemporaryDirectory())).resolve()
@@ -69,7 +73,9 @@ class SearchExposureTests(TestCase):
         xml = ElementTree.fromstring(self.request("/sitemap.xml", headers=alias)[1])
         urls = [loc.text for loc in xml.findall(".//{*}loc")]
         self.assertEqual(len(urls), len(set(urls)))
-        self.assertEqual(set(urls), {self.origin + path for path in server.plates.routes(server.PLATES)})
+        private = {"/history", "/search"} | {"/demo/" + code for code in server.CONTENT}
+        self.assertEqual(set(urls), {self.origin + path for path in server.pages(self.store.latest)
+                                     if path not in private})
         titles, images = set(), set()
         for url in urls:
             with self.subTest(url=url):
@@ -99,6 +105,96 @@ class SearchExposureTests(TestCase):
         self.assertNotIn(b"PRIVATE_QUERY", data)
         self.assertNotIn("temporalCoverage", schema(data.decode()))
 
+    def test_review_explains_weekly_comparison_before_javascript(self):
+        for code, meta in server.CONTENT.items():
+            html = self.request("/review/" + code)[1].decode()
+            data = schema(html)
+            initial = html.split("<main", 1)[1].split("</main>", 1)[0]
+            self.assertIn(meta["name"] + " AI 언급 주간 비교", data["name"])
+            self.assertIn("GenRank.com API", data["description"])
+            self.assertIn("공통 AI", initial)
+            self.assertIn("GenRank.com API", initial)
+            self.assertIn('href="/demo/' + code + '"', initial)
+            if code == "baro":
+                self.assertIn("2026-12-06 → 2026-12-13 · 공통 AI 6곳 중 언급 3곳 → 3곳 "
+                              "· 새 언급 1곳 · 언급 사라짐 1곳 · 두 주 모두 언급했지만 연결 ID가 바뀐 AI 2곳", initial)
+        self.assertIn('name="robots" content="noindex, follow"', self.request("/search")[1].decode())
+
+    def test_category_lists_only_its_own_cases_and_device_pages_show_individual_model_counts(self):
+        category = self.request("/categories/products-health-monitors")[1].decode()
+        meta = schema(category)
+        self.assertEqual(meta["@type"], "CollectionPage")
+        self.assertIn("질문 2개", meta["description"])
+        self.assertIn("등록명 5개", meta["description"])
+        self.assertEqual([row["url"] for row in meta["mainEntity"]["itemListElement"]],
+                         [self.origin + "/review/baro", self.origin + "/review/hfs"])
+        item = server.DEMO["cases"]["hfs"]["entities"][0]
+        path = "/devices/" + item["id"]
+        html = self.request(path)[1].decode()
+        about = schema(html)["about"]
+        self.assertEqual(about["identifier"], item["id"])
+        self.assertEqual(about["name"], item["name"])
+        self.assertIn(item["aliases"][-1], about["alternateName"])
+        initial = html.split("<main", 1)[1].split("</main>", 1)[0]
+        self.assertIn("이 ID만 연결된 답변 1건 · 다른 ID와 함께 연결된 답변 1건", initial)
+        self.assertIn("Gemini · 정상 답변 4건 중 1건", initial)
+        self.assertIn("구글 AI 개요 · 정상 답변 4건 중 1건", initial)
+
+    def test_question_id_breakdown_and_consumer_licence_list_have_distinct_canonicals(self):
+        for code, case in server.DEMO["cases"].items():
+            by_id, by_licence = "/questions/" + case["slug"], "/answers/" + case["slug"]
+            research = self.request(by_id)[1].decode()
+            self.assertIn('rel="canonical" href="' + self.origin + by_id + '"', research)
+            self.assertIn("등록 ID별 답변 집계", schema(research)["name"])
+            self.assertEqual(schema(research)["about"]["name"], case["question"])
+            if code == "hfs":
+                self.assertIn("기준 ID만 1건 · 비교 ID만 1건 · 기준과 비교 ID 모두 1건 "
+                              "· 어떤 ID도 연결되지 않은 답변 23건", research.split("<main", 1)[1])
+            if case["slug"] in server.PLATES["questions"]:
+                consumer = self.request(by_licence)[1].decode()
+                self.assertIn('rel="canonical" href="' + self.origin + by_licence + '"', consumer)
+                self.assertIn("허가번호", schema(consumer)["name"])
+                self.assertIn(f'href="{by_licence}"', research)
+
+    def test_frozen_queries_keep_their_canonical_but_stay_out_of_search(self):
+        case = server.DEMO["cases"]["baro"]
+        for path in ("/categories/products-health-monitors", "/questions/" + case["slug"],
+                     "/devices/" + case["entities"][0]["id"]):
+            html = self.request(path + "?edition=demo")[1].decode()
+            self.assertIn('name="robots" content="noindex, follow"', html)
+            self.assertEqual(schema(html)["url"], self.origin + path)
+            self.assertTrue(bootstrap(html)["frozen"])
+
+    def test_demo_uses_the_frozen_snapshot_even_when_the_store_changes(self):
+        self.store.latest = deepcopy(server.DEMO)
+        self.store.checked, self.store.note = "2027-01-09T00:00:00+00:00", "LATEST_ONLY"
+        self.store.key = "local"
+        for case in self.store.latest["cases"].values():
+            for row in case["responses"]:
+                row["ids"] = []
+        for code in server.CONTENT:
+            for path in ("/demo/" + code, "/review/" + code + "?edition=demo"):
+                with self.subTest(path=path), patch.object(self.store, "stale") as stale:
+                    html = self.request(path)[1].decode()
+                    boot = bootstrap(html)
+                    self.assertEqual(boot["snapshot"], server.DEMO)
+                    self.assertEqual(boot["code"], code)
+                    self.assertTrue(boot["frozen"])
+                    self.assertFalse(boot["hasKey"])
+                    self.assertEqual(boot["checked"], server.DEMO["fetchedAt"])
+                    self.assertNotIn("LATEST_ONLY", html)
+                    self.assertIn('name="robots" content="noindex, follow"', html)
+                    self.assertIn("고정 시연", schema(html)["name"])
+                    self.assertIn("고정 자료", schema(html)["description"])
+                    self.assertIn("고정 시연", html.split("<h1>", 1)[1].split("</h1>", 1)[0])
+                    if code == "baro":
+                        self.assertIn("정상 AI 답변 26건 중 기준 ID 9건, 통합 가정 14건", html.split("<main", 1)[1])
+                    stale.assert_not_called()
+        with patch.object(self.store, "stale", return_value=False):
+            live = self.request("/review/baro")[1].decode()
+            self.assertIn("기준 ID 0건, 통합 가정 0건", live.split("<main", 1)[1])
+        self.request("/demo/hubdic", 404)
+
     def test_review_distinguishes_missing_answers_from_no_mentions_without_javascript(self):
         self.store.latest = deepcopy(server.DEMO)
         latest = self.store.latest["weeks"][-1]
@@ -109,6 +205,7 @@ class SearchExposureTests(TestCase):
         html = self.request("/review/hfs")[1].decode().split("<main", 1)[1].split("</main>", 1)[0]
         self.assertEqual(html.count("<time "), 4)
         self.assertIn(f"{latest}</time> · 정상 답변이 없어 언급 여부를 확인할 수 없습니다.", html)
+        self.assertIn(f"→ {latest} · 두 주에 모두 정상 응답한 AI가 없어 비교할 수 없습니다.", html)
         self.assertIn("집계에서 제외한 빈 답변 1건 · 실패한 답변 5건", html)
         self.assertIn("https://www.genrank.com/ko-kr/q/" + case["slug"], html)
 

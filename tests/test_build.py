@@ -99,9 +99,35 @@ class ExportTests(TestCase):
                 self.assertIn(f'href="{base}" class="brand"', html)
                 script = (out / "static/app.mjs").read_text(encoding="utf-8")
                 self.assertIn(f"'{base}review/'+k", script)
+                self.assertIn(f"'{base}demo/'+k", script)
                 self.assertIn(f"location.pathname === '{base}history/'", script)
                 self.assertIn(f'href="{base}static/icons.svg#', script)
-        self.assertNotRegex(re.sub(r'\bdata-[\w-]+="[^"]*"', "", html) + script, r"[\"'`]/(static|review|devices|questions|categories|history)\b")
+        self.assertNotRegex(re.sub(r'\bdata-[\w-]+="[^"]*"', "", html) + script, r"[\"'`]/(static|review|demo|devices|questions|categories|history)\b")
+
+    def test_demo_pages_replay_the_same_data_when_the_live_site_changes(self):
+        for case in self.store.latest["cases"].values():
+            for row in case["responses"]:
+                row["ids"] = []
+        old_link = '<a href="/review/baro?edition=demo#weekly-review">영상</a>'
+        template = Template(server.HEAD.template.replace("</main>", old_link + "</main>"))
+        with patch.object(server, "HEAD", template):
+            out = self.export()
+        for code in server.CONTENT:
+            replay = (out / "demo" / code / "index.html").read_text(encoding="utf-8")
+            live = (out / "review" / code / "index.html").read_text(encoding="utf-8")
+            boot = json.loads(re.search(r'id="bootstrap">(.*?)</script>', replay, re.S)[1])
+            self.assertTrue(boot["frozen"])
+            self.assertEqual(boot["code"], code)
+            self.assertEqual(boot["snapshot"], server.DEMO)
+            self.assertIn('content="noindex, follow"', replay)
+            self.assertIn('content="index, follow"', live)
+            self.assertIn('href="/one/demo/baro/#weekly-review"', live)
+            self.assertIn(f'href="/one/demo/{code}/"', live)
+            self.assertIn(f'href="/one/review/{code}/"', replay)
+            self.assertNotIn("?edition=demo", replay)
+            self.assertIn("기준 ID 0건, 통합 가정 0건", live.split("<main", 1)[1])
+            if code == "baro":
+                self.assertIn("정상 AI 답변 26건 중 기준 ID 9건, 통합 가정 14건", replay.split("<main", 1)[1])
 
     def test_public_addresses_are_absolute_and_exist(self):
         for base in ("/", "/one/"):
@@ -113,9 +139,16 @@ class ExportTests(TestCase):
                 self.assertIn(f"Sitemap: {site}sitemap.xml", (out / "robots.txt").read_text())
                 listed = [e.text for e in ElementTree.parse(out / "sitemap.xml").findall(".//{*}loc")]
                 self.assertIn(site, listed)
-                self.assertLessEqual(set(listed), pages.keys())
+                self.assertEqual({url for url in listed if url.startswith(site + "review/")},
+                                 {site + "review/" + code + "/" for code in server.CONTENT})
+                self.assertIn(f"{site}devices/{quote(KOREAN)}/", listed)
+                excluded = ("demo", "history", "search")
+                prefixes = tuple(site + part + "/" for part in excluded)
+                self.assertEqual(set(listed), {url for url in pages if not url.startswith(prefixes)})
+                self.assertEqual(len(listed), len(set(listed)))
                 for url, page in pages.items():
                     html = page.read_text(encoding="utf-8")
+                    self.assertEqual('name="robots" content="index, follow"' in html, url in listed)
                     self.assertIn(f'rel="canonical" href="{url}"', html)
                     self.assertIn(f'property="og:url" content="{url}"', html)
                     data = json.loads(re.search(r'ld\+json">(.*?)</script>', html, re.S)[1])
@@ -124,6 +157,9 @@ class ExportTests(TestCase):
                     self.assertTrue((out / data["image"].removeprefix(site)).is_file())
                     for step in data.get("breadcrumb", {}).get("itemListElement", []):
                         self.assertIn(step["item"], pages)
+                    if url.startswith(site + "categories/"):
+                        for item in data["mainEntity"]["itemListElement"]:
+                            self.assertIn(item["url"], listed)
                     self.assertNotIn(build.MARK, html)
 
     def test_copies_only_public_files(self):

@@ -1,12 +1,14 @@
 // The comparison form on the home page. The address always holds the whole comparison, so a link or a reload repeats it.
 import {licenceNumber} from './match.mjs';
-import {HOME, setUp, still, tell} from './plate.mjs';
+import {HOME, setUp, still, tell, sellerQuestion} from './plate.mjs';
 import {claims, lookUp, lookUpNumbers} from './verdict.mjs';
+import {together, weekLine} from './answered-together.mjs';
 
 const $ = id => document.getElementById(id);
 const form = document.querySelector('[data-compare]'), keep = form.querySelector('[data-keep]');
 const answer = $('answer'), shown = $('shown'), warn = form.querySelector('[data-warn]');
 const devices = JSON.parse($('devices').textContent);
+const coanswers = JSON.parse($('coanswers')?.textContent || 'null');
 const SIDES = ['a', 'b'], field = side => form.elements[side], number = side => form.elements[`n${side}`];
 const PLACE = {a: '첫 번째', b: '두 번째'};
 
@@ -67,6 +69,28 @@ function tag(plate, side) {
   plate.querySelector('h3').replaceChildren(...(side.record ? [element('small', '식약처 목록')] : []), side.name);
 }
 
+function answerEvidence(claim) {
+  const {message, questions, period} = together(claim, coanswers);
+  if (!questions.length) return element('p', message, {className: 'ask'});
+  const source = q => element('a', `GenRank.com · ${q.text}`,
+    {href: `https://www.genrank.com/ko-kr/q/${encodeURIComponent(q.slug)}`});
+  const block = element('div', '', {className: 'list'});
+  const recent = element('p', `${weekLine(questions[0].rows[0])} · `, {className: 'ask'});
+  recent.append(source(questions[0]));
+  const details = element('details', '');
+  const list = element('ul', '');
+  for (const q of questions) {
+    const row = element('li', ''), content = element('div', '');
+    content.append(source(q), element('small', `정상 답변 ${q.total}건 중 ${q.hits}건`),
+      ...q.rows.map(r => element('p', weekLine(r), {className: 'fine'})));
+    row.append(content);
+    list.append(row);
+  }
+  details.append(element('summary', message), element('p', `${period} 허가번호와 연결한 이름만 셌습니다.`, {className: 'fine'}), list);
+  block.append(recent, details);
+  return block;
+}
+
 function draw(claim, path) {
   const pair = $('pair').content.firstElementChild.cloneNode(true);
   pair.querySelectorAll('.plate').forEach((plate, i) => {
@@ -89,6 +113,8 @@ function draw(claim, path) {
   pair.dataset.path = path;
   pair.toggleAttribute('data-unsure', claim.verdict === 'unknown');
   pair.dataset.gone = claim.gone;
+  const preview = element('p', sellerQuestion(pair), {className: 'seller-preview'});
+  pair.prepend(preview, pair.querySelector('.acts'), answerEvidence(claim));
   return pair;
 }
 

@@ -186,6 +186,7 @@ def pages(snapshot):
         item = snapshot["cases"][code]
         routes.setdefault("/categories/"+meta["category"], (code, meta["categoryName"]))
         routes["/review/"+code]=(code,"")
+        routes["/demo/"+code]=(code,"")
         routes["/questions/"+item["slug"]]=(code,item["question"])
         for e in item["entities"]:
             routes["/devices/"+e["id"]]=(code,e["name"])
@@ -194,11 +195,15 @@ def pages(snapshot):
     return routes
 
 
+PUBLIC_RESEARCH = ("/review/", "/categories/", "/devices/", "/questions/")
+
+
 def sitemap(snapshot, origin):
-    """List the public licence pages. The research workbench stays reachable but is not listed."""
+    """Use the same routes as HTML rendering, excluding private and replay views."""
     entries = "".join(
         "<url><loc>" + escape(origin + path) + "</loc></url>"
-        for path in plates.routes(PLATES)
+        for path, research in pages(snapshot).items()
+        if research is None or path.startswith(PUBLIC_RESEARCH)
     )
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</urlset>')
@@ -244,12 +249,13 @@ def render(store, path, origin, frozen=False):
     page = render_plates(path, origin)
     if page is not None:
         return page
+    frozen = frozen or path.startswith("/demo/")
     data = DEMO if frozen else store.latest
     route = pages(data).get(path)
     if route is None:
         return None
     code = route[0]
-    page = first_page(path, code, data, CONTENT, frozen)
+    page = first_page(path, code, data, CONTENT, frozen, answers=PLATES["questions"])
     url = origin+path
     image = origin + "/static/og-" + page["cover"] + ".png"
     image_alt = {"home": SITE, "monitors": "바로잰 Fit과 휴비딕 HFS-1000 명칭 판정"}.get(
@@ -265,14 +271,27 @@ def render(store, path, origin, frozen=False):
         schema["temporalCoverage"] = data["weeks"][0] + "/" + data["weeks"][-1]
     if page["trail"]:
         schema["breadcrumb"] = breadcrumb(page["trail"], origin)
-    data_obj = {"snapshot":data, "code":code, "meta":CONTENT, "hasKey":bool(store.key),
-                "checked":store.checked, "note":store.note, "frozen":frozen,
+    if page.get("about"):
+        schema["about"] = page["about"]
+    if page["schema_type"] == "CollectionPage":
+        items = [dict(name=meta["name"], url=origin+"/review/"+key) for key, meta in CONTENT.items()
+                 if meta["category"] == page["category_slug"]]
+        schema["mainEntity"] = {
+            "@type": "ItemList", "numberOfItems": len(items),
+            "itemListElement": [{"@type": "ListItem", "position": i, **item} for i, item in enumerate(items, 1)]}
+    data_obj = {"snapshot":data, "code":code, "meta":CONTENT, "hasKey":bool(store.key) and not frozen,
+                "checked":data["fetchedAt"] if frozen else store.checked,
+                "note":"" if frozen else store.note, "frozen":frozen,
                 "hasArchive":store.latest["weeks"]!=DEMO["weeks"],"archiveWeeks":DEMO["weeks"]}
+    robots = "noindex, follow"
+    if path == "/history":
+        robots = "noindex, nofollow"
+    elif path.startswith(PUBLIC_RESEARCH) and not frozen:
+        robots = "index, follow"
     return HEAD.substitute(
         title=escape(page["title"]), description=escape(page["description"]), url=escape(url),
         cover=escape(image), cover_alt=escape(image_alt), category_slug=page["category_slug"],
-        # The licence pages answer the same questions for visitors, so only they are meant for search results.
-        robots="noindex, nofollow" if path == "/history" else "noindex, follow",
+        robots=robots,
         first=page["body"], boot=script_json(data_obj), schema=script_json(schema))
 
 class Handler(BaseHTTPRequestHandler):
@@ -376,7 +395,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200,"User-agent: *\nAllow: /\nSitemap: "+origin+"/sitemap.xml\n")
         if path=="/sitemap.xml":
             return self.send(200, sitemap(store.latest, origin), "application/xml; charset=utf-8")
-        frozen = "edition=demo" in query.split("&")
+        frozen = path.startswith("/demo/") or "edition=demo" in query.split("&")
         page = render(store, path, origin, frozen)
         if page is None:
             return self.send(404,"페이지를 찾을 수 없습니다.")

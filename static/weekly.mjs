@@ -1,4 +1,5 @@
 import {notebook} from './replication.mjs';
+import {auditView} from './audit-view.mjs';
 import {pairedCSV} from './paired.mjs';
 import {labels,short,questions,prefix,updated,compareWeeks,findingFor,sentence,previousAnswer,omitOne,textFor,checkSnapshot,nextPeriod,remember,readWatch,savedResult} from './follow.mjs';
 
@@ -24,7 +25,7 @@ function selectionReason(p,lastTwo){
   return lastTwo?'선택한 기간의 마지막 두 주입니다.':'공통 AI가 있는 가장 최근 구간입니다.';
 }
 
-export function weeklyTools({esc,icon,ext,genrank,downloadCSV,downloadFile,postDiscovery,goTo,speak,records,cases,blocked}){
+export function weeklyTools({esc,icon,ext,genrank,downloadCSV,downloadFile,postDiscovery,goTo,speak,records,cases,blocked,exampleURL}){
   let state=null,generation=0,pending=null;
   const host=()=>document.getElementById('weekly');
   const link=slug=>ext(genrank+'q/'+encodeURIComponent(slug),'출처: GenRank.com');
@@ -125,6 +126,7 @@ export function weeklyTools({esc,icon,ext,genrank,downloadCSV,downloadFile,postD
        <p class="wk-note">행을 열면 연결된 ID와 측정 버전을 확인할 수 있습니다. ID 변경은 등록 방식의 차이이며 답변 표현이 바뀌었다는 뜻은 아닙니다.</p>
        ${stress(p)}
       </div></div>
+      <details id="wk-audit"></details>
       <div class="wk-report"><h3>보고서 문장${preview?' · 판정 전':''}</h3><p>${esc(sentence(p,preview))}</p></div>
       ${revised?'<p class="wk-last">저장한 비교와 결과 또는 근거가 다릅니다. 새로 저장해도 이전 기록이 남습니다.</p>':''}
       <div class="wk-actions">
@@ -140,6 +142,7 @@ export function weeklyTools({esc,icon,ext,genrank,downloadCSV,downloadFile,postD
         ${prevLog.map((e,i)=>`<details><summary>${e.from} → ${e.to} · ${esc(questions[e.kind])}<small>${esc(new Date(e.stamp).toLocaleString('ko-KR'))} 저장</small></summary><p>${esc(e.text)}</p>${button('copy-log','이 문장 복사','Copy',i,'plain')}${Array.isArray(e.rows)?button('log-csv','저장 당시 CSV','Download',i,'plain'):''}</details>`).join('')}
         ${button('stop','추적 기록 지우기','CircleMinus','','plain')}</div>`:''}
      </section>`;
+    auditView(host().querySelector('#wk-audit'),p,kind,{esc,icon,preview,exampleURL,sourceLink:link(p.slug)});
     if(focus==='start')goTo(document.getElementById('wk-title'));
     else if(focus)host().querySelector(focus)?.focus({preventScroll:true});
   }

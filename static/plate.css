@@ -53,9 +53,11 @@ button{cursor:pointer;touch-action:manipulation}
 [data-overlay][hidden],.acts button[hidden]{display:flex!important;visibility:hidden}
 .skip{position:absolute;top:-100px}.skip:focus{top:8px;left:8px;background:#fff;padding:12px;z-index:9}
 header,main,footer{width:min(100% - 32px,560px);margin-inline:auto}
-header{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-size:14px}
-header a{display:flex;align-items:center;min-height:44px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px;min-height:52px;font-size:14px}
+header nav{display:flex;flex-wrap:wrap;gap:0 clamp(12px,4vw,24px);font-size:inherit;padding:0}
+header a,header nav a{display:flex;align-items:center;min-height:44px;margin:0;padding:0}
 .brand{font-weight:800;font-size:16px;text-decoration:none}
+@media(max-width:355px){header{font-size:13px}.brand{font-size:15px}}
 h1{font-size:clamp(25px,7.2vw,38px);line-height:1.22;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
 h2{font-size:21px;line-height:1.35;font-weight:780;letter-spacing:-.025em;text-wrap:balance}
 .ask{margin-top:8px;font-size:14px;color:var(--soft)}
@@ -94,6 +96,10 @@ h2{font-size:21px;line-height:1.35;font-weight:780;letter-spacing:-.025em;text-w
 .acts button:first-child{grid-column:1/-1;background:var(--label)}
 .acts>:nth-child(2):last-child{grid-column:1/-1}
 .acts button:hover,.acts a:hover{background:var(--label)}
+.seller-preview{margin-top:12px;padding:12px 14px;background:var(--label);border-radius:5px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.seller-preview+.acts{margin-top:8px;grid-template-columns:1.4fr 1fr}
+#shown .seller-preview+.acts button{grid-column:auto;font-size:14px;padding-inline:6px}
+@media(max-width:370px){#shown .seller-preview+.acts button{padding-inline:3px;font-size:13px}}
 
 .band{margin-top:44px;padding-top:20px;border-top:2px solid var(--ink)}
 .band>p{margin-top:8px}
@@ -106,4 +112,4 @@ footer{margin-top:56px;padding:20px 0 48px;border-top:1px solid var(--deep);font
 @media(min-width:700px){header,main,footer{width:min(100% - 64px,860px)}.stage{grid-template-columns:1fr 1fr}.main{width:auto;padding:0 44px}.acts{grid-template-columns:repeat(3,1fr)}.acts>*{grid-column:auto!important}}
 /* With a dark contrast theme, multiply would hide the red plate. */
 @media(forced-colors:active){.over .cyan{mix-blend-mode:normal;background:transparent}}
-@media print{body{background:none}.skip,header a+a,.main,.acts,form,.pick{display:none!important}.plate,.answer,li{break-inside:avoid}}
+@media print{body{background:none}.skip,header nav,.main,.acts,form,.pick{display:none!important}.plate,.answer,li{break-inside:avoid}}

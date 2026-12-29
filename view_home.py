@@ -6,10 +6,16 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from plates import (GENRANK, MFDS, SITE, day, link, question_link, fold, latest, headline, plate_of, stage,
-                    device_stage, answer_list, featured, pair_count, ai)
+                    device_stage, answer_list, featured, pair_count, ai, comparison_answers, model_overlap)
 
 # Names that look alike but carry different numbers.
 LOOKALIKES = [("14-897", "22-4114"), ("22-4803", "23-4845"), ("18-52", "18-51")]
+# Only these questions have a separate model-level review. A licence can cover several models.
+REVIEWS = {
+    "health-monitors-best-glucose-2": ("baro", "바로잰 Fit"),
+    "health-monitors-best-thermometer": ("hfs", "휴비딕 HFS-1000"),
+    "health-contacts-best-general-2": ("alcon", "알콘 TOTAL30"),
+}
 WHEN = ('<p class="when">허가번호는 식약처가 의료기기를 허가할 때 주는 번호입니다. '
         '사기 전에 두 제품의 번호를 겹쳐 보세요.</p>')
 WHERE = ("쇼핑몰 화면 아래 ‘상품정보 제공고시’의 허가·신고 번호 칸, 제품 상자의 옆면이나 바닥, 기기 뒷면에 있습니다. "
@@ -42,7 +48,8 @@ def mine(site):
 <datalist id="names">{names}</datalist><button class="main" type="submit">두 제품 비교하기</button></form>
 <p class="note wait" data-wait>비교 기능을 아직 불러오지 못했습니다. 인터넷 연결을 확인하고 버튼을 누르면 다시 불러옵니다.</p>
 <div id="outcome"><p id="answer" role="status"></p><div id="shown"></div></div>
-<template id="pair">{stage()}</template><script type="application/json" id="devices">{data}</script><script type="module" src="/static/compare.mjs"></script>
+<template id="pair">{stage()}</template><script type="application/json" id="devices">{data}</script>
+{comparison_answers(site)}<script type="module" src="/static/compare.mjs"></script>
 <noscript><p>이 기능은 자바스크립트가 필요합니다. 아래 허가번호 목록에서 제품을 찾아볼 수 있습니다.</p></noscript></section>"""
 
 
@@ -71,6 +78,19 @@ def directory(site):
             f'<p>{day(site["checkedOn"])}에 식약처 목록과 맞춰 봤습니다.</p>{blocks}</section>')
 
 
+def review_example(site):
+    """Keep the example only while both model numbers and the alternate name are verified."""
+    items = site["devices"].get("23-690", {}).get("plates", [])
+    models = {p["name"]: p["model"] for p in items if p.get("model")}
+    if not (models.get("케어센스 에어") and models.get("바로잰 Fit")
+            and models["케어센스 에어"] != models["바로잰 Fit"]
+            and any(p["name"] == "바로잰 Fit" and "바로잰 핏" in p["match"] for p in items)):
+        return ""
+    return ('<p class="review-example">케어센스 에어와 바로잰 Fit은 허가번호가 같아도 모델이 다르고, '
+            '‘바로잰 Fit’과 ‘바로잰 핏’은 한 모델의 두 등록명입니다. '
+            '<a href="/demo/baro">연구 작업대에서 바로잰 언급 수 다시 세기</a></p>')
+
+
 def question_index(site):
     """Every question, the ones with overlapping licences first."""
     if not site["questions"]:
@@ -83,18 +103,28 @@ def question_index(site):
 
     ended = sum(any(site["devices"][n["device"]].get("ended") for n in a["names"]) for a in every)
     gone = f" 허가가 취하된 제품을 답한 것도 {ended}건입니다." if ended else ""
+    week = site["weeks"][-1]
+    stamp = f'<time datetime="{week}">{day(week)} 주</time>'
 
-    def checked(slug):
+    def question_row(hit, total, slug, text):
         now = latest(site["questions"][slug], site["weeks"])
-        return f'이름 {sum(a["total"] for a in now)}개 중 {sum(len(a["names"]) for a in now)}개 확인'
-    rows = "".join(f'<li><div><a href="/answers/{slug}">{escape(text)}</a><small>{checked(slug)}</small></div><span>'
-                   + ("정상 답변 없음" if not total else f"AI {total}곳 중 {hit}곳" if hit else "겹침 없음") + "</span></li>"
-                   for hit, total, slug, text in counted)
-    return (f'<section class="band list"><h2>질문 {len(counted)}개를 허가번호로 다시 세기</h2>'
-            f'<p>4주 동안 받은 정상 답변 {answers}건 중 {hits}건이 허가번호가 같은 제품을 둘 이상 답했습니다.{gone} '
-            f'답변에 나온 이름 {named:,}개 중 허가번호를 확인한 {known:,}개만 센 것이라, 나머지에도 겹치는 제품이 있을 수 있습니다. '
-            f'아래는 {day(site["weeks"][-1])} 주의 수입니다.</p><ul>{rows}</ul>'
-            f'<p class="fine">답변 출처: {link(GENRANK, "GenRank.com")}</p></section>')
+        checked = f'이름 {sum(a["total"] for a in now)}개 중 {sum(len(a["names"]) for a in now)}개 확인'
+        result = "정상 답변 없음" if not total else f"AI {total}곳 중 {hit}곳" if hit else "겹침 없음"
+        review = ""
+        if slug in REVIEWS:
+            code, model = REVIEWS[slug]
+            review = link("/review/" + code, model + " 주간 언급 수 비교")
+        source = GENRANK + "q/" + quote(slug, safe="")
+        return (f'<li><div>{link("/answers/" + slug, text)}<small>{checked}</small>{review}</div>'
+                f'<div class="question-source"><span>{result}</span>{stamp}'
+                f'<a href="{source}" aria-label="GenRank 원문 · {escape(text)}">GenRank 원문</a></div></li>')
+
+    rows = "".join(question_row(*row) for row in counted)
+    return (f'<section class="band list questions"><h2>질문 {len(counted)}개를 허가번호로 다시 세기</h2>'
+            f'<p>{day(site["weeks"][0])} 주부터 {day(week)} 주까지 정상 답변 {answers}건 중 {hits}건이 '
+            f'허가번호가 같은 제품을 둘 이상 답했습니다.{gone} '
+            f'답변에 나온 이름 {named:,}개 중 허가번호를 확인한 {known:,}개만 센 것이라, 나머지에도 겹치는 제품이 있을 수 있습니다.</p>'
+            f'<ul>{rows}</ul></section>')
 
 
 def page(site):
@@ -131,6 +161,7 @@ def page(site):
                 f'<p class="ask">AI가 따로 부르는 두 제품의 명판을 겹쳐 보세요. 같은 줄은 검게 합쳐지고, 다른 줄은 두 색으로 남습니다.</p><h2 class="unseen">명판</h2>{device_stage(device, a, b)}</section>')
     desc = (f'{a["name"]}, {b["name"]}. 식약처 허가번호는 둘 다 {device["licence"]}입니다. '
             "AI가 알려 준 의료기기 두 개를 사기 전에 명판처럼 겹쳐 같은 항목과 다른 항목을 확인하세요.")
+    overlap = model_overlap(site, review_example(site))
     return dict(title=f"{SITE} | AI가 답한 의료기기, 허가번호로 다시 세기", description=desc,
-                html=hero + mine(site) + week_list + question_index(site) + lookalikes(site) + directory(site), cover=device["slug"], kind="WebSite", category="",
+                html=hero + overlap + mine(site) + week_list + question_index(site) + lookalikes(site) + directory(site), cover=device["slug"], kind="WebSite", category="",
                 sources=[GENRANK + "q/" + quote(s, safe="") for s in site["questions"]])

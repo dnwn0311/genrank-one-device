@@ -61,6 +61,24 @@ def question_link(slug, text="GenRank.com에서 이 질문 보기"):
     return link(GENRANK + "q/" + quote(slug, safe=""), text)
 
 
+def comparison_answers(site):
+    """Keep each answer separate. Two names in different answers are never a match."""
+    products, questions = {}, []
+    for slug, question in site["questions"].items():
+        answers = [a for a in question["answers"] if a["status"] == "ok" and a["week"] in site["weeks"]]
+        samples = []
+        for answer in answers:
+            ids = {products.setdefault((n["device"], n["plate"]), len(products)) for n in answer["names"]}
+            if len(ids) >= 2:
+                samples.append(dict(week=answer["week"], ai=MODELS.get(answer["model"], answer["model"]),
+                                    ids=sorted(ids)))
+        # The denominator includes successful answers without any identified product.
+        questions.append(dict(slug=slug, text=question["text"], total=len(answers), samples=samples))
+    payload = dict(products=list(products), questions=questions, weeks=site["weeks"])
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    return f'<script type="application/json" id="coanswers">{data}</script>'
+
+
 def fold(answer):
     """Group one answer by licence as {device: {plate: name}}, in the order the AI gave them.
 
@@ -176,6 +194,76 @@ def pair_count(site, slug, every_week=False):
     question = site["questions"][slug]
     rows = [a for a in question["answers"] if a["status"] == "ok"] if every_week else latest(question, site["weeks"])
     return sum(bool(fold(a)["shared"]) for a in rows), len(rows)
+
+
+def _model_groups(site, answer):
+    """Compare only reviewed model codes within one licence in one answer."""
+    folded = fold(answer)
+    for slug in folded["shared"]:
+        device = site["devices"][slug]
+        if not device.get("licence"):
+            continue
+        codes = {}
+        missing = False
+        for name in folded["rows"][slug]:
+            model = (plate_of(device, name).get("model") or "").strip()
+            # A family like "Audeo L30·L50" leaves the particular model open.
+            key = _norm(model)
+            if not key or "·" in model or model == MISSING:
+                missing = True
+            else:
+                codes.setdefault(key, model)
+        state = "different" if len(codes) > 1 else "unknown" if missing else "same"
+        labels = [codes[key] for key in sorted(codes)]
+        if missing:
+            labels.append("모델명 미확인")
+        yield state, (slug, " / ".join(labels))
+
+
+def model_overlap(site, example=""):
+    """One vote per answer. A proven difference wins, then incomplete data, then agreement."""
+    weeks = site["weeks"]
+    total, counts, rows = 0, Counter(), []
+    for slug, question in site["questions"].items():
+        per_question, evidence = Counter(), set()
+        for answer in question["answers"]:
+            if answer["status"] != "ok" or answer["week"] not in weeks:
+                continue
+            total += 1
+            states = set()
+            for state, proof in _model_groups(site, answer):
+                states.add(state)
+                evidence.add(proof)
+            if states:
+                result = next(key for key in ("different", "unknown", "same") if key in states)
+                per_question[result] += 1
+        if not per_question:
+            continue
+        counts.update(per_question)
+        source = question_link(slug, question["text"] + " · GenRank 원문")
+        numbers = " · ".join(f"{label} {per_question[key]}건" for key, label in (
+            ("different", "모델명 다름"), ("same", "모델명 같음"), ("unknown", "확인 부족")) if per_question[key])
+        models = "".join(
+            f'<p>{link("/licences/" + key, site["devices"][key]["licence"])} · {escape(labels)}</p>'
+            for key, labels in sorted(evidence))
+        rows.append(f'<li><div>{source}<small>허가번호 겹침 {per_question.total()}건 · {numbers}</small>{models}</div></li>')
+    if not counts:
+        return example
+    period = f'{weeks[0][:4]}년 {day(weeks[0])} 주'
+    if len(weeks) > 1:
+        year = f'{weeks[-1][:4]}년 ' if weeks[-1][:4] != weeks[0][:4] else ""
+        period += f'부터 {year}{day(weeks[-1])} 주까지'
+    title = (f'허가번호가 같은 제품이 함께 나온 AI 답변 {counts.total()}건 중 '
+             f'{counts["different"]}건에서 모델명이 다릅니다' if counts["different"] else
+             f'허가번호가 같은 제품이 함께 나온 AI 답변 {counts.total()}건')
+    return (f'<section class="model-overlap list"><h2>{title}</h2>'
+            f'<p class="fine">{period} 측정</p>{example}'
+            '<details><summary>질문별 답변 수와 모델명 · 출처: GenRank.com</summary>'
+            f'<p>모델명 다름 {counts["different"]}건 · 같음 {counts["same"]}건 · 확인 부족 {counts["unknown"]}건</p>'
+            f'<p class="fine">정상 답변 {total:,}건에서 허가번호를 확인한 이름만 비교했습니다. '
+            '한 답변에 여러 번호가 겹쳐도 한 번만 셉니다. 같은 번호 안에서 모델명이 하나라도 다르면 '
+            '‘다름’으로, 모든 모델명을 확인하고 번호마다 모델명이 하나일 때만 ‘같음’으로 셌습니다.</p>'
+            f'<ul>{"".join(rows)}</ul></details></section>')
 
 
 def routes(site):

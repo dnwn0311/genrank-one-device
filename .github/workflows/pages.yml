@@ -71,6 +71,8 @@ jobs:
         env:
           ORIGIN: ${{ steps.pages.outputs.origin }}
           BASE: ${{ steps.pages.outputs.base_path }}
+          ANSWERS_STATUS: ${{ steps.collect.outcome }}
+          WORKBENCH_STATUS: ${{ steps.sync.outcome }}
         run: |
           python3 -B -X utf8 build.py --origin "$ORIGIN" --base "$BASE" --out dist 2>> "$RUNNER_TEMP/notes"
           echo "build=$(cat dist/build.txt)" >> "$GITHUB_OUTPUT"

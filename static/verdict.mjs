@@ -68,7 +68,7 @@ function sideOf(side, title, number, devices) {
   const shown = record ? {model: device.models?.length === 1 ? device.models[0] : side.code, seller: device.plates[0].seller}
     : {model: plate?.model ?? side.code, seller: plate?.seller};
   return {
-    slug: device?.slug, title: name, record: !!record, warning: ended(side.plate ?? name, device),
+    slug: device?.slug, plate: plate?.name, title: name, record: !!record, warning: ended(side.plate ?? name, device),
     // A bare number gets the register's own product name.
     name: side.plate ?? (record?.names.length && bare(name) === bare(device.licence) ? nameOf(record.names) : name),
     row: [shown.model, side.licence ?? device?.licence, device?.maker, shown.seller].map(v => v || MISSING),

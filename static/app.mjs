@@ -64,12 +64,16 @@ const idsAll=item.entities.map(e=>e.id);
 const entity=id=>item.entities.find(e=>e.id===id);
 const base=idsAll[0];
 // Exported pages are folders, so their addresses end with a slash.
-const edition=isStatic?'/':boot.frozen?'?edition=demo':'';
+const edition=isStatic?'/':'';
+const viewPath=(k,frozen)=>(frozen?'/demo/'+k:'/review/'+k)+edition;
+if(isStatic&&!boot.frozen&&location.pathname.startsWith('/review/')&&new URLSearchParams(location.search).get('edition')==='demo'){
+  location.replace(viewPath(key,true)+location.hash);
+}
 const deviceRoute=decodeURIComponent(location.pathname.split('/devices/')[1]||'').replace('/','');
 const category=meta.category||'products-health-monitors';
 const categoryName=meta.categoryName||'가정용 건강 측정기기';
 const heading=location.pathname.startsWith('/categories/')?categoryName:location.pathname.startsWith('/questions/')?item.question:deviceRoute?entity(deviceRoute)?.name:'동일 기기 판정';
-const routeFor=k=>'/review/'+k+edition;
+const routeFor=k=>viewPath(k,boot.frozen);
 // Ignore damaged or unrelated browser records before building links, totals or forms.
 function validRecord(r){
   try {
@@ -108,8 +112,11 @@ function readRecords(){
 let records=readRecords();
 const digest = data=>JSON.stringify([data.slug,data.question,data.entities.map(e=>[e.id,e.name]),data.responses.map(r=>[r.week,r.model,r.version,r.status,r.ids])]);
 const applies = r=>r.key===key && digest(r.data)===digest(item);
-const directReview=location.hash==='#weekly-review';
-const last=directReview?undefined:records.find(applies);
+const directAudit=location.hash==='#cross-check';
+const directReview=directAudit||location.hash==='#weekly-review';
+// A shared view starts from the same input for every reader, without deleting saved decisions.
+let freshView=boot.frozen||directReview;
+const last=freshView?undefined:records.find(applies);
 let selected=last?.ids.filter(x=>idsAll.includes(x)) || [...idsAll];
 let ws=last?.weeks||[...weeks], common=last?.common||false;
 let note=last?.note||'', memoOpen=!!note;
@@ -128,6 +135,7 @@ function analysisNote(s){
    list.length?'측정 방법 v'+list[0]:'측정 방법 버전 미확인';
 }
 function current(){
+  if(freshView)return;
   return records.find(r=>applies(r) && r.ids.join()===selected.join() && r.weeks.join()===ws.join() && common===r.common && r.note===note.trim());
 }
 function persist(added,removed){
@@ -171,12 +179,28 @@ function top(){
   $('sync').setAttribute('aria-label','GenRank API 데이터 확인 및 새로고침');
   $('sync').classList.toggle('offline',!boot.hasKey||!!notice);
 }
+function editionSwitch(){
+ if(found)return '';
+ const rows=item.responses, count=status=>rows.filter(r=>r.status===status).length;
+ const stale=!boot.frozen&&Date.now()-Date.parse(weeks.at(-1))>13*86400000;
+ const failed=count('failed'),empty=count('empty');
+ const state=boot.frozen?'영상 속 자료':stale?'이전 수집본':'최근 수집본';
+ return `<div class="edition-switch"><div>
+   <strong>${state}</strong> <span>유효 답변 ${count('ok')}건</span>
+   <button class="plain" data-action="collection">수집 내역 ${icon('Info')}</button>
+   ${failed+empty?`<span class="edition-warn">실패 ${failed}건 · 빈 답변 ${empty}건 제외</span>`:''}
+   </div><div>
+   <button class="plain" data-action="try-audit">${icon('Microscope')}노트북 검산</button>
+   <a href="${viewPath(key,!boot.frozen)}">${boot.frozen?'최근 자료 보기':'영상 속 4주 보기'}${icon('ArrowRight')}</a></div></div>
+   ${stale?`<p class="notice">${icon('Info')}마지막 측정 주 이후 자료가 아직 없습니다. ${timestamp(fetchedAt)}에 받은 답변을 표시합니다. <button class="plain" data-action="recheck">다시 확인</button></p>`:''}`;
+}
 function headingBlock(){
  return `<div class="page-title"><div><h1>${esc(heading)}</h1>
  <p>${found?'검색한 두 등록명의 근거와 실제 답변을 확인한 뒤 판정하세요.':'의료 AI 주간 보고서를 쓰기 전, 기기 이름과 언급한 AI가 어떻게 바뀌었는지 확인하세요.'}</p></div>
  <div class="tools"><button class="btn date-btn" data-action="dates">${icon('CalendarDays')}${range(ws)}${icon('ChevronDown')}</button>
  <button class="btn primary" data-action="export">${icon('Download')}CSV 내보내기</button></div></div>
- ${[notice,volatile?storageWarn:'',boot.frozen?'시연용으로 저장한 GenRank 측정 자료입니다.':''].filter(Boolean).map(t=>`<div class="notice ${boot.frozen&&t.startsWith('시연용')?'archive':''}">${icon('Info')}${esc(t)}</div>`).join('')}`;
+ ${editionSwitch()}
+ ${[notice,volatile?storageWarn:''].filter(Boolean).map(t=>`<div class="notice">${icon('Info')}${esc(t)}</div>`).join('')}`;
 }
 function tabs(){
   if(found)return `<div class="case-tabs from-search"><button data-action="back-search">${icon('ChevronLeft')}검색 결과</button><span>${esc(found.kind)}</span></div>`;
@@ -259,6 +283,13 @@ function findingBlock(s,record){
   </div>`;
 }
 function routeContext(){
+  if(location.pathname.startsWith('/questions/')){
+    const {total,rows}=summarize(item,ws,idsAll,common);
+    const both=rows.filter(r=>r.base&&r.ids.some(id=>id!==base)).length;
+    return `<div class="route-summary"><strong>등록 ID별 답변 집계</strong>
+     <span>${range(ws)} · 기준명만 ${total.base-both}건 · 비교명만 ${total.extra}건 · 동시 연결 ${both}건 · 미연결 ${total.valid-total.merged}건</span>
+     ${ext(qurl,'GenRank.com 질문 보기')}</div>`;
+  }
   if(location.pathname.startsWith('/categories/')){
     return `<div class="route-summary">
       ${ext(genrank+'c/'+encodeURIComponent(category),'GenRank.com 분류 보기')}
@@ -325,7 +356,7 @@ const rowFilters={
 function evidence(s){
  const list=s.rows.filter(r=>(!tracedModel||r.model===tracedModel)&&(dataWeek==='all'||r.week===dataWeek)&&rowFilters[viewRows][1](r));
  const label=selected.map(entity);
- const cell=e=>`<a class="entity-ref" href="${found?genrank+'e/'+encodeURIComponent(e.slug):'/devices/'+encodeURIComponent(e.id)+edition}" target="_blank" rel="noopener noreferrer">${esc(e.name)} <small>${esc(e.id.slice(0,8))}</small>${icon('ArrowUpRight')}</a>`;
+ const cell=e=>`<a class="entity-ref" href="${found||boot.frozen?genrank+'e/'+encodeURIComponent(e.slug):'/devices/'+encodeURIComponent(e.id)+edition}" target="_blank" rel="noopener noreferrer">${esc(e.name)} <small>${esc(e.id.slice(0,8))}</small>${icon('ArrowUpRight')}</a>`;
  const explain={
    mentions:'선택한 이름이 하나라도 등장한 답변입니다.',
    extra:'기준 이름은 없고 비교 이름만 있는 답변입니다. 동일 기기로 판정할 때만 집계에 추가됩니다.',
@@ -348,9 +379,9 @@ function evidence(s){
  <tbody>${list.map(r=>`<tr><td>${esc(r.week)} <small>v${esc(r.version||'—')}</small></td><td>${esc(modelName(r.model))}</td><td>${label.filter(e=>r.ids.includes(e.id)).map(cell).join(' ')||'언급 없음'}${r.duplicates?` <em>중복 −${r.duplicates}</em>`:''}</td><td><span class="cell-label">기준 ID</span>${+r.base}</td><td><span class="cell-label">통합 가정</span>${+r.merged}</td></tr>`).join('')||'<tr><td colspan="5">이 조건에 해당하는 답변이 없습니다. 측정 주나 답변 구분을 바꿔 보세요.</td></tr>'}</tbody></table></div>
  <div class="evidence-return"><button class="plain" data-action="return-review">${icon('ChevronUp')}판정으로 돌아가기</button>
  ${ext(answerUrl,'GenRank.com 질문과 답변 보기')}</div>
- <div class="related"><a href="${found?qurl:'/questions/'+encodeURIComponent(item.slug)+edition}">질문별 보기 ${icon('ArrowRight')}</a><a href="${found?'/search':'/categories/'+category+edition}">${found?'다른 기기 검색':esc(categoryName)} ${icon('ArrowRight')}</a></div></div></section>`;
+ <div class="related"><a href="${found||boot.frozen?qurl:'/questions/'+encodeURIComponent(item.slug)+edition}">질문별 보기 ${icon('ArrowRight')}</a><a href="${found?'/search':boot.frozen?genrank+'c/'+encodeURIComponent(category):'/categories/'+category+edition}">${found?'다른 기기 검색':esc(categoryName)} ${icon('ArrowRight')}</a></div></div></section>`;
 }
-const weekly=weeklyTools({esc,icon,ext,genrank,downloadCSV,downloadFile,postDiscovery:isStatic?null:postDiscovery,goTo,speak,records:()=>records,cases:{...originalCases,...cases},blocked:()=>volatile});
+const weekly=weeklyTools({esc,icon,ext,genrank,downloadCSV,downloadFile,postDiscovery:isStatic?null:postDiscovery,goTo,speak,records:()=>records,cases:{...originalCases,...cases},blocked:()=>volatile,exampleURL:viewPath('baro',true)+'#cross-check'});
 function weeklyContext(){
  const record=current();
  return {item,ids:selected,dates:ws,record,decision:record?.decision||(holdDemo||selected.length<2?'hold':'same')};
@@ -377,7 +408,7 @@ function render(target){
    return;
  }
  const s=summarize(item,ws,selected,common);
- root.innerHTML=headingBlock()+routeContext()+`<div id="wk-resume">${weekly.reminder()}</div>`+weekly.mounts(weeklyContext())+`<div class="workspace"><section class="panel review" aria-label="이름 대조">${tabs()}${device()}${reviewFoot(s)}${namesBlock()}${decisions(s)}</section>${comparison(s)}</div>
+ root.innerHTML=headingBlock()+routeContext()+`<div id="wk-resume">${boot.frozen?'':weekly.reminder()}</div>`+weekly.mounts(weeklyContext())+`<div class="workspace"><section class="panel review" aria-label="이름 대조">${tabs()}${device()}${reviewFoot(s)}${namesBlock()}${decisions(s)}</section>${comparison(s)}</div>
  ${inspectOpen&&s.total.valid?checkView(s,audit(s),axis,range(ws)+' · '+(common?'공통 AI':'전체 AI'),source(),icon,esc):'<div id="check" hidden></div>'}
  ${evidence(s)}
  <div class="mobile-tools" role="group" aria-label="작업대 바로가기">
@@ -427,7 +458,11 @@ function save(decision){
  if(!Object.hasOwn(decisionLabels,decision)||selected.length<2||(comparePair&&selected.length!==2))return;
  const r={uid:crypto.randomUUID(),v:1,key,data:item,reviewedOn:holdDemo?reviewedOn:undefined,
    match:found?{reason:found.reason,level:found.level,kind:found.kind,reviewedOn:review?reviewedOn:undefined}:undefined,ids:[...selected],weeks:[...ws],common,note:note.trim(),decision,time:new Date().toISOString(),fetchedAt};
- if(current()?.decision===decision){speak('같은 내용으로 이미 저장했습니다.');return;}
+ const restoring=freshView;freshView=false;
+ if(current()?.decision===decision){
+   if(restoring){render(`[data-val="${decision}"]`);weekly.afterDecision(weeklyContext());}
+   speak('같은 내용으로 이미 저장했습니다.');return;
+ }
  criterion=undefined;persist(r);render(`[data-val="${decision}"]`);
  weekly.afterDecision(weeklyContext());
  speak(volatile?storageWarn:`‘${decisionLabels[decision]}’ 판정을 저장했습니다.`);
@@ -488,7 +523,7 @@ function dates(){
  modal('측정 주 선택',`<p>GenRank.com의 측정 시작일을 기준으로 비교할 주를 선택하세요.</p>
  <div class="options">${weeks.map(w=>`<label><input type="checkbox" name="date" value="${w}" ${ws.includes(w)?'checked':''}>${w.replaceAll('-','.')} 주<span>정상 답변 ${item.responses.filter(r=>r.week===w&&r.status==='ok').length}건</span></label>`).join('')}</div>
  <div class="rowtools"><button class="btn" data-action="all-dates">전체 선택</button><button class="btn primary" data-action="apply-dates">적용</button></div>
- <p id="dateerr" role="alert"></p>${boot.hasArchive&&!isStatic?`<a class="external" href="/review/${key}${boot.frozen?'':'?edition=demo'}">${boot.frozen?'최신 데이터로 돌아가기':'2026.12.20 검증 자료 열기'}${icon('ArrowRight')}</a>`:''}`);
+ <p id="dateerr" role="alert"></p>${!found?`<a class="external" href="${viewPath(key,!boot.frozen)}">${boot.frozen?'최근 자료 보기':'영상 속 4주 보기'}${icon('ArrowRight')}</a>`:''}`);
 }
 function sources(){
  const links=[[qurl,item.question,'질문'],[genrank+'c/'+encodeURIComponent(category),categoryName,'분류'],
@@ -535,9 +570,6 @@ async function refreshNow(){
 $('method').onclick=method;
 if(isStatic){
   $('sync')?.remove();
-  const newest=weeks.at(-1);
-  if(Date.now()-Date.parse(newest)>13*86400000)
-    root.insertAdjacentHTML('beforebegin',`<div class="wrap" style="margin-top:16px"><p class="notice">${icon('Info')}${newest.replaceAll('-','.')} 시작 주의 자료입니다. 그 뒤에 측정한 주는 아직 반영되지 않았습니다.</p></div>`);
 }else $('sync').onclick=apiInfo;
 $('help').onclick=()=>modal('판정 작업대 이용 안내',`<h3>1. 제품 이름을 대조하세요</h3><p>${isStatic?'':'‘기기 검색’에서 이름이나 모델 번호를 입력해 후보를 찾습니다. '}의료기기 언급을 집계할 때 같은 모델의 표기가 달라 생기는 차이를 검토하는 도구입니다. 판정 작업대에서 바로잰, 휴비딕, 알콘 중 하나를 고르세요. 제품 근거와 등록명 옆 화살표를 눌러 ID와 별칭을 확인하세요.</p><h3>2. 결론을 점검하세요</h3><p>‘결론 점검’에서 한 주 또는 AI 한 곳을 뺐을 때 과반이나 중복 여부가 달라지는지 확인하세요. ‘변경’ 행을 누르면 제외한 답변을 볼 수 있습니다.</p><p>기준 ID는 고정입니다. 비교할 이름을 선택하거나 그래프의 주차를 눌러 어떤 답변이 달라지는지 살펴보세요.</p><h3>3. 판정을 선택하고 내보내세요</h3><p>버튼을 누르는 즉시 이 브라우저에 판정이 저장됩니다. 메모를 추가하거나 범위를 바꾼 뒤에는 판정을 다시 선택하세요. 저장 후 ‘보고서 요약’으로 결론과 출처를 복사하세요. ‘판정 기록’에서는 분석에 쓸 ID 대조표도 받을 수 있습니다.</p><h3>4. 다음 주에도 같은 질문을 확인하세요</h3><p>‘AI별 대조’에서 두 주와 질문을 정하세요. ‘판정하고 추적하기’로 제품 근거를 확인하고 판정한 뒤 비교를 저장하세요. ‘판정 기록’에서 ‘추적 이어보기’를 누르면 같은 질문으로 다음 주를 검토할 수 있습니다. 새 데이터는 직접 확인해야 합니다.</p><p>개인 정보는 입력하지 마세요. 브라우저 데이터를 지우면 기록도 삭제됩니다.</p><button class="btn full" data-action="method">집계 방법 보기</button>`);
 root.addEventListener('input',e=>{
@@ -584,6 +616,19 @@ document.addEventListener('click',async e=>{
  const {action,val}=btn.dataset;
  const r=records.find(row=>row.uid===val);
  switch(action){
+ case 'collection':{
+   const history=weeks.map(week=>{
+     const rows=item.responses.filter(r=>r.week===week),n=status=>rows.filter(r=>r.status===status).length;
+     return `<div>${week}<span>정상 ${n('ok')} · 실패 ${n('failed')} · 빈 답변 ${n('empty')}</span></div>`;
+   }).join('');
+   modal('GenRank.com 수집 내역',`<p>${ext(qurl,item.question)}</p>
+      <div class="data-lines">${history}</div><p>실패와 빈 답변은 언급률 계산에서 뺐습니다.</p>
+      <p>자료 저장 · ${timestamp(fetchedAt)}<br>${boot.frozen?'영상 속 4주는 고정해 두었습니다.':'마지막 확인 · '+timestamp(boot.checked)+(isStatic?'<br>매일 오전 5시 17분(한국 시간)에 새 측정 주를 확인하도록 예약돼 있습니다.':'')}</p>
+      ${notice?`<p role="status">${esc(notice)}</p>`:''}
+      <a class="external" href="${viewPath(key,!boot.frozen)}">${boot.frozen?'최근 자료 보기':'영상 속 4주 보기'}${icon('ArrowRight')}</a>`);
+   break;}
+ case 'recheck':location.reload();break;
+ case 'try-audit':openAudit();break;
  case 'dates':dates();break;
  case 'all-dates':dialog.querySelectorAll('[name="date"]').forEach(n=>n.checked=true);break;
  case 'apply-dates':{
@@ -662,9 +707,23 @@ document.addEventListener('click',async e=>{
  case 'close':dialog.close();break;
  }
 });
+function openAudit(example=false){
+ if(!$('wk-audit'))root.querySelector('[data-weekly="open"]')?.click();
+ if(example&&$('wk-kind')){
+   $('wk-kind').value='growth';
+   weekly.change($('wk-kind'));
+ }
+ const audit=$('wk-audit');
+ if(!audit){goTo($('weekly'));return;}
+ audit.open=true;
+ if(example)audit.querySelector('[data-simulate]')?.click();
+ goTo(audit);
+}
+window.addEventListener('hashchange',()=>{if(location.hash==='#cross-check')openAudit(true);});
 try {
  render();
- if(directReview)root.querySelector('[data-weekly="open"]')?.click();
+ if(directAudit)openAudit(true);
+ else if(directReview)root.querySelector('[data-weekly="open"]')?.click();
 }
 catch { root.insertAdjacentHTML('afterbegin','<div class="notice">분석 화면을 불러오지 못했습니다. 저장된 데이터를 확인하거나 페이지를 다시 열어 주세요.</div>'); }
 

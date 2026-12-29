@@ -4,6 +4,7 @@ from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -140,6 +141,11 @@ def build(store, origin, base, out):
     def address(path):
         path, mark, rest = re.fullmatch(r"([^?#]*)([?#]?)(.*)", path).groups()
         route = unquote(path)
+        # A static host serves the same HTML regardless of query parameters.
+        # Point legacy video links directly to the frozen file, retaining anchors.
+        if route.startswith("/review/") and mark == "?" and rest.partition("#")[0] == "edition=demo":
+            route = "/demo/" + route.removeprefix("/review/")
+            _, mark, rest = rest.partition("#")
         # Pages serves <route>/index.html at <route>/ and redirects the bare route there.
         slash = "/" if route in exported and route != "/" else ""
         return base + quote(route[1:]) + slash + mark + rest
@@ -151,6 +157,7 @@ def build(store, origin, base, out):
     meta = f'\n<meta http-equiv="Content-Security-Policy" content="{policy()}">'
 
     def write_page(file, html):
+        html = collection_status(html, file, os.environ.get("ANSWERS_STATUS"), os.environ.get("WORKBENCH_STATUS"))
         html = re.sub(rf'<a\b[^>]*\shref="{LIVE_ONLY}["?#][^>]*>.*?</a>', "", html, flags=re.S)
         html, changed = re.subn(r"<html\b([^>]*>\s*<head>)", lambda m: "<html data-static" + m[1] + meta, html, count=1)
         if not changed:
@@ -178,6 +185,21 @@ def build(store, origin, base, out):
     week = (server.PLATES["weeks"] or ["-"])[-1]
     (out / "build.txt").write_text(f"{week} {digest.hexdigest()}\n", encoding="utf-8")
     return len(exported), sum(file.stat().st_size for file in files) / 1e6
+
+
+def collection_status(html, file, answers, workbench):
+    """Only fixed wording reaches the page. The two collections can fail independently."""
+    if file == "404.html" or file.startswith(("demo/", "history/")):
+        return html
+    research = file.split("/")[0] in {"review", "devices", "questions", "categories"}
+    if (workbench if research else answers) != "failure":
+        return html
+    message = ("새 측정 자료를 받지 못해 저장된 답변을 표시합니다. "
+               "화면의 측정 주를 확인하세요. 다음 자동 수집 때 다시 시도합니다.")
+    if research:
+        # Outside the JS mount so the notice remains when the initial HTML is replaced.
+        return html.replace('<main id="main"', f'<div class="wrap"><p class="notice" role="status">{message}</p></div><main id="main"', 1)
+    return html.replace('<main id="main">', f'<main id="main"><p class="note" role="status">{message}</p>', 1)
 
 
 def main():

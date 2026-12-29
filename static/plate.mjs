@@ -25,11 +25,17 @@ const label = p => p.name + (known(p.model) && !p.name.includes(p.model) ? `(${p
 
 function question([a, b], unsure) {
   if (unsure) return `${label(a)}, ${label(b)} 두 제품이 같은 기기인지 확인하려고 합니다. 이 상품의 식약처 허가번호와 모델명을 알려 주세요.`;
+  if (known(a.licence) && a.licence === b.licence && known(a.model) && known(b.model) && a.model !== b.model)
+    return `${label(a)}와 ${label(b)}의 허가번호는 ${a.licence}로 같습니다. 지금 배송되는 모델은 어느 쪽인가요? 사용하는 앱과 소모품도 알려 주세요.`;
   if (known(a.licence) && a.licence === b.licence)
     return `${label(a)}, ${label(b)} 두 제품의 허가번호가 ${a.licence}로 같습니다. 무엇이 다른가요? 함께 쓰는 소모품이나 앱이 있다면 서로 바꿔 쓸 수 있나요? 교환과 사용 문의는 어디로 하면 되나요?`;
   if (known(a.licence) && known(b.licence))
     return `${label(a)}, ${label(b)} 두 제품의 허가번호가 ${a.licence}와 ${b.licence}로 다릅니다. 기능과 소모품은 무엇이 다른가요? 지금 파는 상품에는 어느 번호가 적혀 있나요?`;
   return question([a, b], true);
+}
+
+export function sellerQuestion(pair) {
+  return question(read(pair), 'unsure' in pair.dataset);
 }
 
 function message([a, b], unsure, gone = '') {
@@ -73,7 +79,7 @@ export function setUp(pair) {
   button.removeAttribute('aria-pressed'); // The words already change with the state.
   button.addEventListener('click', () => overlay(!stage.classList.contains('over')));
   pair.querySelector('[data-ask]').addEventListener('click', () =>
-    copy(question(read(pair), 'unsure' in pair.dataset), '복사했습니다. 판매처 문의 칸에 붙여 넣으세요.'));
+    copy(sellerQuestion(pair), '복사했습니다. 판매처 문의 칸에 붙여 넣으세요.'));
   pair.querySelector('[data-send]').addEventListener('click', () => send(pair));
 
   // Dragging is an extra. The button does the same with a keyboard or a screen reader.
