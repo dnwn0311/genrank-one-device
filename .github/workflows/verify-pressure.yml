@@ -1,0 +1,23 @@
+name: GenRank blood pressure data check
+on:
+  push:
+    branches: [verify/genrank-bp-20261230]
+    paths:
+      - verify_pressure.py
+      - .github/workflows/verify-pressure.yml
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify four completed weeks against the saved records
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python3 -B -u -X utf8 verify_pressure.py
