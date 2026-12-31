@@ -437,7 +437,8 @@ function method(){
  modal('집계 방법',`<h3>질문 하나에 대한 답변을 셉니다</h3><p>기준 ID를 언급한 답변 수와 선택한 ID 중 하나 이상을 언급한 답변 수를 비교합니다. 같은 주에 같은 AI가 두 ID를 모두 언급해도 한 건으로 셉니다.</p>
  <h3>주마다 참여한 AI가 다를 수 있습니다</h3><p>‘전체 AI’는 각 주의 정상 답변을 모두 포함합니다. ‘공통 AI만’은 선택한 모든 주에 정상 답변을 제공한 서비스만 셉니다. 응답이 비어 있거나 실패한 경우에는 분모에서도 제외합니다.</p>
  <h3>판정은 원자료를 바꾸지 않습니다</h3><p>‘동일 기기’로 판정하면 선택한 이름을 합산합니다. ‘다른 기기’와 ‘판정 보류’는 기준 ID의 집계를 유지합니다. CSV에 통합 가정과 판정 후 수치를 구분했습니다.</p>
- <p>GenRank.com의 가중 순위와 별개로 계산한 연구용 언급 수입니다. 기기 성능을 비교할 수 없습니다.</p>${ext('https://www.genrank.com/data/api','GenRank.com API 문서')}`)
+ <p>GenRank.com의 가중 순위와 별개로 계산한 연구용 언급 수입니다. 기기 성능을 비교할 수 없습니다.</p>
+ <p><a href="/genrank-api">GenRank API 검증 기록 · 혈압계 4주</a></p>${ext('https://www.genrank.com/data/api','GenRank.com API 문서')}`)
 }
 // Synchronize other tabs and pages restored from the browser's back/forward cache.
 function loadChanges(){

@@ -187,6 +187,16 @@ class ShellTests(TestCase):
 
 
 class WorkflowTests(TestCase):
+    def test_genrank_proof_does_not_deploy_or_publish_answers(self):
+        source = (GITHUB / "workflows" / "verify-genrank.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", source)
+        self.assertIn("github.ref == 'refs/heads/main'", source)
+        self.assertIn("contents: read", source)
+        self.assertIn("verify_genrank.py --live", source)
+        self.assertEqual(source.count("secrets.GENRANK_API_KEY"), 1)
+        for operation in ("pull_request", "push:", "schedule:", "deploy-pages", "git push", "upload-artifact", ": write"):
+            self.assertNotIn(operation, source)
+
     def test_workflows_stay_within_their_limits(self):
         for file in (GITHUB / "workflows").glob("*.yml"):
             text = file.read_text(encoding="utf-8")

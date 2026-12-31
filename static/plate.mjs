@@ -1,10 +1,42 @@
 // Overlaying two plates is a real print: CSS multiply blends the two inks where the rows agree.
 const $ = id => document.getElementById(id);
 const say = $('say'), MISSING = '확인하지 못함';
+function revealAnswer() {
+  $('missing-observation')?.remove();
+  if (!location.hash.startsWith('#obs-')) return;
+  const row = document.getElementById(location.hash.slice(1));
+  if (row) {
+    const fold = row.closest('details');
+    if (fold) fold.open = true;
+    row.scrollIntoView({block:'center'});
+  } else {
+    const note = document.querySelector('#trace h2');
+    if (note) {
+      const status = document.createElement('p');
+      status.id = 'missing-observation';
+      status.setAttribute('role','status');
+      status.textContent = '현재 자료에서 이 답변을 찾지 못했습니다. 측정 주를 확인하세요.';
+      note.after(status);
+      note.scrollIntoView();
+    }
+  }
+}
+revealAnswer();
+window.addEventListener('hashchange', revealAnswer);
 export const still = matchMedia('(prefers-reduced-motion: reduce)');
 /** The home address without its last slash, also under a base path. */
 export const HOME = document.querySelector('.brand').href.replace(/\/$/, '');
 let quiet;
+
+export function downloadTable(content, filename, mime) {
+  const url = URL.createObjectURL(new Blob([content], {type:mime + ';charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  tell('저장 요청을 보냈습니다. 다운로드 목록을 확인하세요.');
+}
 
 export function tell(text) {
   say.textContent = text;
@@ -46,7 +78,7 @@ function message([a, b], unsure, gone = '') {
   return `${line(a)}\n${line(b)}\n${result} ${gone}`.trim();
 }
 
-async function copy(text, done) {
+export async function copy(text, done) {
   try {
     await navigator.clipboard.writeText(text);
     tell(done);
@@ -70,12 +102,22 @@ export function setUp(pair) {
     stage.classList.toggle('over', on);
     top.style.translate = '';
     button.textContent = on ? '명판 떼어 보기' : '명판 겹쳐 보기';
+    if (pair.closest('.hero') && pair.querySelector('.plate-tools')) {
+      const result = pair.querySelector('.result');
+      result.setAttribute('aria-live','polite');
+      button.setAttribute('aria-expanded',String(on));
+      result.hidden = !on;
+    }
     const to = top.getBoundingClientRect();
     if (!still.matches) top.animate([{translate: `${from.left - to.left}px ${from.top - to.top}px`}, {translate: '0 0'}],
       {duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)'});
     if (on && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(18);
   }
   for (const b of pair.querySelectorAll('button')) b.hidden = false;
+  if (pair.querySelector('.plate-tools')) {
+    pair.querySelector('.result').hidden = true;
+    button.setAttribute('aria-expanded','false');
+  }
   button.removeAttribute('aria-pressed'); // The words already change with the state.
   button.addEventListener('click', () => overlay(!stage.classList.contains('over')));
   pair.querySelector('[data-ask]').addEventListener('click', () =>
@@ -105,6 +147,12 @@ export function setUp(pair) {
 }
 
 const {week} = document.body.dataset;
+if (location.hash.startsWith('#proof=') && !document.getElementById('recheck') && document.getElementById('mine')) {
+  const note = document.createElement('p');
+  note.className = 'replay-note';
+  note.textContent = '이 보고서의 검산 자료가 현재 기간에 없습니다. 저장한 CSV로 확인하세요.';
+  document.querySelector('main').prepend(note);
+}
 // Exported pages cannot refresh themselves, so they say when the weekly job has fallen behind.
 if (document.documentElement.hasAttribute('data-static') && week && Date.now() - Date.parse(week) > 13 * 864e5) {
   const note = document.createElement('p');

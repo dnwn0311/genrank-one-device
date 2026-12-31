@@ -1,5 +1,6 @@
 """Pages for one licence, for one question, and about the data."""
 
+from datetime import datetime, timedelta, timezone
 from html import escape
 from itertools import combinations
 import json
@@ -7,8 +8,8 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
-from plates import (DIFFERENT, GENRANK, LIMIT, MFDS, MISSING, SITE, answer_list, day, device_stage, evidence, fold, latest, link,
-                    plate, question_link, registry, stage, values)
+from plates import (DIFFERENT, GENRANK, LIMIT, MFDS, MISSING, SITE, ai, answer_anchor, answer_list, day, device_stage, evidence, fold, latest, link,
+                    plate, plate_of, question_link, registry, stage, values)
 
 ISSUES = "https://github.com/dnwn0311/genrank-one-device/issues"
 REGISTER = Path(__file__).resolve().parent / "static/registry/index.json"
@@ -189,6 +190,100 @@ def licence(site, target):
                 sources=list(dict.fromkeys(s["url"] for p in items for s in p["sources"])))
 
 
+def _file_time(value):
+    """The snapshot has one write timestamp, not a per-response retrieval time."""
+    try:
+        stamp = datetime.fromisoformat(value)
+        if stamp.tzinfo:
+            return stamp.astimezone(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M KST")
+    except (TypeError, ValueError, OverflowError):
+        pass
+    return "시각 미확인"
+
+
+def _trace_record(site, row, *, sample=False):
+    """Show the API's retained entries before any aliases are collapsed by fold()."""
+    status = row["status"]
+    labels = {"ok": "정상", "empty": "빈 응답", "failed": "응답 실패"}
+    state = labels.get(status, "상태 미확인")
+    if status == "ok":
+        state += f' · 등록명 {row["total"]}개 중 {len(row["names"])}개 연결'
+    title = f'<b>{ai(row)}</b> <span>{state}</span>'
+    body = [f'<p class="fine">AI 모델 ID <code>{escape(row["model"])}</code> · 상태 <code>{escape(status)}</code></p>']
+    if status == "ok" and row["names"]:
+        shared = fold(row)["shared"]
+        body.append("<ol>")
+        for item in sorted(row["names"], key=lambda n: (n["rank"] is None, n["rank"])):
+            device = site["devices"][item["device"]]
+            model = plate_of(device, item["plate"]).get("model")
+            rank = f'{item["rank"]}위' if item["rank"] is not None else "순위 미확인"
+            number = escape(device["licence"] or "허가번호 미확인")
+            if device.get("ended"):
+                number += " 취하"
+            match = " · 번호 겹침" if item["device"] in shared else ""
+            alias = f' · 대표명 {escape(item["plate"])}' if item["name"] != item["plate"] else ""
+            anchor = f' id="{answer_anchor(row["week"],row["model"],item["id"])}"' if item.get("id") else ""
+            body.append(f'<li{anchor}><div><span class="trace-match">{escape(row["week"])} · {ai(row)}</span>'
+                        f'<b>{escape(rank)} · {escape(item["name"])}</b>{alias}'
+                        f'<small>제품 ID <code>{escape(item.get("id") or "미확인")}</code></small></div>'
+                        f'<a href="/licences/{quote(item["device"], safe="")}">'
+                        f'{escape(model or "모델명 미확인")} · {number}{match}</a></li>')
+        body.append("</ol>")
+    elif status == "ok":
+        body.append("<p>허가 자료에 연결된 등록명이 없습니다.</p>")
+    else:
+        body.append("<p>정상 답변 집계에서 제외했습니다.</p>")
+    if sample:
+        return f'<article class="trace-sample"><h4>{title}</h4>{"".join(body)}</article>'
+    return f'<details><summary>{title}</summary>{"".join(body)}</details>'
+
+
+def _trace(site, target):
+    from model_reversals import reversals
+    from split_sensitivity import QUESTION, OMITTED
+    from view_reversals import trace_table
+    q = site["questions"][target]
+    matches = reversals({**site, "questions": {target: q}})
+    weeks = list(reversed(site["weeks"]))
+    jumps = "".join(f'<a href="#trace-{escape(w)}">{day(w)}</a>' for w in weeks)
+    stamp = _file_time(site.get("fetchedAt"))
+    sections = ['<section class="band trace" id="trace"><h2>API 집계 근거</h2>'
+                '<p>저장된 등록명과 제품 ID를 허가 자료에 연결했습니다. 전체 답변 원문은 보관하지 않습니다. '
+                '순위는 API의 rank 값입니다. 같은 순위는 수집 순서로 표시하고 순위가 없는 이름은 뒤에 놓습니다.</p>'
+                f'<nav aria-label="측정 주별 API 근거">{jumps}</nav>']
+    for week in weeks:
+        rows = [r for r in q["answers"] if r["week"] == week]
+        counts = [sum(r["status"] == status for r in rows) for status in ("ok", "empty", "failed")]
+        versions = {r.get("version") for r in rows}
+        version = next(iter(versions)) if len(versions) == 1 else None
+        method = "v" + escape(version) if version else "미확인"
+        summary = (f"정상 {counts[0]}건 · 빈 응답 {counts[1]}건 · 실패 {counts[2]}건" if rows
+                   else "주간 자료 미수신" if week in q.get("missing", ()) else "저장된 응답 없음")
+        sections.append(f'<section id="trace-{escape(week)}" class="trace-week" tabindex="-1">'
+                        f'<h3>{escape(week)} 시작 주 · API 집계 근거</h3>'
+                        f'<p>{escape(q["text"])}</p><p>{summary} · 측정 방법 {method}</p>'
+                        f'<code class="trace-path">GET /api/v2/questions/{quote(target, safe="")}/results?language=ko&amp;week={escape(week)}</code>')
+        by_device = {case["device"]: case for case in matches if case["week"] == week}
+        sections.extend(trace_table(case) for case in by_device.values())
+        # Surface the two sides of the blood-pressure exclusion experiment first.
+        # Other questions still start with an example of a shared licence.
+        prior = {n["id"] for r in q["answers"] if r["week"] < week and r["model"] == OMITTED
+                 for n in r["names"] if n.get("id")} if target == QUESTION else set()
+        def source_order(row):
+            primary = target == QUESTION and (
+                row["model"] == OMITTED if week != weeks[0] else
+                row["model"] != OMITTED and any(n.get("id") in prior for n in row["names"]))
+            return (row["status"] != "ok", not primary, not fold(row)["shared"] if row["status"] == "ok" else True)
+        rows.sort(key=source_order)
+        sections.extend(_trace_record(site, row, sample=i == 0) for i, row in enumerate(rows))
+        check_link = '<a href="/genrank-api">혈압계 API 검증 기록</a> ' if target == QUESTION else ''
+        sections.append(f'<p class="fine">자료 파일 갱신 {stamp} · 각 답변을 조회한 시각과 다를 수 있습니다.</p>'
+                        f'<div class="trace-links">{question_link(target, "출처: GenRank.com")} '
+                        f'<a href="/genrank-api#send">API 수집 코드</a> {check_link}'
+                        '<a href="#trace">다른 주 보기</a></div></section>')
+    return "".join(sections) + "</section>"
+
+
 def answers(site, target):
     """One question: what the newest week shows, then every answer of four weeks, counted again by licence."""
     q, newest = site["questions"][target], site["weeks"][-1]
@@ -210,6 +305,7 @@ def answers(site, target):
     pieces = [crumbs("질문"), f'<section class="hero"><h1>{escape(q["text"])}</h1><p class="lead">{line}</p><p class="ask">{day(newest)} 주 측정. '
               + (f"AI마다 적은 이름을 더하면 {named}개이고, 그중 허가번호를 확인한 {known}개만 셌습니다. " if named else "")
               + ("나머지에도 겹치는 제품이 있을 수 있습니다. " if known < named else "") + f'출처: {question_link(target, "GenRank.com")}</p>']
+    pieces.append('<a class="trace-jump" href="#trace">API 집계 근거 보기</a>')
     if shared:
         pieces.append('<ul class="pairs">' + "".join(
             f'<li><a href="/licences/{slug}"><b>{escape(", ".join(group.values()))}</b><span>{escape(site["devices"][slug]["licence"])} · 명판 보기</span></a></li>'
@@ -223,7 +319,8 @@ def answers(site, target):
         state = f"AI {every}곳 중 {some}곳" if some else "겹침 없음" if every else "받지 못함" if week in q.get("missing", ()) else "정상 답변 없음"
         pieces.append(f'<details><summary><h3>{day(week)} 주</h3><span>{state}</span></summary>{week_answers(week, rows)}'
                       f'<p class="fine">{day(week)} 주 측정 · {question_link(target)}</p></details>')
-    pieces.append(f'</section><section class="band"><h2>살 제품을 정했다면</h2><p>쇼핑몰의 상품 두 개를 넣으면 허가번호가 같은지 보여 줍니다.</p>'
+    pieces.append('</section>' + _trace(site, target))
+    pieces.append(f'<section class="band"><h2>살 제품을 정했다면</h2><p>쇼핑몰의 상품 두 개를 넣으면 허가번호가 같은지 보여 줍니다.</p>'
                   '<a class="main" href="/#mine">두 제품 겹쳐 보기</a></section>'
                   f'<p class="fine report">이 페이지에 틀린 내용이 있나요? {report(q["text"])}</p>')
     return dict(title=f'{q["text"]} AI가 답한 제품과 허가번호 | {SITE}',

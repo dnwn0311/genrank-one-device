@@ -1,0 +1,26 @@
+name: Verify GenRank API (read only)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: genrank-api-read-only
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reproduce the saved ID comparison without a key
+        run: python3 -B -X utf8 verify_genrank.py
+      - name: GET completed runs and compare four blood pressure responses
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python3 -B -X utf8 verify_genrank.py --live

@@ -74,6 +74,7 @@ jobs:
           ANSWERS_STATUS: ${{ steps.collect.outcome }}
           WORKBENCH_STATUS: ${{ steps.sync.outcome }}
         run: |
+          export GENRANK_SOURCE_REVISION="$(git rev-parse HEAD)"
           python3 -B -X utf8 build.py --origin "$ORIGIN" --base "$BASE" --out dist 2>> "$RUNNER_TEMP/notes"
           echo "build=$(cat dist/build.txt)" >> "$GITHUB_OUTPUT"
       # A repeated attempt needs its own name: deploy-pages refuses two artifacts with one name in a run.

@@ -38,6 +38,10 @@ def page_characters():
     pages += "".join(server.render_plates(path, "") for path in server.plates.routes(server.PLATES))
     # Some words, such as 펼치기, are written in the style sheets.
     files = set(re.findall(r'(?:href|src)="/static/([\w-]+\.(?:css|mjs))"', pages))
+    # The current snapshot need not contain incomplete panels, ambiguous models
+    # or other fallback states. Keep their localized text in the first font too.
+    for filename in ("view_split.py", "split_audit.py"):
+        pages += "".join(re.findall("[가-힣]", (server.HERE / filename).read_text(encoding="utf-8")))
     # Safari asks for the … of a cut-off name before it needs one.
     return {ord(c) for c in pages + modules(sorted(files)) + "…"} | set(range(32, 127))
 

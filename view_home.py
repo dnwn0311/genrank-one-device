@@ -4,6 +4,11 @@ from html import escape
 import json
 from pathlib import Path
 from urllib.parse import quote, urlencode
+from model_audit import audit_cases
+from view_reversals import opening
+from view_split import home_split
+from view_api import shortcut
+from plates import MODELS
 
 from plates import (GENRANK, MFDS, SITE, day, link, question_link, fold, latest, headline, plate_of, stage,
                     device_stage, answer_list, featured, pair_count, ai, comparison_answers, model_overlap)
@@ -46,10 +51,10 @@ def mine(site):
 <form data-compare{register} data-official="{escape(MFDS)}" action="#mine">{side("a", "첫 번째 제품", "케어센스 에어 또는 제허 23-690호", "next", after=keep)}
 {side("b", "두 번째 제품", "바로잰 Fit 15일 1개", "go", swap)}
 <datalist id="names">{names}</datalist><button class="main" type="submit">두 제품 비교하기</button></form>
-<p class="note wait" data-wait>비교 기능을 아직 불러오지 못했습니다. 인터넷 연결을 확인하고 버튼을 누르면 다시 불러옵니다.</p>
+<p class="note wait" data-wait role="status" hidden></p>
 <div id="outcome"><p id="answer" role="status"></p><div id="shown"></div></div>
 <template id="pair">{stage()}</template><script type="application/json" id="devices">{data}</script>
-{comparison_answers(site)}<script type="module" src="/static/compare.mjs"></script>
+{comparison_answers(site)}<script type="module" src="/static/compare-loader.mjs"></script>
 <noscript><p>이 기능은 자바스크립트가 필요합니다. 아래 허가번호 목록에서 제품을 찾아볼 수 있습니다.</p></noscript></section>"""
 
 
@@ -127,9 +132,56 @@ def question_index(site):
             f'<ul>{rows}</ul></section>')
 
 
+def model_check(cases):
+    """Publish the denominators and traceable, model-level evidence, never raw answer text."""
+    if not cases:
+        return ""
+    data = json.dumps({"cases": cases, "labels": MODELS}, ensure_ascii=False,
+                      separators=(",", ":")).replace("<", r"\u003c")
+    # A single answer may include several licences. Count each (question, week, AI) once.
+    affected = {(c["slug"], w["week"], h["ai"]) for c in cases for w in c["weeks"] for h in w["hits"]}
+    lost = sum(len(h["models"]) - 1 for c in cases for w in c["weeks"] for h in w["hits"])
+    return f"""<section id="model-check" aria-labelledby="model-title">
+<div class="audit-head"><h2 id="model-title">허가번호별로 첫 모델만 남기면?</h2>
+<p>최근 {len(cases[0]["weeks"])}주 동안 답변 <b>{len(affected)}건</b>에서 모델 언급 <b>{lost}개</b>가 빠집니다.</p></div>
+<p class="audit-help">주간 보고서를 쓰기 전에 집계 방식을 바꿔 보세요. 답변마다 모델명을 확인한 순서로 세며, 원본과 판정 기록은 그대로 둡니다.</p>
+<div id="audit-live" hidden>
+<div class="audit-pick"><label for="audit-case">질문과 허가번호</label>
+<select id="audit-case" aria-describedby="audit-question"></select></div>
+<p id="audit-question"></p>
+<div class="audit-weeks" role="group" aria-label="측정 주 선택"></div>
+<div id="audit-summary" aria-live="polite" aria-atomic="true"></div>
+<button type="button" id="audit-toggle" aria-pressed="false" aria-controls="audit-rows">첫 모델만 남기기</button>
+<div id="audit-rows"></div>
+<div id="audit-change"></div>
+<p class="audit-hint">질문·허가번호·기준 주 한 세트를 이 브라우저에 저장합니다. 최근 4주 안에서 비교할 수 있습니다.</p>
+<div class="audit-buttons"><button type="button" id="audit-pin">다음 주와 비교</button>
+<button type="button" id="audit-csv">전체 기간 CSV</button></div>
+<p id="audit-status" role="status"></p>
+<p class="audit-foot"><a id="audit-source">출처: GenRank.com</a>
+<a id="audit-trace">답변과 등록 ID</a>
+<a id="audit-licence">허가 근거</a></p></div>
+<p id="audit-fallback" class="fine">실험을 열려면 자바스크립트와 연결 상태를 확인하고 새로고침하세요. 아래에서 질문별 집계는 바로 확인할 수 있습니다.</p>
+<details class="audit-method"><summary>GenRank.com API 자료와 집계 방법</summary>
+<p>측정이 끝난 주를 <code>GET /api/v2/runs</code>에서 찾고, <code>GET /api/v2/questions/{{slug}}/results</code>로 질문별 응답을 수집합니다. 이 화면은 저장된 자료로 계산합니다.</p>
+<p>정상 답변에서 식약처 허가 자료에 연결한 등록명만 대조합니다. 한 번호 안에서 같은 모델의 여러 표기는 한 번만 셉니다. 모델이 불분명하면 제외합니다. 전체 답변 수는 질문·주·AI별로 한 번만, 빠진 모델 수는 해당 답변의 허가번호별로 셉니다.</p>
+<p><a href="https://www.genrank.com/data/api">공식 API 문서</a> · <a href="/genrank-api#send">인증 요청 코드</a> · <a href="/genrank-api#records">수집한 자료</a></p></details>
+<script type="application/json" id="model-data">{data}</script>
+<script type="module" src="/static/model-check.mjs"></script></section>"""
+
+
 def page(site):
     week = day(site["weeks"][-1]) + " 주" if site["weeks"] else ""
     pick = featured(site)
+    cases = audit_cases(site)
+    intro = opening(site)
+    fresh = home_split(site, jump=bool(intro))
+    has_intro = bool(fresh or intro)
+    if fresh:
+        intro = fresh + intro.replace("<h1>", "<h2>").replace("</h1>", "</h2>")
+    else:
+        intro = shortcut(site) + intro
+    extra = ""
     if pick:
         f, slug, answer, key = pick
         device, group = site["devices"][key], f["rows"][key]
@@ -145,9 +197,15 @@ def page(site):
                          for d, n in f["rows"].items() if d != device["slug"])
         kinds = {site["devices"][d]["kind"] for d in f["rows"]}
         what = f'{escape(device["kind"])} ' if len(kinds) == 1 and not f["unknown"] else ""
-        hero = (f'<section class="hero"><h1>AI가 답한 {what}{headline(f)}</h1>{WHEN}'
-                f'<p class="ask">“{escape(q["text"])}” {ai(answer)}의 답에 나온 이름입니다. {week} 측정, 출처: {question_link(slug, "GenRank.com")}</p>'
-                f'<ul class="others">{others}</ul><h2 class="unseen">명판</h2>{device_stage(device, a, b, names)}</section>')
+        cases.sort(key=lambda c: (c["slug"], c["device"]) != (slug, key))
+        hero = (f'<section class="hero"><p class="sample-source">{ai(answer)}의 {week} 답변'
+                f'<span>출처: {question_link(slug, "GenRank.com")}</span></p>'
+                f'<h1>같은 허가번호, 같은 모델일까요?</h1>'
+                f'<p class="when">“{escape(q["text"])}”에 함께 나온 두 제품입니다.</p>'
+                f'<h2 class="unseen">명판</h2>{device_stage(device, a, b, names, home=True, audit=bool(cases))}</section>')
+        extra = (f'<details class="list answer-origin"><summary>AI가 답한 {what}{headline(f)}</summary>'
+                 f'{WHEN}<ul class="others">{others}</ul><p class="fine">{week} {ai(answer)} · '
+                 f'{question_link(slug)}</p></details>')
         week_list = (
             f'<section class="band list"><h2>같은 주, AI {len(rows)}곳 중 {both(rows)}곳이 이 두 제품을 함께 답했습니다</h2>'
             f'<p>4주 동안 정상 답변 {len(month)}건 중 {both(month)}건이 그랬습니다.</p>'
@@ -161,7 +219,13 @@ def page(site):
                 f'<p class="ask">AI가 따로 부르는 두 제품의 명판을 겹쳐 보세요. 같은 줄은 검게 합쳐지고, 다른 줄은 두 색으로 남습니다.</p><h2 class="unseen">명판</h2>{device_stage(device, a, b)}</section>')
     desc = (f'{a["name"]}, {b["name"]}. 식약처 허가번호는 둘 다 {device["licence"]}입니다. '
             "AI가 알려 준 의료기기 두 개를 사기 전에 명판처럼 겹쳐 같은 항목과 다른 항목을 확인하세요.")
+    if has_intro:
+        hero = hero.replace("<h1>", '<h2 class="plate-title">').replace("</h1>", "</h2>")
+        desc = "의료 AI 연구자가 같은 답변을 모델별로 세거나 허가번호별로 묶을 때 어떤 제품의 언급이 빠지는지 검산합니다. 답변별 등록 ID와 허가 근거를 확인하고 주간 비교를 저장하세요."
+    if fresh:
+        desc = "의료 AI 평가 자료에서 처음 등장한 등록 ID를 과거 질문과 대조합니다. 허가번호와 모델명으로 중복을 찾고, 자동 판정과 동료의 검토가 일치하는 후보만 저장하세요."
     overlap = model_overlap(site, review_example(site))
-    return dict(title=f"{SITE} | AI가 답한 의료기기, 허가번호로 다시 세기", description=desc,
-                html=hero + overlap + mine(site) + week_list + question_index(site) + lookalikes(site) + directory(site), cover=device["slug"], kind="WebSite", category="",
+    topic = "의료 AI 평가 후보에서 중복 기기 찾기" if fresh else "AI가 답한 의료기기, 허가번호로 다시 세기"
+    return dict(title=f"{SITE} | {topic}", description=desc,
+                html=intro + hero + extra + model_check(cases) + overlap + mine(site) + week_list + question_index(site) + lookalikes(site) + directory(site), cover=device["slug"], kind="WebSite", category="",
                 sources=[GENRANK + "q/" + quote(s, safe="") for s in site["questions"]])

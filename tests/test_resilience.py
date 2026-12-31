@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import data_service as service
+import genrank_api
 import discovery
 
 
@@ -46,7 +47,7 @@ def catalog():
 
 class RefreshResilienceTests(TestCase):
     def setUp(self):
-        connection = self.enterContext(patch.object(service, "HTTPSConnection"))
+        connection = self.enterContext(patch.object(genrank_api, "HTTPSConnection"))
         self.conn = connection.return_value
 
     def test_short_even_if_parseable_or_ambiguous_http_body_fails_closed(self):
@@ -57,7 +58,7 @@ class RefreshResilienceTests(TestCase):
         valid = json.dumps({"runs": [run]}).encode()
         duplicate = b'{"runs":[],' + valid[1:]
         for body, length in ((valid, len(valid) + 1), (duplicate, len(duplicate)),
-                             (valid, service._MAX_BYTES + 1)):
+                             (valid, genrank_api._MAX_BYTES + 1)):
             with self.subTest(length=length):
                 response.getheader.side_effect = {"Content-Length": str(length)}.get
                 response.read.return_value = body

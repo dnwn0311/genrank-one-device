@@ -1,6 +1,7 @@
 """Shared by the public pages: names from GenRank answers, laid over Korean device licence numbers."""
 
 from collections import Counter
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -35,7 +36,8 @@ def load(folder):
     for question in answers["questions"].values():
         for answer in question["answers"]:
             answer["names"] = [n | known[_norm(n["name"])] for n in answer["names"] if _norm(n["name"]) in known]
-    return dict(checkedOn=licences["checkedOn"], devices=devices, weeks=answers["weeks"],
+    return dict(checkedOn=licences["checkedOn"], fetchedAt=answers.get("fetchedAt"),
+                devices=devices, weeks=answers["weeks"],
                 questions=answers["questions"])
 
 
@@ -59,6 +61,12 @@ def registry(device, text="식약처에서 번호 확인"):
 
 def question_link(slug, text="GenRank.com에서 이 질문 보기"):
     return link(GENRANK + "q/" + quote(slug, safe=""), text)
+
+
+def answer_anchor(week, model, entity_id):
+    """Stable within a question page, even after order or rank corrections."""
+    record = json.dumps([week, model, entity_id], ensure_ascii=False)
+    return "obs-" + sha256(record.encode()).hexdigest()[:20]
 
 
 def comparison_answers(site):
@@ -131,14 +139,20 @@ def plate(ink, name="", row=("",) * 4, other=None):
     return f'<article class="plate {ink}"><h3>{escape(name)}</h3><dl>{cells}</dl></article>'
 
 
-def stage(left=("", ("",) * 4), right=("", ("",) * 4), path="", sources="", official="", limit=LIMIT):
+def stage(left=("", ("",) * 4), right=("", ("",) * 4), path="", sources="", official="", limit=LIMIT,
+          *, home=False, audit=False):
     """Works without a script: both plates and the written result are in the first HTML."""
     rows = list(zip(FIELDS, left[1], right[1]))
     same = [f"{k} {a}" for k, a, b in rows if a == b != MISSING]
     diff = [f"{k} {a} / {b}" for k, a, b in rows if a != b and MISSING not in (a, b)]
     blank = [k for k, a, b in rows if MISSING in (a, b)]
+    toggle = '<button class="main" data-overlay hidden>명판 겹쳐 보기</button>'
+    if home:
+        limit = "같은 허가번호만으로 두 제품의 성능이나 센서·소모품·앱의 호환성을 판단할 수 없습니다."
+        jump = '<a href="#model-check">주별 누락 실험</a>' if audit else ''
+        toggle = f'<div class="plate-tools">{toggle}{jump}</div>'
     return f"""<div class="pair" data-pair data-path="{escape(path)}"><div class="stage">{plate("red", *left, right[1])}{plate("cyan", *right, left[1])}</div>
-<button class="main" data-overlay hidden>명판 겹쳐 보기</button>
+{toggle}
 <dl class="result"><div><dt>같은 것</dt><dd data-same>{escape(", ".join(same) or NONE)}</dd></div>
 <div><dt>다른 것</dt><dd data-diff>{escape(", ".join(diff) or NONE)}</dd></div>
 <div{"" if blank else " hidden"}><dt>모르는 것</dt><dd data-blank>{", ".join(blank)}. 상자나 상품정보에서 확인하세요.</dd></div></dl>
@@ -155,11 +169,11 @@ def evidence(*pairs):
     return " · ".join([*records.values(), *pages])
 
 
-def device_stage(device, a, b, names=(None, None), other=None):
+def device_stage(device, a, b, names=(None, None), other=None, **options):
     second = other or device
     return stage((names[0] or a["name"], values(device, a)), (names[1] or b["name"], values(second, b)),
                  "" if other else "/licences/" + device["slug"], evidence((device, a), (second, b)),
-                 "" if other else registry(device), DIFFERENT if other else LIMIT)
+                 "" if other else registry(device), DIFFERENT if other else LIMIT, **options)
 
 
 def answer_list(site, answer):
@@ -198,23 +212,15 @@ def pair_count(site, slug, every_week=False):
 
 def _model_groups(site, answer):
     """Compare only reviewed model codes within one licence in one answer."""
+    from model_audit import group_models
     folded = fold(answer)
     for slug in folded["shared"]:
         device = site["devices"][slug]
         if not device.get("licence"):
             continue
-        codes = {}
-        missing = False
-        for name in folded["rows"][slug]:
-            model = (plate_of(device, name).get("model") or "").strip()
-            # A family like "Audeo L30·L50" leaves the particular model open.
-            key = _norm(model)
-            if not key or "·" in model or model == MISSING:
-                missing = True
-            else:
-                codes.setdefault(key, model)
-        state = "different" if len(codes) > 1 else "unknown" if missing else "same"
-        labels = [codes[key] for key in sorted(codes)]
+        models, missing = group_models(device, folded["rows"][slug])
+        state = "different" if len(models) > 1 else "unknown" if missing else "same"
+        labels = sorted((m["code"] for m in models), key=_norm)
         if missing:
             labels.append("모델명 미확인")
         yield state, (slug, " / ".join(labels))
@@ -267,7 +273,7 @@ def model_overlap(site, example=""):
 
 
 def routes(site):
-    out = {"/": None, "/about": None}
+    out = {"/": None, "/about": None, "/split": None, "/split/blind": None, "/genrank-api": None}
     out.update({"/licences/" + slug: slug for slug in site["devices"]})
     out.update({"/answers/" + slug: slug for slug in site["questions"]})
     return out
@@ -284,6 +290,12 @@ def body(site, path):
         return view_home.page(site)
     if path == "/about":
         return view_detail.about(site)
+    if path == "/genrank-api":
+        import view_api
+        return view_api.page(site)
+    if path in ("/split", "/split/blind"):
+        import view_split
+        return view_split.page(site, blind=path.endswith("/blind"))
     return (view_detail.licence if path.startswith("/licences/") else view_detail.answers)(site, target)
 
 

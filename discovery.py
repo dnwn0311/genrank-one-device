@@ -13,7 +13,8 @@ import threading
 import time
 import unicodedata
 
-from data_service import _get, _require_week, _string, _unique_fields, DataError
+from data_service import _require_week, _string
+from genrank_api import DataError, _get, _unique_fields
 from matching import match_pair
 from pair_evidence import build_case, _week_rows
 

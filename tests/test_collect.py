@@ -18,6 +18,7 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import collect
 import data_service
+import genrank_api
 from data_service import DataError
 
 
@@ -126,6 +127,128 @@ class CollectTests(unittest.TestCase):
             if payload["question"]["slug"] == slug:
                 raise DataError("GenRank.com에서 해당 주의 자료를 가져오지 못했습니다.")
         return edit
+
+    def test_check_api_hits_both_routes_and_never_uses_saved_answers(self):
+        # Even with a broken cache, the diagnostic exercises the real client.
+        before = b"not a snapshot"
+        self.answers.write_bytes(before)
+        runs = self.fake_get(KEY, "runs")
+        week = WEEKS[-1]
+        sample = results(CGM, week)
+        sample["question"]["text"] = KEY
+        replies = [Mock(status=200, read=io.BytesIO(json.dumps(payload).encode()).read,
+                        getheader=lambda *a: None) for payload in (runs, sample)]
+        with patch.object(collect, "_get", data_service._get), \
+                patch.object(genrank_api, "HTTPSConnection") as conn:
+            http = conn.return_value
+            http.getresponse.side_effect = replies
+            self.assertEqual(self.run_main("--check-api"), 0)
+            self.assertEqual([call.args for call in http.request.call_args_list], [
+                ("GET", "/api/v2/runs?language=ko&scope=national&weeks=26"),
+                ("GET", f"/api/v2/questions/{CGM}/results?language=ko&week={week}"),
+            ])
+            self.assertEqual([call.args for call in conn.call_args_list], [("www.genrank.com",)] * 2)
+            for call in http.request.call_args_list:
+                self.assertEqual(call.kwargs["headers"]["Authorization"], "Bearer " + KEY)
+            self.assertEqual(http.close.call_count, 2)
+        self.assertIn(week, self.out)
+        self.assertEqual(self.out.count("HTTP 200 · GET https://www.genrank.com/api/v2/"), 2)
+        self.assertIn("정상 답변 2건", self.out)
+        self.assertIn("등록명 4개 중 허가 자료와 일치한 이름 3개", self.out)
+        self.assertNotIn(FIT["name"], self.out)
+        self.assert_untouched(before)
+
+    def test_check_api_censors_replacement_names_and_rejects_unusable_data(self):
+        def retired(payload):
+            payload["responses"] = []
+            payload["question"].update(status="retired", replaced_by="private-response-value")
+
+        def failed(payload):
+            for row in payload["responses"]:
+                row["status"] = "failed"
+
+        for edit in (retired, failed, lambda p: p.update(week_start=WEEKS[0])):
+            with self.subTest(edit=edit):
+                self.edit = edit
+                self.assertEqual(self.run_main("--check-api"), 1)
+                self.assertFalse(self.out)
+                self.assertTrue(self.err)
+                self.assertNotIn("private-response-value", self.err)
+                self.assertFalse(self.answers.exists())
+        self.assertEqual(self.run_main("--check-api", key=None), 1)
+        self.assertEqual(self.calls, [])
+
+    def test_check_api_and_force_are_mutually_exclusive(self):
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as err:
+            self.run_main("--check-api", "--force")
+        self.assertEqual(err.exception.code, 2)
+        self.assertEqual(self.calls, [])
+        self.assertFalse(self.answers.exists())
+
+    def test_auth_status_and_application_data_are_separate(self):
+        self.assertEqual(self.run_main("--check-api", key="  " + KEY + "\n"), 0)
+        for entities in ([], [LIBRE]):
+            def edit(payload):
+                for row in payload["responses"]:
+                    row["entities"] = entities
+            self.edit = edit
+            self.assertEqual(self.run_main("--check-api"), 1)
+            self.assertFalse(self.out)
+            self.assertIn("HTTP 200", self.err)
+            self.assertIn("검증을 보류", self.err)
+            self.assertFalse(self.answers.exists())
+
+    def test_auth_failure_mid_refresh_never_advances_saved_file(self):
+        self.assertEqual(self.run_main(), 0)
+        before = self.answers.read_bytes()
+        def stop(payload):
+            if payload["question"]["slug"] == OTHER:
+                raise DataError("인증 실패(HTTP 401)", status=401)
+        self.edit = stop
+        self.assertEqual(self.run_main("--force"), 1)
+        self.assertIn("HTTP 401", self.err)
+        self.assertEqual(sum(OTHER in path for path, _ in self.calls), 1)
+        self.assert_untouched(before)
+
+    def test_401_body_is_never_printed_or_used_as_a_diagnostic_message(self):
+        for fragment, label in (("stopped or replaced", "교체"), ("expired", "만료"),
+                                ("Unknown key", "등록되지"), ("Missing API key", "인증 헤더"),
+                                ("unexpected", "유효한지"), ("x" * 4200 + " expired", "유효한지")):
+            with self.subTest(label=label), patch.object(collect, "_get", genrank_api._get), \
+                    patch.object(genrank_api, "HTTPSConnection") as conn:
+                denied = Mock(status=401)
+                denied.getheader.return_value = "application/json; charset=utf-8"
+                message = fragment + KEY + "PRIVATE_CONTENT"
+                denied.read.return_value = json.dumps({"error": message, "code":"UNAUTHORIZED"}).encode()
+                conn.return_value.getresponse.return_value = denied
+                self.assertEqual(self.run_main("--check-api"), 1)
+                self.assertFalse(self.out)
+                self.assertIn(label, self.err)
+                self.assertIn("GET /api/v2/runs", self.err)
+                self.assertEqual(conn.return_value.request.call_count, 1)
+                denied.read.assert_called_once_with(4097)
+                self.assertFalse(self.answers.exists())
+
+    def test_check_api_distinguishes_denials_without_retry_or_echoing_response(self):
+        for status, reason in ((401, "인증 실패"), (403, "접근 거부")):
+            for stage in ("runs", "results"):
+                with self.subTest(status=status, stage=stage), \
+                        patch.object(collect, "_get", data_service._get), \
+                        patch.object(genrank_api, "HTTPSConnection") as conn:
+                    runs = io.BytesIO(json.dumps(self.fake_get(KEY, "runs")).encode())
+                    success = Mock(status=200, read=runs.read, getheader=lambda *a: None)
+                    denied = Mock(status=status, read=Mock(return_value=(KEY + "PRIVATE_CONTENT").encode()))
+                    http = conn.return_value
+                    replies = [denied] if stage == "runs" else [success, denied]
+                    http.getresponse.side_effect = replies
+                    self.assertEqual(self.run_main("--check-api"), 1)
+                    self.assertEqual(http.request.call_count, len(replies))
+                    self.assertEqual(http.close.call_count, len(replies))
+                    denied.read.assert_not_called()
+                    self.assertFalse(self.out)
+                    self.assertIn(f"GenRank.com API {reason}(HTTP {status})", self.err)
+                    self.assertNotIn("원문", self.err)
+                    self.assertFalse(self.answers.exists())
 
     def test_output_shape_two_plates_and_summary(self):
         self.assertEqual(self.run_main(), 0)
@@ -247,6 +370,60 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(self.run_main(), 0)
         rows = [r for r in self.stored()["questions"][OTHER]["answers"] if r["week"] == WEEKS[-1]]
         self.assertEqual({r["status"] for r in rows}, {"failed"})
+
+    def test_only_the_entirely_failed_question_week_is_retried_until_recovery(self):
+        week = WEEKS[1]
+        def outage(payload):
+            if payload["question"]["slug"] == OTHER and payload["week_start"] == week:
+                for row in payload["responses"]:
+                    row["status"] = "failed"
+        self.edit = outage
+        self.assertEqual(self.run_main(), 0)
+        before = self.answers.read_bytes()
+        expected = [(f"questions/{OTHER}/results", dict(week=week))]
+        self.assertEqual(self.run_main(), 0)
+        self.assertEqual(self.calls[1:], expected)
+        self.assertIn(f"질문 {OTHER} {week} 주의 AI 응답이 모두 실패", self.err)
+        self.assert_untouched(before)
+
+        self.edit = lambda payload: None
+        self.assertEqual(self.run_main(), 0)
+        self.assertEqual(self.calls[1:], expected)
+        rows = self.stored()["questions"][OTHER]["answers"]
+        self.assertEqual(sum(r["status"] == "ok" for r in rows if r["week"] == week), 2)
+        self.assertEqual(self.run_main(), 0)
+        self.assertEqual([path for path, _ in self.calls], ["runs"])
+
+    def test_empty_and_partly_failed_weeks_stay_cached(self):
+        def edit(payload):
+            if payload["question"]["slug"] == OTHER:
+                for row in payload["responses"]:
+                    if row["status"] == "ok" or payload["week_start"] == WEEKS[-1]:
+                        row["status"] = "empty"
+        self.edit = edit
+        self.assertEqual(self.run_main(), 0)
+        before = self.answers.read_bytes()
+        self.assertEqual(self.run_main(), 0)
+        self.assertEqual([path for path, _ in self.calls], ["runs"])
+        self.assert_untouched(before)
+
+    def test_failed_refresh_of_one_measured_week_keeps_the_entire_snapshot(self):
+        self.assertEqual(self.run_main(), 0)
+        before = self.answers.read_bytes()
+        week = WEEKS[1]
+        def outage(payload):
+            if payload["question"]["slug"] == OTHER and payload["week_start"] == week:
+                for row in payload["responses"]:
+                    row["status"] = "failed"
+        self.edit = outage
+        for argv in (("--force",), ()):
+            with self.subTest(argv=argv):
+                if not argv:
+                    self.save({**LICENCES, "checkedOn": "2026-12-29"})
+                self.assertEqual(self.run_main(*argv), 1)
+                self.assertIn(f"질문 {OTHER} {week} 주의 AI 응답이 모두 실패", self.err)
+                self.assertIn("기존 자료", self.err)
+                self.assert_untouched(before)
 
     def test_no_change_makes_one_request(self):
         self.run_main()
@@ -583,7 +760,7 @@ class CollectTests(unittest.TestCase):
         before = self.answers.read_bytes()
         self.get.stop()  # the real getter, so its 429 message stays recognizable
         for header in ("43200", None, "Wed, 30 Dec 2026 00:00:00 GMT"):
-            with self.subTest(header), patch.object(data_service, "HTTPSConnection") as conn:
+            with self.subTest(header), patch.object(genrank_api, "HTTPSConnection") as conn:
                 runs = io.BytesIO(json.dumps(self.fake_get(KEY, "runs")).encode())
                 conn.return_value.getresponse.side_effect = [
                     Mock(status=200, read=runs.read, getheader=lambda *a: None),

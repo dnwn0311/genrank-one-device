@@ -1,0 +1,44 @@
+name: Verify GenRank BP on the qualification commit
+
+on:
+  push:
+    branches: [verify/genrank-bp-20261231]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'dnwn0311/genrank-one-device' && github.ref == 'refs/heads/verify/genrank-bp-20261231' && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Confirm the exact pushed commit and reproduce stored results
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "Verified checkout $GITHUB_SHA"
+          python3 -B -X utf8 verify_genrank.py
+      - name: Check completed weeks and compare four weeks of live GenRank data
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        shell: bash
+        run: |
+          set -eo pipefail
+          python3 -B -u -X utf8 verify_genrank.py --live | tee "$RUNNER_TEMP/genrank-check.txt"
+      - name: Confirm read-only comparison and record the matching revision
+        run: |
+          git diff --exit-code --quiet HEAD -- data/answers.json data/licences.json
+          echo "Stored answers and licence catalogue unchanged"
+          {
+            echo "## GenRank.com 혈압계 4주 실시간 대조 성공"
+            echo
+            echo "[검증한 커밋 $GITHUB_SHA]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA)"
+            echo
+            echo "질문 1개의 저장 항목을 비교했습니다. 허가 자료에 연결되지 않은 등록명은 건수만 대조하며 답변 원문은 비교하지 않습니다. 나머지 질문은 저장 자료를 사용합니다."
+            echo
+            sed 's/^/    /' "$RUNNER_TEMP/genrank-check.txt"
+          } >> "$GITHUB_STEP_SUMMARY"

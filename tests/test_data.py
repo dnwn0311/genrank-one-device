@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import data_service as service
+import genrank_api
 
 
 def snapshot():
@@ -54,7 +55,7 @@ class DataTests(unittest.TestCase):
     def setUp(self):
         self.data = snapshot()
         self.key = "grk_" + "dummy_for_offline_tests"
-        fake = patch.object(service, "HTTPSConnection")
+        fake = patch.object(genrank_api, "HTTPSConnection")
         self.addCleanup(fake.stop)
         self.conn = fake.start()
         self.http = self.conn.return_value

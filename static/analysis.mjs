@@ -1,4 +1,6 @@
 import {grade, reviewedOn, savedReview} from './verification.mjs';
+import {csvCell} from './csv-cell.mjs';
+export {csvCell};
 
 // All counts refer to answers to one question. A model contributes at most once a week.
 const modelNames = new Map([
@@ -81,13 +83,6 @@ export function summarize(item, weeks, ids, common = false) {
     }
   }
   return { total, byWeek, rows };
-}
-
-export function csvCell(value) {
-  let text = String(value ?? '').replace(/\r\n?|\n/g, '\r\n');
-  // Quoting alone does not stop a spreadsheet from executing a pasted formula.
-  if (/^[\s\u0000-\u001f]*[=+@\-＝＋－＠]|^[\t\r\n]/u.test(text)) text = "'" + text;
-  return '"' + text.replaceAll('"', '""') + '"';
 }
 
 const decisions = new Map([

@@ -1,0 +1,7 @@
+2026-12-30T06:01:57+00:00 GenRank.com blood-pressure-monitors-seniors-ko
+HTTP 200 GET /api/v2/runs completed=4 language=ko scope=national
+HTTP 200 GET /api/v2/questions/blood-pressure-monitors-seniors-ko/results?language=ko&week=2026-12-06 matched=6/6 ok=6 linked=17/20 changed=none
+HTTP 200 GET /api/v2/questions/blood-pressure-monitors-seniors-ko/results?language=ko&week=2026-12-13 matched=6/6 ok=6 linked=13/19 changed=none
+HTTP 200 GET /api/v2/questions/blood-pressure-monitors-seniors-ko/results?language=ko&week=2026-12-20 matched=6/6 ok=6 linked=14/24 changed=none
+HTTP 200 GET /api/v2/questions/blood-pressure-monitors-seniors-ko/results?language=ko&week=2026-12-27 matched=6/6 ok=6 linked=17/27 changed=none
+PASS matched=24/24 ok=24 linked=61/90 weeks=4

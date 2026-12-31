@@ -242,6 +242,9 @@ def render_plates(path, origin):
         title=escape(page["title"]), description=escape(page["description"]), url=escape(url),
         cover=escape(image), cover_alt=escape(page["title"]), schema=script_json(schema),
         genrank=plates.GENRANK + ("c/" + page["category"] if page["category"] else ""),
+        view_css=('<link rel="stylesheet" href="/static/api-proof.css">' if path == "/genrank-api" else
+                  '<link rel="stylesheet" href="/static/split.css">' if path.startswith("/split") else
+                  '<link rel="stylesheet" href="/static/home.css"><link rel="stylesheet" href="/static/detail.css">'),
         body=page["html"], checked=PLATES["checkedOn"], week=(PLATES["weeks"] or [""])[-1])
 
 

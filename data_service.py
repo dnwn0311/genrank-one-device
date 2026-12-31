@@ -1,74 +1,20 @@
 """Build a minimal Korean GenRank snapshot from completed national editions."""
 
 from datetime import date, datetime, timezone
-from http.client import HTTPSConnection, HTTPException
+from http.client import HTTPException
 import json
 import re
 import time
 import unicodedata
-from urllib.parse import urlencode
 
+from genrank_api import DataError, _get
 
+CGM_QUESTION = "health-monitors-best-glucose-2"
 _SLUGS = {
-    "baro": "health-monitors-best-glucose-2",
+    "baro": CGM_QUESTION,
     "hfs": "health-monitors-best-thermometer",
     "alcon": "health-contacts-best-general-2",
 }
-_MAX_BYTES = 8 * 1024 * 1024
-
-
-class DataError(Exception):
-    """Messages are safe for the UI. Never include response bodies or credentials."""
-
-    def __init__(self, message, *, retry_after=None, status=None):
-        super().__init__(message)
-        self.retry_after = retry_after
-        self.status = status  # HTTP status, when the server answered
-
-
-def _unique_fields(pairs):
-    # json.loads normally keeps the last occurrence, even for IDs and statuses.
-    obj = dict(pairs)
-    if len(obj) != len(pairs):
-        raise ValueError
-    return obj
-
-
-def _get(key, path, **params):
-    # A fixed origin, path and query set. HTTPSConnection does not follow redirects.
-    url = "/api/v2/" + path + "?" + urlencode({"language": "ko", **params})
-    conn = HTTPSConnection("www.genrank.com", timeout=10)
-    try:
-        conn.request("GET", url, headers={
-            "Authorization": "Bearer " + key, "Accept": "application/json",
-        })
-        res = conn.getresponse()
-        if res.status in (429, 503):
-            header = res.getheader("Retry-After", "") or ""
-            delay = int(header) if re.fullmatch(r"[0-9]{1,8}", header) else None
-            reason = ("GenRank.com API 요청 한도에 도달했습니다."
-                      if res.status == 429 else "GenRank.com이 잠시 응답하지 않습니다.")
-            when = f"{delay}초 후" if delay else "잠시 후"
-            raise DataError(f"{reason} {when} 다시 시도해 주세요.", retry_after=delay, status=res.status)
-        if res.status in (401, 403):
-            raise DataError("GenRank.com API 키와 조회 권한을 확인해 주세요.", status=res.status)
-        if res.status != 200:
-            raise DataError("GenRank.com에서 해당 주의 자료를 가져오지 못했습니다.", status=res.status)
-        if res.getheader("X-GenRank-Stale") is not None:
-            raise DataError("GenRank.com에 이전 응답만 있어 갱신을 보류했습니다.")
-        size = res.getheader("Content-Length")
-        if size is not None:
-            if not re.fullmatch(r"[0-9]{1,12}", size.strip()) or int(size) > _MAX_BYTES:
-                raise DataError("GenRank.com 응답 크기가 예상 범위를 넘었습니다.")
-        body = res.read(_MAX_BYTES + 1)
-        if len(body) > _MAX_BYTES:
-            raise DataError("GenRank.com 응답 크기가 예상 범위를 넘었습니다.")
-        # A bounded HTTPResponse.read can return a short body without raising.
-        if size is not None and len(body) != int(size):
-            raise DataError("GenRank.com 응답을 끝까지 받지 못했습니다. 잠시 후 다시 시도해 주세요.")
-        return json.loads(body, object_pairs_hook=_unique_fields)
-    finally:
-        conn.close()
 
 
 def _completed(runs):

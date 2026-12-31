@@ -1,6 +1,6 @@
 """Collect which weekly AI answers named products of one device licence.
 
-Run: GENRANK_API_KEY=... python collect.py [--force]
+Run with GENRANK_API_KEY set: python collect.py [--force | --check-api]
 """
 
 import argparse
@@ -15,7 +15,8 @@ import sys
 import time
 import unicodedata
 
-from data_service import _completed, _get, _string, DataError
+from data_service import CGM_QUESTION, _completed, _string
+from genrank_api import DataError, _get
 
 
 _DATA = Path(__file__).resolve().parent / "data"
@@ -205,8 +206,47 @@ def _warn_renamed(renamed):
               "data/licences.json의 match에 넣어 주세요.", file=sys.stderr)
 
 
+def _weeks(key, today):
+    runs = _fetch(key, "runs", scope="national", weeks=26)["runs"]
+    # A week from the future would block every later week, so it does not count as measured.
+    return _completed([run for run in runs if run["week_start"] <= today.isoformat()])
+
+
+def check_api(key):
+    """Probe the production request and matching path without reading or writing saved answers."""
+    _, _, plates, _ = _licences()
+    try:
+        week = _weeks(key, _today())[-1]
+    except DataError as error:
+        raise DataError(f"GET /api/v2/runs · {error}", status=error.status) from None
+    path = f"/api/v2/questions/{CGM_QUESTION}/results"
+    try:
+        _, rows, _ = _week(key, CGM_QUESTION, week, plates, {})
+    except DataError as error:
+        # A retired question can include a replacement slug from the response.
+        if error.status is not None:
+            raise DataError(f"GET {path} · {error}", status=error.status) from None
+        raise DataError("연속혈당측정기 질문의 응답을 검증하지 못했습니다.") from None
+    valid = [row for row in rows if row["status"] == "ok"]
+    if not valid:
+        raise DataError("해당 주에 연속혈당측정기 질문의 정상 답변이 없습니다.")
+    total = sum(row["total"] for row in valid)
+    matched = sum(len(row["names"]) for row in valid)
+    if not total or not matched:
+        raise DataError("API 두 경로 모두 HTTP 200이지만 허가 자료와 연결된 등록명이 없어 검증을 보류했습니다.")
+    print("HTTP 200 · GET https://www.genrank.com/api/v2/runs?language=ko&scope=national&weeks=26")
+    print(f"HTTP 200 · GET https://www.genrank.com{path}?language=ko&week={week}")
+    print(f"GenRank.com API · {week} 시작 주 · 연속혈당측정기 · 정상 답변 {len(valid)}건 · "
+          f"등록명 {total}개 중 허가 자료와 일치한 이름 {matched}개")
+
+
+def _measured(rows):
+    # An empty answer is an observation. Retry a whole question-week only for a total outage.
+    return any(row["status"] in ("ok", "empty") for row in rows)
+
+
 def collect(key, force=False):
-    """Fetch only the weeks of each question that are missing or matched against older licences.
+    """Refresh missing, entirely failed, or outdated question-weeks.
 
     A question object can carry three optional fields. "missing": weeks in "weeks" that could not be
     fetched, so they have no answers. "licences": the licence hash its answers were matched against,
@@ -215,10 +255,8 @@ def collect(key, force=False):
     """
     devices, slugs, plates, licences = _licences()
     stored = _stored() or {}
-    runs = _fetch(key, "runs", scope="national", weeks=26)["runs"]
-    # A week from the future would block every later week, so it does not count as measured.
     today = _today()
-    weeks = _completed([run for run in runs if run["week_start"] <= today.isoformat()])
+    weeks = _weeks(key, today)
     if stored and weeks[-1] < stored["weeks"][-1]:
         raise DataError(f"측정이 끝난 최신 주({weeks[-1]})가 저장된 주({stored['weeks'][-1]})보다 "
                         "이전이어서 기존 자료를 그대로 둡니다.")
@@ -234,7 +272,7 @@ def collect(key, force=False):
         kept[slug] = {week: [row for row in old["answers"] if row["week"] == week] for week in weeks}
         current = not force and old.get("licences", stored.get("licences")) == licences
         # Newest first: it matters most if the run is cut short.
-        todo[slug] = [week for week in reversed(weeks) if not (current and kept[slug][week])]
+        todo[slug] = [week for week in reversed(weeks) if not current or not _measured(kept[slug][week])]
         renamed[slug] = set(old.get("renamed", ())) if current else set()
     count = sum(map(len, todo.values()))
     if not count and stored["weeks"] == weeks:
@@ -253,15 +291,30 @@ def collect(key, force=False):
             week = left[0]
             try:
                 new, answers, changed = _week(key, slug, week, plates, known)
-                if {row["model"] for row in rows[week]} - {row["model"] for row in answers}:
+                if (_measured(answers) and _measured(rows[week])
+                        and {row["model"] for row in rows[week]} - {row["model"] for row in answers}):
                     raise DataError("저장된 AI 답변의 일부가 새 응답에서 빠졌습니다.")
             except LimitError as error:
                 stop = error
             except _ERRORS as error:
+                if isinstance(error, DataError) and error.status == 401:
+                    # Authentication is shared. Do not commit a partial week or spend more requests.
+                    raise
                 # The other weeks of this question would most likely fail too.
                 print(f"질문 {slug} {week} 주 실패: {_reason(error)}", file=sys.stderr)
                 break
             else:
+                if not _measured(answers):
+                    # Abort before the atomic write, even if other questions succeeded.
+                    if _measured(rows[week]):
+                        raise DataError(f"질문 {slug} {week} 주의 AI 응답이 모두 실패해 "
+                                        "갱신을 중단하고 기존 자료를 그대로 둡니다.")
+                    print(f"질문 {slug} {week} 주의 AI 응답이 모두 실패했습니다. "
+                          "다음 실행에서 다시 확인합니다.", file=sys.stderr)
+                    if rows[week]:
+                        # Repeating the same outage must not advance the snapshot timestamp.
+                        left.pop(0)
+                        continue
                 if not head or week == weeks[-1]:
                     head = new
                 rows[week], fetched = answers, fetched + 1
@@ -303,16 +356,22 @@ def collect(key, force=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="GenRank 답변에서 같은 허가번호의 제품명을 모읍니다.")
-    parser.add_argument("--force", action="store_true", help="바뀐 것이 없어도 다시 가져옵니다.")
-    force = parser.parse_args(argv).force
-    key = os.environ.pop("GENRANK_API_KEY", "")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--force", action="store_true", help="바뀐 것이 없어도 다시 가져옵니다.")
+    mode.add_argument("--check-api", action="store_true",
+                      help="최근 측정 주의 질문 하나를 실제 조회해 집계만 출력합니다. 파일은 바꾸지 않습니다.")
+    args = parser.parse_args(argv)
+    key = os.environ.pop("GENRANK_API_KEY", "").strip()
     try:
         if not key:
             raise DataError("환경 변수 GENRANK_API_KEY가 없습니다. GenRank.com에서 발급받은 키를 "
                             "이 변수에 설정한 뒤 다시 실행해 주세요.")
         if not re.fullmatch(r"grk_[!-~]+", key):
             raise DataError("GENRANK_API_KEY 형식이 올바르지 않습니다. grk_로 시작하는 키인지 확인해 주세요.")
-        collect(key, force)
+        if args.check_api:
+            check_api(key)
+        else:
+            collect(key, args.force)
     except Exception as error:  # a traceback could quote the response
         print(_reason(error), file=sys.stderr)
         return 1
