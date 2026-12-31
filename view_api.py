@@ -14,16 +14,18 @@ from split_sensitivity import QUESTION, OMITTED
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/dnwn0311/genrank-one-device"
-RUN_ID = "52880316711"
+RUN_ID = "52887281110"
 RUN = f"{REPO}/actions/runs/{RUN_ID}"
-JOB = f"{RUN}/job/163707165625"
-REVISION = "0153b1ec30a76b0d0c3e135fa624da87cbfd1c75"
+JOB = f"{RUN}/job/163730452914"
+REVISION = "7e7a1ac3b9543a37b0c36afbfc44e781433e0563"
 COMMIT = f"{REPO}/commit/{REVISION}"
 ARCHIVE = f"{REPO}/blob/{REVISION}"
-CHECKED_LOG = "623e25294baa00cd1469ed1d21688b5e237bf7ed76aaf3e801eecb39a6e968fc"
+CHECKED_LOG = "1a64909b6a4e35820ed6b16217a63e202d1c7483879e839e286cd10017386c83"
 CHECKED_CODE = "d8a6fd4b175d8c11b2285e0935b17c98c01e6d34459a1a0b60ebbe1c5c5d5768"
 # Frozen from that commit's data/answers.json. Never refresh this with weekly data.
 CHECKED_QUESTION = "237d63ad05e2dcdeb96743a1cec65837c4dcffbf2d0749c48a79f45ddc0eb0ae"
+CHECKED_PANEL = "261fa7b5b40796f8ebf94b71b9663cf1ddfae017b3a6e9cdf4f7a6bb88531a07"
+CHECKED_TRACKING = "283c0eeb4141ff3153fd1e3055fa205a788c0562c590f2263ac9343a98b8e91a"
 
 
 def _same_question(site):
@@ -34,39 +36,90 @@ def _same_question(site):
 
 
 def shortcut(site):
-    result = ('<span>12월 31일 검증 · 혈압계 4주 저장값 24/24건 일치</span>'
+    result = ('<span>12월 31일 · 혈압계 4주 응답 24/24건 일치</span>'
               if _same_question(site) else '<span>12월 31일 검증 당시의 기록입니다.</span>')
     return (f'<p class="api-entry"><a class="api-shortcut" href="/genrank-api">GenRank API 검증 기록</a>'
-            f'{result}<a href="{RUN}" aria-label="GitHub Actions 실행 결과">GitHub Actions</a></p>')
+            f'{result}<a href="{RUN}" aria-label="GitHub Actions 실행 결과 · {REVISION[:7]}">GitHub Actions</a></p>')
+
+
+def _files_digest(*files):
+    content = b"\0".join((ROOT / f).read_bytes().replace(b"\r\n", b"\n") for f in files)
+    return sha256(content).hexdigest()
 
 
 def _same_code():
-    # Compare only the files named on the page. A later build may have a different revision.
-    files = ("genrank_api.py", "collect.py", "verify_genrank.py")
-    content = b"\0".join((ROOT / f).read_bytes().replace(b"\r\n", b"\n") for f in files)
-    return sha256(content).hexdigest() == CHECKED_CODE
+    return _files_digest("genrank_api.py", "collect.py", "verify_genrank.py") == CHECKED_CODE
 
 
-def _history(same):
+def same_tracking(site):
+    # A rank change in ANY question or a revised model mapping can change the cohort.
+    panel = [site["weeks"], site["questions"], site["devices"]]
+    saved = json.dumps(panel, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return (sha256(saved.encode()).hexdigest() == CHECKED_PANEL and
+            _files_digest("plates.py", "collect.py", "model_audit.py", "split_audit.py",
+                          "split_followup.py") == CHECKED_TRACKING)
+
+
+def _log():
     # Checked-out SHA, live comparison and the post-run data check. Never embed a raw job log.
     log = (ROOT / f"docs/genrank-run-{RUN_ID}.txt").read_text(encoding="utf-8").strip()
     if sha256(log.encode()).hexdigest() != CHECKED_LOG or not log.startswith(f"Verified checkout {REVISION}\n"):
         raise ValueError("검증 커밋과 공개 로그 발췌를 확인하세요.")
+    return log
+
+
+def _history(same):
+    log = _log()
     relation = ("이 화면의 혈압계 자료는 검증 당시 저장본과 같습니다." if same else
                 "현재 자료가 검증 당시와 다릅니다. 이 결과는 2026년 12월 31일 검증에만 해당합니다.")
     return f"""<section id="run" aria-labelledby="run-result">
 <h2 id="run-result">혈압계 4주, 응답 24건 모두 저장값 일치</h2>
-<p>GenRank.com API로 완료 주 목록 1건과 ‘어르신에게 좋은 혈압계는?’의 주별 결과 4건을 조회했습니다. <strong>5건 모두 HTTP 200</strong>으로 응답했습니다.</p>
+<p>GitHub Actions에서 GenRank.com API로 완료 주 목록 1건과 ‘어르신에게 좋은 혈압계는?’의 주별 결과 4건을 조회했습니다. <strong>5건 모두 HTTP 200</strong>으로 응답했습니다.</p>
 <p class="run-links"><a href="{RUN}">GitHub Actions 기록</a><a href="{COMMIT}" title="Git commit {REVISION}">검증 버전 {REVISION[:7]}</a><a href="{ARCHIVE}/genrank_api.py#L32-L41">인증 요청 코드</a><a href="{JOB}">원본 작업 로그</a></p>
-<p class="saved">{relation}</p>
+<p class="saved">{relation} {question_link(QUESTION, "출처: GenRank.com 혈압계 질문")}</p>
 <p>등록명 90회 중 61회는 ID·이름·순위와 허가 연결까지 대조했습니다. 나머지 29회는 건수만 확인했습니다. 답변 원문과 인용은 비교하지 않았습니다.</p>
-<details id="run-log"><summary>코드 버전과 실제 GET 요청 5건 보기</summary>
-<p><a href="{ARCHIVE}/.github/workflows/verify-qualification.yml#L16-L35">검증 작업</a>은 GitHub에 올린 코드와 실행할 코드의 버전이 같은지 확인한 뒤 API를 호출했습니다. 아래 기록의 첫 행은 실행한 버전이고 마지막 행은 저장 파일이 바뀌지 않았다는 뜻입니다.</p>
-<pre><code>{escape(log)}</code></pre>
+<details id="run-log"><summary>검증 로그 보기 · API 요청 5건과 추적 검산 3건</summary>
+<p><a href="{ARCHIVE}/.github/workflows/verify-qualification.yml#L16-L73">검증 작업</a>은 GitHub에 올린 버전과 실행한 버전이 같은지 먼저 확인했습니다. 아래는 추적 검사 13건과 세 구간 검산, API 대조 기록입니다. 마지막 행은 저장 자료가 바뀌지 않았다는 뜻입니다.</p>
+<pre id="run-excerpt"><code>{escape(log)}</code></pre>
 <p><a href="{ARCHIVE}/collect.py#L144-L174">주별 수집</a> · <a href="{ARCHIVE}/verify_genrank.py#L120-L138">실시간 대조</a> · <a href="{ARCHIVE}/data/answers.json">저장 응답</a> · <a href="{ARCHIVE}/data/licences.json">허가 자료</a></p>
 </details>
-<p class="run-outcome"><strong>검증 당시 평가 후보 5개 → 2개 → 1개</strong><br>새로 받은 혈압계 응답과 다른 12개 질문의 저장 자료를 사용했습니다. 네이버 AI탭을 제외하면 후보가 5개입니다. 12월 13일 답변에 나온 ID 3개와 20일 답변에 나온 ID 1개를 더 제외하니 1개가 남았습니다.</p>
-<p class="counter-link"><a href="/split#sensitivity">현재 자료로 후보 수 검산하기</a></p>
+</section>"""
+
+
+def _tracking_history(site):
+    """Render dated facts from the pinned log, linking to the same cases only while reproducible."""
+    current = same_tracking(site)
+    rows = []
+    for start, end, prior, size, exact, extra, missing, held in re.findall(
+            r"^(\d{4}-\d\d-\d\d) → (\d{4}-\d\d-\d\d) · 이전 (\d+)주 기준 · 후보 (\d+)개 · "
+            r"같은 ID (\d+) · 다른 ID 같은 모델 (\d+) · 표본 미확인 (\d+) · 보류 (\d+)$", _log(), re.M):
+        total = int(exact) + int(extra)
+        if int(held) or total + int(missing) != int(size):
+            raise ValueError("추적 검산 집계를 확인하세요.")
+        label = f"{start[5:].replace('-', '/')} · {prior}주"
+        if current:
+            label = (f'<a href="/split/follow#w{start}-{prior}" '
+                     f'aria-label="{start} 이전 {prior}주 기준, {end} 대조 결과">{label}</a>')
+        rows.append(f'<tr><th scope="row">{label}</th><td>{exact}</td><td>+{extra}</td>'
+                    f'<td><strong>{total}/{size}</strong></td><td>{missing}</td></tr>')
+    if len(rows) != 3:
+        raise ValueError("검증 기록의 세 구간을 확인하세요.")
+    action = ('<a href="/split/follow#w2026-12-20-1.model">돌핀스 두 ID와 답변 대조하기</a>' if current else
+              '현재 자료나 추적 코드가 검증 당시와 다릅니다. 아래는 당시 결과입니다. '
+              '<a href="/split/follow">현재 자료로 추적하기</a>')
+    return f"""<section id="follow-up" aria-labelledby="tracking-result">
+<h2 id="tracking-result">같은 ID로 7개, 모델까지 보면 8개</h2>
+<p>같은 Git 버전 <a href="{COMMIT}">{REVISION[:7]}</a>에서 <strong>저장된 13개 질문</strong>으로 다음 주 재등장을 검산했습니다. 실시간 조회는 혈압계 질문 1개에 한정했습니다.</p>
+<div class="tracking-example">
+<p>12월 20일 후보 20개 중 27일에 같은 ID로 다시 나온 기기는 7개입니다. ‘양쪽 돌핀스’와 ‘돌핀스 보청기’는 ID가 달라도 허가번호와 모델명이 같아 1개를 더 확인했습니다.</p>
+<p><strong>수인 25-4225호 · JH-DW5A</strong> · {question_link("health-hearing-transactional-general", "출처: GenRank.com 보청기 질문")}</p>
+<p>{action}</p></div>
+<table><caption>2026년 12월 · 후보 선정 주와 이전 기간별 검산</caption>
+<thead><tr><th scope="col">후보 주 · 기준</th><th scope="col">같은 ID</th><th scope="col">추가</th><th scope="col">재확인/후보</th><th scope="col">미확인</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table>
+<p class="saved">‘추가’는 다른 ID로 다시 나온 같은 모델입니다. 세 구간 모두 판정 보류는 0개입니다. 기준 기간이 다른 결과는 합산하지 않습니다.</p>
+<p>27일 등록명 387회 중 허가 자료와 연결된 210회에서 찾았습니다. 미확인은 이 표본에서 찾지 못했다는 뜻입니다. 측정 방법도 7.2에서 7.3으로 바뀌어 인기 변화를 판단할 수 없습니다.</p>
+<p class="run-links"><a href="{ARCHIVE}/split_followup.py">재등장 판정 코드</a><a href="{ARCHIVE}/.github/workflows/verify-qualification.yml#L25-L55">세 구간 검산 코드</a><a href="#run-excerpt">실행 로그 보기</a></p>
 </section>"""
 
 
@@ -176,8 +229,16 @@ def page(site):
                 example = (f'<p class="counter-link"><a href="/split#past-{case["target"]}">'
                            f'{escape(pair["now"]["code"])} · 서로 다른 두 ID가 한 모델인 근거 보기</a></p>')
                 break
-    history = (_history(same) if site["weeks"] and site["questions"] else
-               f'<p><a href="{RUN}">2026년 12월 GitHub Actions 검증 기록</a> · 현재 대조할 자료가 없습니다.</p>')
+    if site["weeks"] and site["questions"]:
+        history = _history(same) + _tracking_history(site)
+        outcome = """<p class="run-outcome"><strong>검증 당시 평가 후보 5개 → 2개 → 1개</strong><br>
+새로 받은 혈압계 응답과 다른 12개 질문의 저장 자료를 사용했습니다. 네이버 AI탭을 제외하면 후보가 5개입니다.
+12월 13일 답변에 나온 ID 3개와 20일 답변에 나온 ID 1개를 더 제외하니 1개가 남았습니다.</p>
+<p class="counter-link"><a href="/split#sensitivity">현재 자료로 후보 수 검산하기</a></p>"""
+        tracking_link = '<a href="#follow-up">재등장 검산</a>'
+    else:
+        history = f'<p><a href="{RUN}">2026년 12월 GitHub Actions 검증 기록</a> · 현재 대조할 자료가 없습니다.</p>'
+        outcome = tracking_link = ""
     base = _source("genrank_api.py", "GENRANK_API_BASE =")[0]
     sender = _code("genrank_api.py", "api = urlsplit(", "res = conn.getresponse()", base + "\n\n")
     runs = _code("collect.py", 'runs = _fetch(key, "runs"', None)
@@ -186,14 +247,15 @@ def page(site):
     stamp = escape(_file_time(site.get("fetchedAt")))
     code_note = ("현재 요청·수집·대조 코드 세 파일은 검증한 버전과 같습니다." if _same_code() else
                  "현재 요청·수집·대조 코드가 검증한 버전과 다릅니다. 검증 기록은 당시 코드에만 해당합니다.")
-    description = ("GitHub Actions에서 GenRank.com API를 호출해 혈압계 4주 응답을 대조한 기록과 "
-                   "인증 요청 코드, 저장된 제품 ID가 평가 후보 계산에 쓰이는 과정을 확인합니다.")
+    description = ("GenRank.com API로 혈압계 4주 응답을 대조한 기록과 같은 커밋에서 저장된 13개 질문으로 "
+                   "다음 주 재등장을 검산한 결과를 확인합니다.")
     body = f"""<section id="api-proof" class="hero">
 <h1>{name}</h1>
-<p class="saved"><time datetime="2026-12-31T10:40:02+09:00">2026년 12월 31일 10시 40분</time> 검증 시작 · 한국 시간 · 실시간 인증 상태는 표시하지 않습니다.</p>
-<nav aria-label="API 근거 바로가기"><a href="#records">주별 응답</a><a href="#send">요청 코드</a><a href="#verify">재현 방법</a></nav>
+<p class="saved"><time datetime="2026-12-31T11:34:31+09:00">2026년 12월 31일 11시 34분</time> API 대조 시작 · 한국 시간 · 실시간 인증 상태는 표시하지 않습니다.</p>
+<nav aria-label="API 근거 바로가기"><a href="#send">요청 코드</a>{tracking_link}<a href="#records">주별 응답</a><a href="#verify">재현 방법</a></nav>
 {history}
 <section id="records"><h2>저장된 응답에서 평가 후보까지</h2>
+{outcome}
 <p class="saved">자료 파일 갱신 {stamp} · 연결 수는 허가 자료와 대조한 등록명 수입니다.</p>
 {example}
 {_records(site, same)}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {savedGroup,followCSV} from '../static/followup-rows.mjs';
+import {savedGroup,followCSV,services,includesRow} from '../static/followup-rows.mjs';
 
 const week='2026-12-20',after='2026-12-27';
 const r={name:'=A',id:'a',licence:'L',code:'X',ai:'n',rank:7,slug:'x/a',week};
@@ -35,4 +35,35 @@ test('exports only chosen status with both ID sources and safe spreadsheet value
   const all=followCSV(meta,rows,{},'all').trim().split('\r\n');
   assert.equal(all.length,3);
   assert.equal(all[0].split(',').length,all[1].split(',').length);
+});
+
+test('count distinct services, not the number of IDs or mentions in a response',()=>{
+  const one={...alias,sources:[alias.after,{...alias.after,id:'z'}]};
+  const two={...alias,sources:[alias.after,{...alias.after,ai:'g'}]};
+  assert.deepEqual(services(one),['n']);
+  assert.equal(includesRow(one,'single'),true);
+  assert.equal(includesRow(two,'multi'),true);
+  for (const status of ['hold','missing']) {
+    assert.deepEqual(services({...two,status}),[]);
+    assert.equal(includesRow({...one,status},'all','n'),false);
+  }
+  assert.equal(includesRow(two,'all','n'),false);
+  assert.equal(includesRow(one,'all','n'),true);
+  assert.equal(includesRow(one,'all','g'),false);
+});
+
+test('omit one service only on the follow-up week and export only the lost rows',()=>{
+  const meta={week,next:after,length:1,versions:['7.2','7.3'],linked:4,total:5};
+  const one={...alias,sources:[alias.after]};
+  const two={...alias,before:{...r,id:'other'},sources:[alias.after,{...alias.after,ai:'g',rank:3}]};
+  const data=[one,two,missing];
+  const labels={n:'네이버',g:'Gemini'};
+  const cut=followCSV(meta,data,labels,'all','n').trim().split('\r\n');
+  assert.equal(cut.length,2);
+  assert.match(cut[1],/"네이버","2","1","표본 미확인"/);
+  assert.doesNotMatch(cut[1],/other/);
+  const kept=followCSV(meta,data,labels,'multi').trim().split('\r\n');
+  assert.equal(kept.length,2);
+  assert.match(kept[1],/네이버 · 7위 .*Gemini · 3위/);
+  assert.equal(followCSV(meta,data,labels,'all','g').trim().split('\r\n').length,1);
 });

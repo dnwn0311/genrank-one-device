@@ -82,12 +82,14 @@ def home_split(site, jump=True):
         else:
             challenge = '<a class="split-challenge" href="/split#sensitivity">AI 한 곳씩 빼고 검산하기</a>'
     picker = week_picker(site, check)
-    title = (f'<span>의료 AI 평가 후보</span> '
-             f'<span>1주 {check["windows"][0]["candidates"]}개 → 3주 {left}개</span>' if picker else
+    title = ('<span>의료 AI 평가에 쓸</span> <span>새 기기 고르기</span>' if picker else
              f'<span>질문별 첫 등장 ID {n}개,</span> <span>새 모델도 {n}개일까요?</span>')
+    intro = (f'이번 주 답변을 이전 1주와 비교하면 후보 {check["windows"][0]["candidates"]}개, '
+             f'이전 3주와 비교하면 {left}개입니다. 다른 이름으로 나온 같은 모델도 찾습니다.' if picker else
+             '이번 주 평가에 넣을 의료기기를 고르세요. 이전 AI 답변에 다른 이름으로 나온 모델도 찾습니다.')
     return f"""<section id="new-model" aria-labelledby="split-head">
 <div id="split-head"><h1>{title}</h1></div>
-<p class="split-lede">이번 주 평가에 넣을 의료기기를 고르세요. 이전 AI 답변에 다른 이름으로 나온 모델도 찾습니다.</p>
+<p class="split-lede">{intro}</p>
 <p class="split-period">{a["target"]} 주 · 허가 자료 연결 {a["linked"]}/{a["total"]}회　<a href="#split-sources">출처: GenRank.com 질문 {len(site["questions"])}개</a></p>
 {shortcut(site)}
 {home_link(site) if picker else ""}{picker}{challenge}

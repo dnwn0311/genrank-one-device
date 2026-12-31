@@ -1,55 +1,97 @@
 # 한 기기, 두 이름
 
-의료 AI 연구자가 **이번 주 평가에 넣을 기기**를 고르고, 지난주에 고른 기기가 다른 이름으로 다시 언급됐는지 검산합니다. 12월 20일 후보 20개 중 다음 주에 같은 ID로 돌아온 기기는 7개였습니다. [다른 ID로 나온 같은 모델](#지난주-후보가-다음-주에도-나왔을까)을 더하면 8개입니다.
+의료 AI 연구자가 주간 평가 세트를 만들 때, 이미 나온 의료기기가 새 이름으로 들어오는지 확인합니다. 12월 20일 후보 20개 중 같은 ID로 다시 나온 기기는 7개였습니다. 허가번호와 모델명까지 대조하자 [다른 이름으로 돌아온 보청기](#지난주-후보가-다음-주에도-나왔을까) 1개를 더 찾아 **8개**를 확인했습니다.
 
-[공개 사이트](https://dnwn0311.github.io/genrank-one-device/) · [의료 AI 연구 작업대](https://dnwn0311.github.io/genrank-one-device/review/baro/) · [영상 속 교차검산 실험](https://dnwn0311.github.io/genrank-one-device/demo/baro/#cross-check)
+**이 8개 중 7개는 다음 주에 AI 한 곳에서만 나왔습니다.** [AI 한 곳을 빼면 어떤 기기를 다시 확인해야 할까](#ai-한-곳을-빼면-어떤-기기를-다시-확인해야-할까)에서 후보를 고정하고 추가 검토가 필요한 기기와 답변을 추립니다.
+
+**AI별 재등장 검증 버전** · [이번 브랜치의 GitHub Actions](https://github.com/dnwn0311/genrank-one-device/actions?query=branch%3Averify%2Fgenrank-bp-ai-follow-20261231)에서 실행 상태와 커밋을 확인할 수 있습니다. [GenRank.com 인증 GET 요청](genrank_api.py#L32-L41)으로 혈압계 4주를 대조합니다. 별도로 [저장 자료 검산](.github/scripts/verify_follow.py)은 질문 13개에서 AI별 재등장을 다시 세고, 화면과 같은 코드로 세 구간의 CSV 24종을 검사합니다. 이 검산은 해당 버전에서 키 없이 `python -B -X utf8 .github/scripts/verify_follow.py`로 실행할 수 있습니다. Node.js도 필요합니다.
+
+### 이전 재등장 추적 버전의 API 실행 기록
+
+[실제 API 전송 코드](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/genrank_api.py#L32-L41) · [GitHub Actions 성공 기록](https://github.com/dnwn0311/genrank-one-device/actions/runs/52887281110) · [검증 커밋 7e7a1ac](https://github.com/dnwn0311/genrank-one-device/commit/7e7a1ac3b9543a37b0c36afbfc44e781433e0563) · [검증 화면](docs/api-follow-verification-20261231.png)
+
+| 같은 커밋에서 확인한 두 가지 | 사용한 자료 | 검증 결과 |
+|---|---|---|
+| [GenRank.com API 실제 호출](#genrankcom-api-실제-호출-검증) | 실행 당시 새로 조회한 혈압계 질문 1개 | GET 5건 모두 HTTP 200 · 4주간 AI 응답 24/24건의 저장값 일치 |
+| [다음 주 재등장 추적](#지난주-후보가-다음-주에도-나왔을까) | 저장된 13개 질문 | 세 구간의 후보 수와 판정별 집계 일치 · 후보 ID 중복 없음 |
+
+2026년 12월 31일 11시 34분 31초 KST에 API 대조를 시작했습니다. [검증 작업](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/.github/workflows/verify-qualification.yml#L16-L73)은 실행한 코드와 GitHub에 올린 커밋이 같은지 먼저 확인했습니다. [원본 작업 로그](https://github.com/dnwn0311/genrank-one-device/actions/runs/52887281110/job/163730452914)와 [로그 발췌](docs/genrank-run-52887281110.txt)의 `Verified checkout`에서 커밋 번호를 대조할 수 있습니다.
+
+<details><summary>API 대조와 재등장 검산을 한 화면에서 보기</summary>
+
+![혈압계 4주 응답 24건 일치와 별도 저장 자료에서 확인한 세 구간의 재등장 결과](docs/api-follow-verification-20261231.png)
+
+검증한 코드는 `7e7a1ac`입니다. 이 설명과 화면은 실행을 마친 뒤 결과를 연결한 것입니다. 이후 저장 자료나 추적 코드가 달라지면 화면에서 당시 결과와 현재 계산을 구분합니다.
+</details>
 
 ## GenRank.com API 실제 호출 검증
 
-**2026년 12월 31일 10시 40분 KST · GET 요청 5건 모두 HTTP 200 · 혈압계 AI 응답 24/24건의 저장값 일치**
-
-[GitHub Actions 성공 기록](https://github.com/dnwn0311/genrank-one-device/actions/runs/52880316711) · [검증 커밋 0153b1e](https://github.com/dnwn0311/genrank-one-device/commit/0153b1ec30a76b0d0c3e135fa624da87cbfd1c75) · [실제 HTTPS 요청 코드](https://github.com/dnwn0311/genrank-one-device/blob/0153b1ec30a76b0d0c3e135fa624da87cbfd1c75/genrank_api.py#L32-L41) · [로그 18줄 발췌](docs/genrank-run-52880316711.txt)
-
-[검증 작업](https://github.com/dnwn0311/genrank-one-device/blob/0153b1ec30a76b0d0c3e135fa624da87cbfd1c75/.github/workflows/verify-qualification.yml#L16-L35)이 GitHub에 올린 커밋과 실행할 커밋이 같은지 확인한 뒤 API를 호출했습니다. [작업 로그](https://github.com/dnwn0311/genrank-one-device/actions/runs/52880316711/job/163707165625)의 `Verified checkout` 뒤에 나오는 번호가 위 검증 커밋과 같습니다. [검증 결과 화면 보기](docs/api-verification-20261231.png)
-
-1. **요청**　서버에서 `GENRANK_API_KEY`로 인증하고 `GET https://www.genrank.com/api/v2/runs`로 완료된 주를 찾았습니다. [수집 코드](https://github.com/dnwn0311/genrank-one-device/blob/0153b1ec30a76b0d0c3e135fa624da87cbfd1c75/collect.py#L144-L174)가 `GET /api/v2/questions/blood-pressure-monitors-seniors-ko/results`를 측정 주별로 한 번씩 호출했습니다.
-2. **대조**　[비교 코드](https://github.com/dnwn0311/genrank-one-device/blob/0153b1ec30a76b0d0c3e135fa624da87cbfd1c75/verify_genrank.py#L120-L138)가 새로 받은 혈압계 응답을 [커밋에 저장된 응답](https://github.com/dnwn0311/genrank-one-device/blob/0153b1ec30a76b0d0c3e135fa624da87cbfd1c75/data/answers.json)과 비교했습니다. 실행 후 응답과 [허가 자료](https://github.com/dnwn0311/genrank-one-device/blob/0153b1ec30a76b0d0c3e135fa624da87cbfd1c75/data/licences.json) 파일이 바뀌지 않았음도 확인했습니다.
-3. **활용**　[후보 계산](https://github.com/dnwn0311/genrank-one-device/blob/0153b1ec30a76b0d0c3e135fa624da87cbfd1c75/split_sensitivity.py)에 새 혈압계 응답과 다른 12개 질문의 저장 자료를 넣었습니다. 네이버 AI탭을 제외했을 때 후보 5개에서 12월 13일 답변과 같은 ID 3개, 20일 답변과 같은 ID 1개를 더 빼면 **5개 → 2개 → 1개**가 됩니다.
+서버는 `GENRANK_API_KEY`로 인증합니다. 아래는 [genrank_api.py의 실제 전송 부분](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/genrank_api.py#L32-L41)입니다. 주간 수집과 검증이 같은 함수를 사용합니다.
 
 ```python
-# genrank_api.py의 _get에서 실제로 전송하는 부분
 conn.request("GET", url, headers={
     "Authorization": "Bearer " + key, "Accept": "application/json",
 })
 res = conn.getresponse()
 ```
 
+1. `GET https://www.genrank.com/api/v2/runs`로 완료된 주를 찾았습니다. [수집 코드](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/collect.py#L144-L174)가 `GET /api/v2/questions/blood-pressure-monitors-seniors-ko/results`를 주별로 한 번씩 호출했습니다.
+2. [대조 코드](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/verify_genrank.py#L120-L138)가 새로 받은 혈압계 답변을 [저장 응답](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/data/answers.json)과 비교했습니다. 실행 후 저장 응답과 [허가 자료](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/data/licences.json) 파일이 그대로인지 확인했습니다.
+3. [평가 후보 계산](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/split_sensitivity.py)에 새 혈압계 응답과 다른 12개 질문의 저장 자료를 넣었습니다. 네이버 AI탭을 제외하면 후보는 5개입니다. 12월 13일 답변에서 이미 나온 ID 3개, 20일 답변에서 1개를 더 찾아 제외하면 **5개 → 2개 → 1개**가 됩니다.
+
 | ‘어르신에게 좋은 혈압계는?’ 측정 주 | 12월 6일 | 12월 13일 | 12월 20일 | 12월 27일 |
 |---|---:|---:|---:|---:|
 | 저장값이 일치한 응답 / 전체 | 6/6 | 6/6 | 6/6 | 6/6 |
 | 허가 자료에 연결된 등록명 / 전체 | 17/20 | 13/19 | 14/24 | 17/27 |
 
-응답마다 AI·측정 주·상태·방법론 버전·고유 ID 수를 비교했습니다. 등록명 90회 중 허가 자료에 연결한 61회는 ID·이름·슬러그·순위와 연결 정보까지 확인했고 나머지 29회는 건수만 비교했습니다. 답변 원문·인용과 다른 질문은 API 대조 범위에서 제외했습니다.
-
-**키 없이 확인하기**　Python 3.12 이상에서 `python -B -X utf8 server.py --open`을 실행하고 첫 화면의 **GenRank API 검증 기록**을 엽니다. [실제 요청 코드](http://127.0.0.1:8765/genrank-api#send)와 [주별 응답](http://127.0.0.1:8765/genrank-api#records)에서 ‘오므론 EZ Lite HEM-7180’의 ID를 확인한 뒤 [평가 세트 점검](http://127.0.0.1:8765/split#sensitivity)에서 두 답변을 대조합니다. 기간이 바뀌면 현재 결과가 달라질 수 있습니다.
-
-[이전 검증 기록 · 12월 30일](https://github.com/dnwn0311/genrank-one-device/actions/runs/52691296534) · [이전 로그 발췌](docs/genrank-run-52691296534.txt)
+질문과 분류, AI별 측정 주·상태·방법론 버전·고유 ID 수를 비교했습니다. 등록명 90회 중 허가 자료에 연결한 61회는 ID·이름·슬러그·순위와 연결 정보까지 확인했고 나머지 29회는 건수만 비교했습니다. 답변 원문과 인용은 비교하지 않았습니다.
 
 ## 지난주 후보가 다음 주에도 나왔을까
 
-새 후보 목록은 직전 주에 나온 ID를 제외합니다. 두 주의 새 후보 목록끼리 비교하면 지난주 기기가 다시 언급돼도 놓칩니다. [추적 코드](split_followup.py)는 선정 당시의 후보를 고정하고 다음 주 전체 질문에서 허가 자료와 연결된 등록명을 대조합니다.
+새 후보 목록에서는 직전 주의 ID가 빠집니다. 두 주의 새 후보 목록만 비교하면 같은 ID로 다시 나온 기기를 놓칩니다. [추적 코드](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/split_followup.py)는 선정 당시의 후보를 고정하고 **다음 주 전체 질문**에서 허가 자료에 연결된 등록명을 찾습니다. 같은 ID를 먼저 찾고, ID가 달라지면 허가번호와 단일 모델명이 모두 일치해야 셉니다. 한 후보가 여러 번 나와도 한 번만 셉니다.
 
-| 후보 선정 주 → 확인 주 | 후보 선정에 쓴 이전 기간 | 후보 수 | 같은 ID | 다른 ID로 나온 같은 모델 | 보류 | 표본 미확인 |
-|---|---:|---:|---:|---:|---:|---:|
-| 12월 20일 → 27일 | 1주 | 20 | 7 | 1 | 0 | 12 |
-| 12월 20일 → 27일 | 2주 | 14 | 5 | 0 | 0 | 9 |
-| 12월 13일 → 20일 | 1주 | 26 | 8 | 2 | 0 | 16 |
+**‘양쪽 돌핀스’와 ‘돌핀스 보청기’**가 한 예입니다. [보청기 질문](https://www.genrank.com/ko-kr/q/health-hearing-transactional-general)에서 네이버 AI탭 7위의 제품 ID가 12월 20일 `318edb11…`에서 27일 `a60b7d4b…`로 바뀌었습니다. 두 기록 모두 허가번호 **수인 25-4225호**, 모델명 **JH-DW5A**에 연결됩니다.
 
-**2026년 12월 20일 → 27일**　[보청기 질문](https://www.genrank.com/ko-kr/q/health-hearing-transactional-general)에서 네이버 AI탭의 7위가 ‘양쪽 돌핀스’에서 ‘돌핀스 보청기’로 바뀌었습니다. 등록 ID가 다르지만 수인 25-4225호와 모델명 JH-DW5A가 일치합니다. 27일 등록명 387회 중 허가 자료와 연결된 210회만 대조했습니다. 측정 버전도 7.2에서 7.3으로 바뀌었으므로 미확인 12개를 언급 중단으로 해석할 수 없습니다. 위 API 실시간 검증은 혈압계 질문에 한정됩니다.
+| 후보 선정 주 → 확인 주 | 직전 기간 | 후보 | 같은 ID | 다른 ID의 같은 모델 | 재등장 합계 | 표본 미확인 | 보류 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 12월 20일 → 27일 | 1주 | 20 | 7 | 1 | **8** | 12 | 0 |
+| 12월 20일 → 27일 | 2주 | 14 | 5 | 0 | **5** | 9 | 0 |
+| 12월 13일 → 20일 | 1주 | 26 | 8 | 2 | **10** | 16 | 0 |
+
+[저장 자료 검산 단계](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/.github/workflows/verify-qualification.yml#L25-L55)에서 추적·화면 검사 10건과 저장 후보·CSV 검사 3건이 통과했습니다. 이어서 세 구간의 결과를 각각 검산했습니다. 구간마다 후보 선정 기준이 달라 결과를 합산하지 않습니다.
+
+12월 27일 등록명 387회 중 허가 자료에 연결된 210회만 대조했습니다. 측정 버전도 7.2에서 7.3으로 바뀌었습니다. 미확인 12개가 실제로 언급되지 않았다거나 인기가 줄었다고 해석할 수 없습니다.
 
 <p><img src="docs/follow-period.png" width="31%" alt="이전 1주와 2주 비교, 다른 평가 주 선택, 전체 판정과 미확인 수"> <img src="docs/follow-pair.png" width="31%" alt="양쪽 돌핀스와 돌핀스 보청기의 제품 ID, 동일 허가번호와 모델명 대조"></p>
 
-**직접 확인하기**　위 실행 방법으로 로컬 서버를 열어 [돌핀스 두 답변](http://127.0.0.1:8765/split/follow#w2026-12-20-1.model) 또는 [휴비딕과 시밀레](http://127.0.0.1:8765/split/follow#w2026-12-13-1.model)를 선택합니다. 날짜·AI·순위를 누르면 해당 제품 ID로 이동합니다. 필터를 선택하고 **CSV 저장**을 누르면 그 범위의 양쪽 근거를 받습니다. **결과 링크 복사**는 날짜·기간·필터만 담습니다. 최근 4주 자료가 바뀌면 이전 결과를 열지 못할 수 있으니 연구 기록은 CSV로 보관하세요.
+## AI 한 곳을 빼면 어떤 기기를 다시 확인해야 할까
+
+**검증 기록 이후 추가한 기능입니다.** 위의 GitHub Actions 실행은 혈압계 실시간 대조와 재등장 세 구간까지 검증했습니다. 아래 실험은 같은 13개 질문의 저장 자료로 따로 계산했습니다.
+
+평가 후보를 고르는 기존 실험과 달리 이번에는 후보와 허가번호·모델명 연결을 고정합니다. 다음 주에서만 AI 한 곳을 제외합니다. 한 AI에서 같은 모델의 다른 ID가 여러 번 나와도 한 곳으로 셉니다. 표본 미확인과 판정 보류는 AI별 재확인 수에서 제외합니다.
+
+| 후보 주 → 대조 주 | 이전 기간 | 재확인 | AI 한 곳만 | 두 곳 이상 |
+|---|---:|---:|---:|---:|
+| 12월 20일 → 27일 | 1주 | 8 | 7 | 1 |
+| 12월 20일 → 27일 | 2주 | 5 | 5 | 0 |
+| 12월 13일 → 20일 | 1주 | 10 | 7 | 3 |
+
+- 12월 20일 후보를 1주 기준으로 고정하고 **네이버 AI탭**만 빼면 8개 중 6개가 남습니다. 돌핀스와 녹십자MS 지씨핏 두 기기가 검토 목록에 나옵니다. AI 한 곳에서만 나온 7개가 한 번에 모두 빠지는 것은 아닙니다.
+- 같은 조건에서 **바슈롬 울트라 원데이**는 Gemini 3위와 네이버 AI 브리핑 4위에 나와 어느 한 곳을 빼도 남습니다. 12월 13일 후보 **휴비딕 HFS-1000**은 다음 주 두 제품 ID가 한 AI의 답변에 함께 나와 한 곳으로 셉니다.
+- [AI별 근거 선택](follow_evidence.py)과 [목록·CSV 계산](static/followup-rows.mjs)은 서로 다른 서비스를 셉니다. 같은 회사의 서비스도 구분합니다. 이 수치로 근거의 독립성이나 의료기기 성능을 판단할 수 없습니다.
+
+<p><img src="docs/follow-omit.png" width="35%" alt="네이버 AI탭을 뺐을 때 재등장 8개 중 6개가 남고 2개가 검토 목록에 표시된다"> <img src="docs/follow-multi.png" width="35%" alt="바슈롬 모델을 두 AI가 언급한 답변과 순위"></p>
+
+### API 키 없이 결과 확인하기
+
+Python 3.12 이상에서 `python -B -X utf8 server.py --open`을 실행한 뒤 아래 로컬 링크를 엽니다. 첫 화면의 **GenRank API 검증 기록**에서도 시작할 수 있습니다.
+
+1. [실제 요청 코드](http://127.0.0.1:8765/genrank-api#send)와 [주별 응답](http://127.0.0.1:8765/genrank-api#records)에서 ‘오므론 EZ Lite HEM-7180’의 ID를 확인합니다. [평가 세트 점검](http://127.0.0.1:8765/split#sensitivity)에서 두 답변을 대조합니다.
+2. [세 구간의 검산 결과](http://127.0.0.1:8765/genrank-api#follow-up)를 열고 [돌핀스 두 답변](http://127.0.0.1:8765/split/follow#w2026-12-20-1.model) 또는 [휴비딕과 시밀레](http://127.0.0.1:8765/split/follow#w2026-12-13-1.model)를 확인합니다. 날짜·AI·순위를 누르면 해당 제품 ID로 이동합니다.
+3. **CSV 저장**으로 선택한 판정의 양쪽 근거를 보관합니다. **결과 링크 복사**에는 날짜·기간·필터만 담깁니다. 최근 4주 자료가 바뀌면 이전 결과를 열지 못할 수 있습니다.
+4. [AI 한 곳에서만 나온 7개](http://127.0.0.1:8765/split/follow#w2026-12-20-1.single)에서 ‘AI 한 곳 빼 보기’로 네이버 AI탭을 고릅니다. CSV에는 제외한 AI와 전후 건수, 빠지는 두 후보의 근거가 담깁니다. [두 곳 이상에 나온 기기](http://127.0.0.1:8765/split/follow#w2026-12-20-1.multi)에서 각 AI의 순위를 누르면 해당 답변으로 이동합니다.
+
+[공개 사이트](https://dnwn0311.github.io/genrank-one-device/) · [의료 AI 연구 작업대](https://dnwn0311.github.io/genrank-one-device/review/baro/) · [영상 속 교차검산 실험](https://dnwn0311.github.io/genrank-one-device/demo/baro/#cross-check)에는 이전 버전이 표시될 수 있습니다.
 
 ## 평가 세트에 넣기 전 확인하는 세 가지
 
@@ -68,8 +110,8 @@ res = conn.getresponse()
 | 인증과 전송 | [서버의 환경 변수 읽기](collect.py#L357-L378) → [Authorization 헤더와 conn.request](genrank_api.py#L32-L41) |
 | 어떤 자료를 요청하는가 | [GET /api/v2/runs](collect.py#L209-L212) → [GET /api/v2/questions/{slug}/results](collect.py#L144-L174) |
 | 어떤 값을 보존하는가 | [제품 ID·이름·순위 선별](collect.py#L122-L141) → [주별 응답 요약](data/answers.json)과 [허가 자료](data/licences.json) |
-| 무엇을 계산하는가 | [첫 등장 판정](split_audit.py) → [AI 한 곳씩 제외](split_sensitivity.py) → [근거와 화면](view_api.py) |
-| 다시 확인하는 방법 | [실제 요청 검산](verify_genrank.py) · [수집 작업](.github/workflows/pages.yml#L49-L63) · [배포 없는 검증 작업](.github/workflows/verify-genrank.yml) |
+| 무엇을 계산하는가 | [첫 등장 판정](split_audit.py) · [AI 한 곳씩 제외](split_sensitivity.py) · [다음 주 재등장](split_followup.py) · [검증 화면](view_api.py) |
+| 다시 확인하는 방법 | [실제 요청 검산](verify_genrank.py) · [주간 수집](.github/workflows/pages.yml#L49-L63) · [이번 검증에 쓴 작업](https://github.com/dnwn0311/genrank-one-device/blob/7e7a1ac3b9543a37b0c36afbfc44e781433e0563/.github/workflows/verify-qualification.yml#L16-L73) |
 
 **키가 없을 때**는 `python verify_genrank.py`로 저장된 혈압계 답변과 후보 변화를 재현합니다. 2026년 12월 27일 시작 주의 5 → 2 → 1은 해당 기간의 결과입니다.
 
@@ -191,7 +233,7 @@ python3 plates.py
 | GenRank.com API의 주별 AI 답변 | 어느 AI가 어떤 이름을 함께 답했는지 | [data/answers.json](data/answers.json) |
 | 식약처 의료기기 목록, 제조사와 판매사 자료 | 이름마다 허가번호, 모델명, 만든 곳, 파는 곳 | [data/licences.json](data/licences.json) |
 
-[collect.py](collect.py)가 답변에 나온 등록명을 허가번호 목록과 맞춥니다. 이름 전체가 같을 때만 맞는 것으로 보고, 일부만 겹치면 버립니다. 한 제품을 두 가지로 적은 이름은 하나로 셉니다. 허가번호를 확인하지 못한 이름은 개수를 따로 적습니다. 이름과 순서만 저장하고 답변 전문, 점수, 순위는 저장하지 않습니다.
+[collect.py](collect.py#L122-L141)는 답변별로 같은 제품 ID를 한 번만 세고, 여러 순위가 있으면 가장 높은 순위를 남깁니다. 등록명 전체가 허가 목록의 이름과 일치하면 ID·이름·슬러그·순위와 허가 연결 정보를 저장합니다. 연결되지 않은 이름은 답변의 고유 ID 수에만 포함합니다. 답변 전문과 점수는 저장하지 않습니다.
 
 허가 167건과 이름 235개를 2026년 12월 24일에 AI 도구로 조사한 뒤, 식약처 목록에서 한 건씩 다시 조회해 맞췄습니다. 판매처와 식약처의 번호가 엇갈리거나 세대를 알 수 없는 이름은 넣지 않았습니다. 명판 아래에 근거 링크가 있습니다. 찾지 못한 항목은 "확인하지 못함"으로 남깁니다. 허가를 더하고 고치는 규칙은 [docs/licences.md](docs/licences.md)에 있습니다.
 

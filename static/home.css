@@ -39,6 +39,10 @@
 #weekly-follow b,#saved-follow{color:var(--accent);font-size:15px;text-decoration:underline;text-underline-offset:4px}
 #saved-follow{display:flex;align-items:center;min-height:44px;font-weight:700}
 #weekly-follow:hover strong{text-decoration:underline;text-underline-offset:4px}
+.window-save button:disabled{color:var(--soft);text-decoration:none;cursor:default}
+.weekly-check{display:flex;align-items:center;min-height:44px;padding:7px 2px;font-size:15px;color:var(--accent);font-weight:690;border-bottom:1px solid var(--deep)}
+.weekly-check:hover{text-decoration-thickness:2px}
+@media(max-width:520px){.weekly-check{font-size:14px}}
 .split-lede{font-size:18px;color:var(--soft)}
 #split-head span{display:inline-block}
 #split-head span+span{color:var(--accent)}

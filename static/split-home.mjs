@@ -54,15 +54,18 @@ function weekly(root) {
   function select(i) {
     selected = i;
     csv.hidden = data.options[i].length === 0;
+    save.disabled = csv.hidden;
     csv.textContent = (i+1) + '주 기준 후보 ' + data.options[i].length + '개 CSV';
     options.forEach((button,n) => {
       document.getElementById(button.getAttribute('aria-controls')).hidden = n !== i;
       button.setAttribute('aria-pressed', n === i);
     });
-    const prior = saved && !unreadable && (saved.week === data.dates.at(-2) || saved.last?.week === data.dates.at(-2));
+    const prior = !unreadable && [saved, saved?.last].some(x=>
+      x?.week === data.dates.at(-2) && Array.isArray(x?.ids) && x.ids.length);
     savedLink.hidden = !prior;
     save.textContent = saved || unreadable ? '이번 주 후보 저장' : '이 기준 저장';
     clear.hidden = !saved && !unreadable;
+    if (save.disabled) { note.textContent = '이 기간에는 저장할 후보가 없습니다. 다른 기간을 선택하세요.'; return; }
     if (unreadable) { note.textContent = '저장한 기준을 읽지 못했습니다. 기간을 다시 선택하세요.'; return; }
     if (!saved) { note.textContent = '이 브라우저에 후보를 저장하면 다음 주에 다시 나온 모델을 확인할 수 있습니다.'; return; }
     const diff = weeklyDelta(data,saved,i);
@@ -82,6 +85,7 @@ function weekly(root) {
     'genrank-' + data.week + '-prior-' + (selected+1) + 'w.csv', 'text/csv');
   save.onclick = () => {
     const ids = data.options[selected];
+    if (!ids.length) return;
     const next = {index:selected, week:data.week, ids, models:ids.map(id => {
       const {licence,code} = data.evidence[id];
       return [licence,code];

@@ -57,7 +57,11 @@ class FollowupViewTests(unittest.TestCase):
         for (payload, markup), item in zip(rows, case["items"]):
             self.assertEqual(json.loads(unescape(payload)), item)
             self.assertIn(view_followup.LABELS[item["status"]], markup)
-            self.assertEqual(markup.count("#obs-"), 2 if item["after"] else 1)
+            self.assertEqual(markup.split('class="follow-pair"')[1].count("#obs-"), 2 if item["after"] else 1)
+            for source_path, source_anchor in re.findall(r'href="(/answers/[^"#]+)#(obs-[a-f0-9]+)"', markup):
+                if source_path not in pages:
+                    pages[source_path] = server.render_plates(source_path, "")
+                self.assertEqual(pages[source_path].count(f'<li id="{source_anchor}">'), 1)
             for row in (item["before"], item["after"]):
                 if row is None:
                     continue

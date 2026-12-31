@@ -17,10 +17,10 @@ header nav a:hover{text-decoration:underline}
 #api-proof #run{margin-bottom:24px}
 #run>p>strong{white-space:nowrap}
 #run .run-links{margin:6px 0;border-block:1px solid var(--deep);padding:0}
-#run .run-outcome strong{color:var(--accent);font-variant-numeric:tabular-nums}
+.run-outcome strong,#follow-up td strong{color:var(--accent);font-variant-numeric:tabular-nums}
 #send .code-links{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px}
 #send .code-links a{display:inline-flex;align-items:center;min-height:44px}
-#run .run-links a{display:inline-flex;align-items:center;min-height:44px}
+.run-links a,.tracking-example a{display:inline-flex;align-items:center;min-height:44px}
 #run details{border-block:1px solid var(--deep);margin:6px 0 12px}
 #run summary{padding:11px 0;min-height:46px;cursor:pointer;font-weight:670;color:var(--accent)}
 #run summary:hover{text-decoration:underline;text-underline-offset:3px}
@@ -36,13 +36,18 @@ header nav a:hover{text-decoration:underline}
 #send pre:first-of-type{background:var(--ink);color:#f4fffa;border-color:var(--ink)}
 #records pre{margin:16px 0}
 .counter-link a{display:inline-flex;align-items:center;min-height:44px}
-#records table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}
-#records caption{text-align:left;padding-bottom:8px}
-#records th{font-weight:680}
-#records thead th{border-bottom:1px solid var(--ink);padding-block:6px}
-#records th:first-child{text-align:left}
-#records tbody tr{border-bottom:1px solid var(--deep)}
-#records tbody a{display:inline-flex;align-items:center;min-height:46px}
+#api-proof table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}
+#api-proof caption{text-align:left;padding-bottom:8px}
+#api-proof th{font-weight:680}
+#api-proof thead th{border-bottom:1px solid var(--ink);padding-block:6px}
+#api-proof th:first-child{text-align:left}
+#api-proof tbody tr{border-bottom:1px solid var(--deep);height:46px}
+#api-proof tbody a{display:inline-flex;align-items:center;min-height:46px}
+.tracking-example{margin:16px 0;padding:14px 18px 4px;background:#e2f2ed}
+#api-proof .tracking-example p:last-child{margin-top:0}
+#follow-up table{margin-bottom:10px}
+#api-proof #follow-up .saved+p{margin-top:14px}
+#run-excerpt:target{outline:2px solid var(--accent);outline-offset:3px;scroll-margin-top:56px}
 .entity-id{display:block;color:var(--soft);margin:5px 0 12px}
 #records ul{margin:3px 0 14px}
 #records li a{min-height:44px;display:inline-flex;align-items:center}
@@ -54,11 +59,13 @@ header nav a:hover{text-decoration:underline}
  #api-proof p{font-size:15px}
  #api-proof :is(.saved,.file-line){font-size:13px}
  #api-proof pre{font-size:14px;padding:11px;line-height:1.5}
- #api-proof nav{gap:0 20px;font-size:15px}
+ #api-proof nav{justify-content:space-between;gap:0 5px;font-size:clamp(13px,3.8vw,15px)}
  #run .run-links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;font-size:14px}
  #run summary{font-size:15px}
- #records table{font-size:clamp(12px,3.5vw,15px)}
- #records caption{font-size:13px}
+ #api-proof table{font-size:clamp(12px,3.5vw,15px)}
+ #api-proof caption{font-size:13px}
+ .tracking-example{padding:12px 13px 3px}
+ #follow-up .run-links{gap:0 16px;font-size:14px}
 }
 @media(max-width:355px){
  #run .run-links{font-size:13px}

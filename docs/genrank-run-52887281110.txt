@@ -1,0 +1,26 @@
+Verified checkout 7e7a1ac3b9543a37b0c36afbfc44e781433e0563
+Ran 10 tests in 3.801s
+OK
+# tests 3
+# pass 3
+# fail 0
+2026-12-20 → 2026-12-27 · 이전 1주 기준 · 후보 20개 · 같은 ID 7 · 다른 ID 같은 모델 1 · 표본 미확인 12 · 보류 0
+2026-12-20 → 2026-12-27 · 이전 2주 기준 · 후보 14개 · 같은 ID 5 · 다른 ID 같은 모델 0 · 표본 미확인 9 · 보류 0
+2026-12-13 → 2026-12-20 · 이전 1주 기준 · 후보 26개 · 같은 ID 8 · 다른 ID 같은 모델 2 · 표본 미확인 16 · 보류 0
+GenRank.com · 2026-12-31 02:34:31 UTC
+실시간 대조 · blood-pressure-monitors-seniors-ko
+2026-12-06 저장본 · 정상 6 · 빈 응답 0 · 실패 0 · 허가 연결 17/20회
+2026-12-13 저장본 · 정상 6 · 빈 응답 0 · 실패 0 · 허가 연결 13/19회
+2026-12-20 저장본 · 정상 6 · 빈 응답 0 · 실패 0 · 허가 연결 14/24회
+2026-12-27 저장본 · 정상 6 · 빈 응답 0 · 실패 0 · 허가 연결 17/27회
+GET /api/v2/runs?language=ko&scope=national&weeks=26 · HTTP 200
+GET /api/v2/questions/blood-pressure-monitors-seniors-ko/results?language=ko&week=2026-12-06 · HTTP 200
+GET /api/v2/questions/blood-pressure-monitors-seniors-ko/results?language=ko&week=2026-12-13 · HTTP 200
+GET /api/v2/questions/blood-pressure-monitors-seniors-ko/results?language=ko&week=2026-12-20 · HTTP 200
+GET /api/v2/questions/blood-pressure-monitors-seniors-ko/results?language=ko&week=2026-12-27 · HTTP 200
+전체 질문 · 기준 3주 후보 1개 · 네이버 AI탭 제외 후 5개
+2026-12-13 혈압계 답변 대조 · 같은 ID 3개 · 추가 제외 3개
+2026-12-20 혈압계 답변 대조 · 같은 ID 3개 · 추가 제외 1개
+대조 후 후보 수 · 5 → 2 → 1
+실시간 일치 · 혈압계 질문 1개 · 4주 · AI 응답 24건 · 나머지 질문은 저장 자료 사용
+Stored answers and licence catalogue unchanged

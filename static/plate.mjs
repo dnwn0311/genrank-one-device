@@ -23,6 +23,17 @@ function revealAnswer() {
 }
 revealAnswer();
 window.addEventListener('hashchange', revealAnswer);
+
+// The cohort HTML and original answers stay readable even if the optional
+// filtering module stalls or is blocked. Leave its own status messages alone.
+const pendingFollow = $('follow-message');
+if (pendingFollow?.hasAttribute('data-wait')) {
+  const show = message => {
+    if (pendingFollow.hasAttribute('data-wait')) pendingFollow.textContent = message;
+  };
+  setTimeout(()=>show('결과 선택 도구를 불러오고 있습니다. 아래에서 저장된 답변을 먼저 볼 수 있습니다.'),2500);
+  setTimeout(()=>show('결과 선택과 CSV 도구를 열지 못했습니다. 저장 자료를 확인하거나 페이지를 다시 열어 주세요.'),10000);
+}
 export const still = matchMedia('(prefers-reduced-motion: reduce)');
 /** The home address without its last slash, also under a base path. */
 export const HOME = document.querySelector('.brand').href.replace(/\/$/, '');

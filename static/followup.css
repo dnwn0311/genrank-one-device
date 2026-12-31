@@ -9,6 +9,8 @@ header nav a{font-weight:670;text-decoration:none}
 #follow a,#follow button{display:inline-flex;align-items:center}
 #follow a:hover,#follow summary:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 #follow{padding:8px 0 32px}
+.follow-links{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;font-size:14px}
+.dates[id]{scroll-margin-top:80px}
 #follow h1{font-size:clamp(25px,5vw,38px);letter-spacing:-.035em;margin:5px 0 10px}
 #follow .lead{max-width:630px;color:var(--soft);line-height:1.65}
 .go-home,.dates,.sample,#follow-message,#scope,.cohort-tools,.follow-pair a{font-size:14px}
@@ -25,7 +27,21 @@ header nav a{font-weight:670;text-decoration:none}
 .cohort-filter,.cohort-tools{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .cohort:has(.cohort-filter:not([hidden])) .tally{display:none}
 .cohort-filter button{border:1px solid var(--deep);background:white;border-radius:4px;font-size:14px;padding:7px 14px}
-#follow .cohort-filter [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+#follow [data-filter][aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+.ai-check{padding:11px 0;border-block:1px solid var(--deep);margin:10px 0;scroll-margin-top:190px}
+.ai-finding{font-size:16px;font-weight:710;scroll-margin-top:190px;letter-spacing:-.02em}
+.ai-options,.ai-options [role=group],.ai-options label,.ai-evidence,.ai-evidence div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ai-options{margin-top:8px;justify-content:space-between}
+.ai-options :is(select,button){background:var(--pale);font:inherit;font-size:14px;font-weight:680;color:var(--accent);border:1px solid transparent;border-radius:4px;min-height:44px;padding:6px 12px}
+.ai-options label{color:var(--soft);font-size:14px;gap:10px}
+.ai-options select{background:white;border-color:var(--accent);cursor:pointer}
+#follow .ai-options button:disabled{background:transparent;color:var(--soft);cursor:default}
+.ai-options button:enabled:hover{border-color:var(--accent)}
+.ai-delta:not(:empty){margin-top:9px;font-weight:680;color:var(--accent);font-size:15px}
+.ai-evidence{font-size:14px;justify-content:space-between;gap:0 16px;padding:5px 16px;border-bottom:1px solid var(--deep)}
+.ai-evidence div{gap:0 16px}
+.ai-evidence strong{color:var(--ink)}
+.observations:not(:has(.follow-row:not([hidden]))){border:0}
 #follow .cohort-filter button:hover{border-color:var(--accent)}
 .cohort-tools{gap:0 18px;margin:2px 0}
 .cohort-tools span{margin-right:auto}
@@ -63,6 +79,12 @@ header nav a{font-weight:670;text-decoration:none}
  .cohort-menu a{font-size:13px;text-align:center;justify-content:center}
  .cohort-menu a:last-child{grid-column:1/-1}
  .cohort-filter button{padding:4px 2px;justify-content:center;font-size:13px}
+ .ai-finding{font-size:15px}
+ .ai-options label,.ai-options [role=group]{width:100%}
+ .ai-options :is(button,select){flex:1;justify-content:center;padding:4px;font-size:13px}
+ .ai-options label{font-size:13px;justify-content:space-between}
+ .ai-evidence{padding:10px 12px 2px;display:block}
+ .ai-evidence a{font-size:13px}
  .cohort{margin-top:12px}
  .cohort-tools{gap:0 12px}
  .follow-pair{grid-template-columns:1fr;padding:0 12px}
@@ -80,6 +102,7 @@ header nav a{font-weight:670;text-decoration:none}
  .follow-pair p a{padding-block:7px}
 }
 @media(max-width:355px){
+ #follow h1{font-size:22px}
  header nav{gap:0 7px;font-size:12px}
  .brand{font-size:14px}
  .brand:before{width:18px;height:18px}
