@@ -15,6 +15,11 @@ header nav a:hover{text-decoration:underline}
 #api-proof nav a{display:inline-flex;align-items:center;min-height:44px}
 #api-proof section{border-top:2px solid currentColor;margin-bottom:32px;padding-top:17px;scroll-margin-top:12px}
 #api-proof #run{margin-bottom:24px}
+#run>p>strong{white-space:nowrap}
+#run .run-links{margin:6px 0;border-block:1px solid var(--deep);padding:0}
+#run .run-outcome strong{color:var(--accent);font-variant-numeric:tabular-nums}
+#send .code-links{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px}
+#send .code-links a{display:inline-flex;align-items:center;min-height:44px}
 #run .run-links a{display:inline-flex;align-items:center;min-height:44px}
 #run details{border-block:1px solid var(--deep);margin:6px 0 12px}
 #run summary{padding:11px 0;min-height:46px;cursor:pointer;font-weight:670;color:var(--accent)}
@@ -50,12 +55,14 @@ header nav a:hover{text-decoration:underline}
  #api-proof :is(.saved,.file-line){font-size:13px}
  #api-proof pre{font-size:14px;padding:11px;line-height:1.5}
  #api-proof nav{gap:0 20px;font-size:15px}
- #run .run-links{display:grid;grid-template-columns:auto 1fr;gap:0 15px;font-size:14px}
+ #run .run-links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;font-size:14px}
  #run summary{font-size:15px}
  #records table{font-size:clamp(12px,3.5vw,15px)}
  #records caption{font-size:13px}
 }
 @media(max-width:355px){
+ #run .run-links{font-size:13px}
+ #run h2{text-wrap:balance}
  header{gap:0 4px;padding-block:0}
  header nav{gap:0 8px;font-size:12px}
  .brand{font-size:14px;gap:4px}

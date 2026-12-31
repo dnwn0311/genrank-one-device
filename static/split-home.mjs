@@ -40,6 +40,7 @@ function weekly(root) {
   const note = document.getElementById('window-status');
   const csv = document.getElementById('window-csv');
   const key = 'oneDevice:weekly-candidates:v1';
+  const savedLink = document.getElementById('saved-follow');
   let selected = 2, saved = null, unreadable = false;
   try {
     const raw = localStorage.getItem(key);
@@ -58,10 +59,12 @@ function weekly(root) {
       document.getElementById(button.getAttribute('aria-controls')).hidden = n !== i;
       button.setAttribute('aria-pressed', n === i);
     });
-    save.textContent = saved || unreadable ? '현재 기준으로 저장' : '이 기준 저장';
+    const prior = saved && !unreadable && (saved.week === data.dates.at(-2) || saved.last?.week === data.dates.at(-2));
+    savedLink.hidden = !prior;
+    save.textContent = saved || unreadable ? '이번 주 후보 저장' : '이 기준 저장';
     clear.hidden = !saved && !unreadable;
     if (unreadable) { note.textContent = '저장한 기준을 읽지 못했습니다. 기간을 다시 선택하세요.'; return; }
-    if (!saved) { note.textContent = '이 브라우저에 저장하면 다음 주에도 같은 기간으로 비교합니다.'; return; }
+    if (!saved) { note.textContent = '이 브라우저에 후보를 저장하면 다음 주에 다시 나온 모델을 확인할 수 있습니다.'; return; }
     const diff = weeklyDelta(data,saved,i);
     const prefix = saved.week + ' · 이전 ' + (saved.index+1) + '주 기준';
     const messages = {
@@ -69,8 +72,8 @@ function weekly(root) {
       other:prefix + '을 저장했습니다. 같은 기간을 골라 비교하세요.',
       expired:'저장한 주가 최근 4주를 벗어났습니다. 현재 기준을 새로 저장하세요.',
       corrected:'같은 주의 후보 목록이 바뀌었습니다. 최신 근거를 확인하세요.',
-      later:prefix + '과 비교해 후보 ' + diff.before + '개 → ' + diff.after + '개. 등록 ID ' +
-        diff.added + '개 추가, ' + diff.gone + '개 제외. 주별 AI 구성과 측정 방식이 다를 수 있습니다.',
+      later:prior ? prefix + '으로 고른 후보 ' + diff.before + '개를 이번 주 전체 답변과 대조하세요.'
+        : '후보 추적은 바로 다음 주에만 가능합니다. 이번 주 후보를 새로 저장하세요.',
     };
     note.textContent = messages[diff.state];
   }
@@ -78,7 +81,14 @@ function weekly(root) {
   csv.onclick = () => downloadTable(windowCSV(data,selected),
     'genrank-' + data.week + '-prior-' + (selected+1) + 'w.csv', 'text/csv');
   save.onclick = () => {
-    const next = {index:selected, week:data.week, ids:data.options[selected]};
+    const ids = data.options[selected];
+    const next = {index:selected, week:data.week, ids, models:ids.map(id => {
+      const {licence,code} = data.evidence[id];
+      return [licence,code];
+    })};
+    if (saved && !unreadable && saved.week === data.dates.at(-2))
+      next.last = {index:saved.index, week:saved.week, ids:saved.ids, models:saved.models};
+    else if (saved?.last?.week === data.dates.at(-2)) next.last = saved.last;
     try { localStorage.setItem(key,JSON.stringify(next)); }
     catch { note.textContent = '이 브라우저에서는 저장할 수 없습니다. 근거 CSV를 받아 두세요.'; return; }
     saved = next; unreadable = false; select(selected);

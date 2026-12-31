@@ -55,7 +55,8 @@ def week_picker(site, check):
 <div class="window-save" hidden><button type="button" id="window-csv"></button>
 <button type="button" id="remember-window">이 기준 저장</button>
 <button type="button" id="forget-window" hidden>지우기</button></div>
-<p id="window-status" role="status"></p></div>
+<p id="window-status" role="status"></p>
+<a id="saved-follow" href="/split/follow#saved" hidden>저장한 후보의 이번 주 답변 확인</a></div>
 <div id="window-result" aria-live="polite">{"".join(outcomes)}
 <div class="window-links">{main_link}{prior_link}</div></div>
 <script type="application/json" id="window-data">{_json(dict(week=target, options=snapshots, dates=weeks, evidence=evidence))}</script>

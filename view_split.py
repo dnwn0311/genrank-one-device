@@ -8,6 +8,7 @@ from plates import GENRANK, MODELS, SITE, day, question_link
 from split_audit import split_audit
 from split_sensitivity import split_sensitivity
 from view_api import shortcut
+from view_followup import home_link
 from view_replay import history_view, week_picker
 
 STATES = dict(moved="다른 질문에 등장", seen="기존 모델", hold="판정 보류",
@@ -81,15 +82,15 @@ def home_split(site, jump=True):
         else:
             challenge = '<a class="split-challenge" href="/split#sensitivity">AI 한 곳씩 빼고 검산하기</a>'
     picker = week_picker(site, check)
-    title = (f'<span>1주만 보면 후보 {check["windows"][0]["candidates"]}개,</span> '
-             f'<span>3주를 보면 {left}개</span>' if picker else
+    title = (f'<span>의료 AI 평가 후보</span> '
+             f'<span>1주 {check["windows"][0]["candidates"]}개 → 3주 {left}개</span>' if picker else
              f'<span>질문별 첫 등장 ID {n}개,</span> <span>새 모델도 {n}개일까요?</span>')
     return f"""<section id="new-model" aria-labelledby="split-head">
 <div id="split-head"><h1>{title}</h1></div>
-<p class="split-lede">의료 AI 연구자가 이번 주 평가에 넣을 기기를 고를 때, 다른 이름으로 이미 나온 모델을 찾습니다.</p>
-<p class="split-period">{a["target"]} 주 · <a href="#split-sources">출처: GenRank.com 질문 {len(site["questions"])}개</a></p>
+<p class="split-lede">이번 주 평가에 넣을 의료기기를 고르세요. 이전 AI 답변에 다른 이름으로 나온 모델도 찾습니다.</p>
+<p class="split-period">{a["target"]} 주 · 허가 자료 연결 {a["linked"]}/{a["total"]}회　<a href="#split-sources">출처: GenRank.com 질문 {len(site["questions"])}개</a></p>
 {shortcut(site)}
-{picker}{challenge}
+{home_link(site) if picker else ""}{picker}{challenge}
 <div class="split-desk"><div class="split-rules"><h2>이전 {len(a["weeks"])}주 기준으로 검토하기</h2>
 <div id="split-steps" role="group" aria-label="대조 범위" hidden>
 <button type="button" aria-pressed="false">같은 질문의 ID <b>{n}개</b></button>
@@ -224,11 +225,11 @@ def page(site, blind):
 <p>등록명과 허가 자료를 연결한 표본 안에서만 처음인지 판단합니다. 연결되지 않은 이름은 비교할 수 없습니다. 실제 출시 시점이나 AI의 학습 자료를 뜻하지 않습니다. 측정 방법과 질문 구성이 달라질 수 있습니다.</p>
 <ul class="coverage">{coverage}</ul>
 {_sources(site)}
-<p><a href="/genrank-api">GenRank API 검증 기록</a> · <a href="/about">허가 자료 기준</a></p></div></section>
+<p>{'<a href="/split/follow">지난주 후보 추적</a> · ' if not blind else ''}<a href="/genrank-api">GenRank API 검증 기록</a> · <a href="/about">허가 자료 기준</a></p></div></section>
 <script type="application/json" id="split-data">{_json(data)}</script>
 <script type="module" src="/static/split.mjs"></script>"""
     path = "/split/blind" if blind else "/split"
     return dict(title=f'{title} | {SITE}', description=desc, html=html,
-                cover="14-2460" if blind else "23-690", kind="WebPage", category="",
+                cover="blind" if blind else "split", kind="WebPage", category="",
                 trail=[("/", "처음"), (path, title)],
                 sources=[GENRANK + "q/" + quote(s, safe="") for s in site["questions"]])

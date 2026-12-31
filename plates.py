@@ -273,7 +273,7 @@ def model_overlap(site, example=""):
 
 
 def routes(site):
-    out = {"/": None, "/about": None, "/split": None, "/split/blind": None, "/genrank-api": None}
+    out = {"/": None, "/about": None, "/split": None, "/split/blind": None, "/split/follow": None, "/genrank-api": None}
     out.update({"/licences/" + slug: slug for slug in site["devices"]})
     out.update({"/answers/" + slug: slug for slug in site["questions"]})
     return out
@@ -293,6 +293,9 @@ def body(site, path):
     if path == "/genrank-api":
         import view_api
         return view_api.page(site)
+    if path == "/split/follow":
+        import view_followup
+        return view_followup.page(site)
     if path in ("/split", "/split/blind"):
         import view_split
         return view_split.page(site, blind=path.endswith("/blind"))

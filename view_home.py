@@ -222,10 +222,15 @@ def page(site):
     if has_intro:
         hero = hero.replace("<h1>", '<h2 class="plate-title">').replace("</h1>", "</h2>")
         desc = "의료 AI 연구자가 같은 답변을 모델별로 세거나 허가번호별로 묶을 때 어떤 제품의 언급이 빠지는지 검산합니다. 답변별 등록 ID와 허가 근거를 확인하고 주간 비교를 저장하세요."
-    if fresh:
+    topic = "의료 AI 평가 후보에서 중복 기기 찾기" if fresh else "AI가 답한 의료기기, 허가번호로 다시 세기"
+    if 'id="weekly-follow"' in fresh:
+        topic = "의료 AI 평가 후보 고르기와 지난주 후보 추적"
+        desc = ("의료 AI 평가에 쓸 기기를 고르고 지난주 후보를 AI가 이번 주에도 언급했는지 검산하세요. "
+                "GenRank.com API 답변 중 식약처 허가 자료에 연결된 등록명만 제품 ID, 허가번호, 모델명으로 대조합니다.")
+    elif fresh:
         desc = "의료 AI 평가 자료에서 처음 등장한 등록 ID를 과거 질문과 대조합니다. 허가번호와 모델명으로 중복을 찾고, 자동 판정과 동료의 검토가 일치하는 후보만 저장하세요."
     overlap = model_overlap(site, review_example(site))
-    topic = "의료 AI 평가 후보에서 중복 기기 찾기" if fresh else "AI가 답한 의료기기, 허가번호로 다시 세기"
     return dict(title=f"{SITE} | {topic}", description=desc,
-                html=intro + hero + extra + model_check(cases) + overlap + mine(site) + week_list + question_index(site) + lookalikes(site) + directory(site), cover=device["slug"], kind="WebSite", category="",
+                html=intro + hero + extra + model_check(cases) + overlap + mine(site) + week_list + question_index(site) + lookalikes(site) + directory(site),
+                cover="research" if fresh else device["slug"], kind="WebSite", category="",
                 sources=[GENRANK + "q/" + quote(s, safe="") for s in site["questions"]])

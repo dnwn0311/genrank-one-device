@@ -18,7 +18,7 @@ STATIC = server.HERE / "static"
 # Bytes on the line, compressed the way GitHub Pages does it. The 2 MB font once made this 2,078,000.
 BUDGET, REQUESTS = {"": 170_000, "split": 170_000, "licences": 140_000, "answers": 140_000, "about": 140_000, "404.html": 140_000}, 14
 BUDGET["genrank-api"] = 140_000
-SHEETS = ("plate.css", "home.css", "detail.css", "split.css", "api-proof.css")
+SHEETS = ("plate.css", "home.css", "detail.css", "split.css", "api-proof.css", "followup.css")
 
 
 class Page(HTMLParser):

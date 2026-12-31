@@ -1,0 +1,87 @@
+/* Compact, dated pairs of observations, using the same ink as the research desk. */
+:root{--case:#f4f6f4;--deep:#bfcecb;--soft:#455d61;--ink:#112f37;--accent:#006863;--pale:#e2f2ed}
+header,main,footer{width:min(100% - 32px,850px)}
+header{border-bottom:1px solid var(--deep);min-height:58px}
+.brand{gap:7px;letter-spacing:-.03em}
+.brand:before{content:"";width:22px;height:22px;background:url(mark.svg) center/contain no-repeat}
+header nav a{font-weight:670;text-decoration:none}
+#follow a,#follow button,#follow summary{color:var(--accent);font-weight:680;min-height:44px;cursor:pointer}
+#follow a,#follow button{display:inline-flex;align-items:center}
+#follow a:hover,#follow summary:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#follow{padding:8px 0 32px}
+#follow h1{font-size:clamp(25px,5vw,38px);letter-spacing:-.035em;margin:5px 0 10px}
+#follow .lead{max-width:630px;color:var(--soft);line-height:1.65}
+.go-home,.dates,.sample,#follow-message,#scope,.cohort-tools,.follow-pair a{font-size:14px}
+.cohort-menu{display:flex;gap:4px 19px;flex-wrap:wrap;margin:14px 0;border-bottom:2px solid var(--ink)}
+.cohort-menu a{font-size:15px;text-decoration:none;border-bottom:4px solid transparent;padding:9px 0 6px}
+#follow [aria-current]{border-color:var(--accent);color:var(--ink)}
+#follow-message:not(:empty){margin:12px 0;font-weight:680}
+.cohort{margin-top:20px;scroll-margin-top:80px}
+.dates,.sample,.cohort-tools{color:var(--soft)}
+.cohort h2{font-size:clamp(22px,4vw,31px);margin:4px 0}
+.cohort em{color:var(--accent);font-style:normal}
+.tally{font-size:16px;font-weight:650}
+.sample{margin:6px 0 15px;line-height:1.6}
+.cohort-filter,.cohort-tools{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.cohort:has(.cohort-filter:not([hidden])) .tally{display:none}
+.cohort-filter button{border:1px solid var(--deep);background:white;border-radius:4px;font-size:14px;padding:7px 14px}
+#follow .cohort-filter [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+#follow .cohort-filter button:hover{border-color:var(--accent)}
+.cohort-tools{gap:0 18px;margin:2px 0}
+.cohort-tools span{margin-right:auto}
+.cohort-tools button{padding:0;border:0;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.observations{border-block:1px solid var(--ink)}
+.follow-row+.follow-row{border-top:1px solid var(--deep)}
+.follow-row summary{display:flex;align-items:center;gap:10px;padding:12px 9px}
+.follow-row summary::-webkit-details-marker{display:none}
+.follow-row summary strong{color:var(--ink);font-weight:710;margin-right:auto}
+.follow-row summary span{font-size:14px;flex:none}
+.follow-row summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 4px 0;flex:none}
+.follow-row[open] summary:after{transform:rotate(225deg);margin-top:7px}
+.follow-row[open]{background:white}
+.follow-row[open] summary{background:var(--pale)}
+.follow-row[data-status=missing] span{color:var(--soft)}
+.follow-row>p{color:var(--soft);padding:0 14px 15px}
+.follow-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:5px 0}
+.follow-pair>div{padding:0 16px}
+.follow-pair>div+div{border-left:1px dashed var(--deep)}
+.follow-pair strong,.follow-pair code{display:block}
+.follow-pair strong{font-size:18px;letter-spacing:-.02em}
+.follow-pair code{font:13px/1.6 Consolas,monospace;word-break:break-all;margin:3px 0;color:var(--soft)}
+.follow-pair p a{font-size:13px}
+.follow-pair .absent{display:flex;align-items:center;color:var(--soft);font-size:15px}
+#scope{margin-top:28px;color:var(--soft)}
+#scope h2{font-size:18px;color:var(--ink)}
+#scope p{margin:8px 0}
+#scope summary{padding:11px 0}
+@media(max-width:660px){
+ header{font-size:13px;min-height:54px}
+ .brand{font-size:15px}
+ #follow .lead,.tally{font-size:15px}
+ .cohort-filter,.cohort-menu{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .cohort-menu{grid-template-columns:repeat(3,1fr);margin:9px 0;gap:3px 6px}
+ .cohort-menu a{font-size:13px;text-align:center;justify-content:center}
+ .cohort-menu a:last-child{grid-column:1/-1}
+ .cohort-filter button{padding:4px 2px;justify-content:center;font-size:13px}
+ .cohort{margin-top:12px}
+ .cohort-tools{gap:0 12px}
+ .follow-pair{grid-template-columns:1fr;padding:0 12px}
+ .follow-pair>div{padding:2px 0}
+ .follow-pair>div+div{border-left:none;border-top:1px dashed var(--deep)}
+ .follow-pair .absent{padding:14px 0}
+ .follow-pair>div p{display:inline-flex;margin-left:10px}
+ .follow-row summary{display:grid;gap:1px 6px;grid-template-columns:1fr auto;padding:8px 12px}
+ .follow-row summary:after{grid-column:2;grid-row:1/3}
+ .follow-row summary span{grid-column:1}
+ .dates,.sample{font-size:13px}
+ .cohort-menu a{line-height:1.4}
+ .follow-row summary span{font-size:13px}
+ .follow-pair strong{font-size:16px}
+ .follow-pair p a{padding-block:7px}
+}
+@media(max-width:355px){
+ header nav{gap:0 7px;font-size:12px}
+ .brand{font-size:14px}
+ .brand:before{width:18px;height:18px}
+ .cohort-tools,.cohort-menu a,.cohort-filter button{font-size:12px}
+}

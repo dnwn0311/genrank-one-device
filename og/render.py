@@ -56,13 +56,28 @@ def cards(site):
     return out
 
 
+def research_cards():
+    # Static titles only. A new measurement week must not invalidate a shared preview.
+    labels = {
+        "research": ("의료 AI 평가 후보", "이미 나온 기기일까?", "이전 답변과 허가 자료 대조"),
+        "follow": ("지난주 평가 후보", "다른 이름으로 돌아왔을까?", "다음 주 AI 답변에서 같은 모델 찾기"),
+        "split": ("처음 본 제품 ID", "처음 본 모델일까?", "의료 AI 평가 세트 점검"),
+        "blind": ("두 사람의 모델 판정", "어디서 달라졌을까?", "자동 판정을 가리고 독립 검토하기"),
+        "genrank-api": ("GenRank.com API", "응답에서 평가 후보까지", "실제 요청 코드와 혈압계 검증 기록"),
+    }
+    return {name: card('<div class="plate" style="border-color:#006863">'
+                       f'<h1 style="color:#112f37;font-size:76px">{first}<br>'
+                       f'<span style="color:#006863">{second}</span></h1></div>', footer)
+            for name, (first, second, footer) in labels.items()}
+
+
 def picture(name):
     return STATIC / f"og-{name}.png"
 
 
 def main():
     style = (HERE / "card.css").read_text(encoding="utf-8")
-    wanted = cards(plates.load(ROOT / "data"))
+    wanted = cards(plates.load(ROOT / "data")) | research_cards()
     made = json.loads(MADE.read_text(encoding="utf-8")) if MADE.exists() else {}
     marks = {name: sha256((style + html).encode()).hexdigest()[:16] for name, html in wanted.items()}
     due = [name for name in wanted if made.get(name) != marks[name] or not picture(name).exists()]

@@ -32,7 +32,7 @@ class ProofTests(unittest.TestCase):
             before, run = page.split('<section id="run"', 1)
             archive, after = run.split("</section>", 1)
             self.assertNotIn("HTTP 200", before + after)
-            self.assertIn("2026-12-30T15:01:57+09:00", before)
+            self.assertIn("2026-12-31T10:40:02+09:00", before)
             self.assertIn("실시간 인증 상태는 표시하지 않습니다", before)
             self.assertIn("HTTP 200", archive)
             self.assertIn(genrank_api.GENRANK_API_BASE, page)
@@ -47,29 +47,60 @@ class ProofTests(unittest.TestCase):
 
     def test_evidence_is_visible_without_github_or_javascript(self):
         repo = "https://github.com/dnwn0311/genrank-one-device"
-        run = repo + "/actions/runs/52691296534"
-        ref = repo + "/blob/c5adcddfd68eab45cd064a9ee0bdba96f72ddca7/"
+        run = repo + "/actions/runs/52880316711"
+        sha = "0153b1ec30a76b0d0c3e135fa624da87cbfd1c75"
+        ref = repo + "/blob/" + sha + "/"
         page = unescape(server.render_plates("/genrank-api", ""))
         home = server.render_plates("/", "")
         readme = (view_api.ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn(f'href="{run}"', home.split('id="mine"')[0])
         self.assertIn("GenRank API 검증 기록", home)
-        for link in (run, run + "/job/163068440626", ref + "data_service.py#L37-L56",
-                     ref + "verify_pressure.py#L25-L95", ref + "data/answers.json",
-                     ref + ".github/workflows/verify-pressure.yml#L19-L23"):
+        for link in (run, run + "/job/163707165625", repo + "/commit/" + sha,
+                     ref + "genrank_api.py#L32-L41", ref + "collect.py#L144-L174",
+                     ref + "verify_genrank.py#L120-L138", ref + "data/answers.json",
+                     ref + "data/licences.json", ref + ".github/workflows/verify-qualification.yml#L16-L35"):
             self.assertIn(f'href="{link}"', page)
             self.assertIn(f"({link})", readme)
-        self.assertIn("docs/genrank-run-52691296534.txt", readme)
-        lines = (view_api.ROOT / "docs/genrank-run-52691296534.txt").read_text(encoding="utf-8").splitlines()
+        self.assertNotIn("verify_pressure.py", page + readme)
+        self.assertNotIn("52691296534", page + home)
+        self.assertIn("docs/genrank-run-52880316711.txt", readme)
+        lines = (view_api.ROOT / "docs/genrank-run-52880316711.txt").read_text(encoding="utf-8").splitlines()
         self.assertIn("\n".join(lines), page)
-        self.assertEqual(len(lines), 7)
-        self.assertTrue(lines[1].startswith("HTTP 200 GET /api/v2/runs completed=4"))
-        for line, day, counts in zip(lines[2:6], ("06", "13", "20", "27"), ("17/20", "13/19", "14/24", "17/27")):
-            self.assertEqual(line, f"HTTP 200 GET /api/v2/questions/{view_api.QUESTION}/results?language=ko"
-                                   f"&week=2026-12-{day} matched=6/6 ok=6 linked={counts} changed=none")
+        self.assertEqual(len(lines), 18)
+        self.assertEqual(lines[0], "Verified checkout " + sha)
+        self.assertEqual(lines[1], "GenRank.com · 2026-12-31 01:40:02 UTC")
+        self.assertEqual(lines[2], "실시간 대조 · " + view_api.QUESTION)
+        self.assertEqual(lines[7], "GET /api/v2/runs?language=ko&scope=national&weeks=26 · HTTP 200")
+        for i, counts in enumerate(("17/20", "13/19", "14/24", "17/27")):
+            date = f"2026-12-{6+i*7:02}"
+            self.assertEqual(lines[3+i], f"{date} 저장본 · 정상 6 · 빈 응답 0 · 실패 0 · 허가 연결 {counts}회")
+            self.assertEqual(lines[8+i], f"GET /api/v2/questions/{view_api.QUESTION}/results?language=ko"
+                                         f"&week={date} · HTTP 200")
             self.assertIn(counts, readme)
-        self.assertEqual(lines[-1], "PASS matched=24/24 ok=24 linked=61/90 weeks=4")
+        self.assertEqual(lines[-3], "대조 후 후보 수 · 5 → 2 → 1")
+        self.assertIn("실시간 일치 · 혈압계 질문 1개 · 4주 · AI 응답 24건", lines[-2])
+        self.assertEqual(lines[-1], "Stored answers and licence catalogue unchanged")
         self.assertNotRegex("\n".join(lines), r"(?i)grk_|bearer|authorization|api_key")
+        for text in (readme, page):
+            self.assertIn("61회", text)
+            self.assertIn("29회", text)
+            self.assertIn("5개 → 2개 → 1개", text)
+
+    def test_changed_code_or_log_does_not_get_original_attestation(self):
+        with patch.object(view_api, "CHECKED_CODE", "0" * 64):
+            page = view_api.page(server.PLATES)["html"]
+            self.assertIn("코드가 검증한 버전과 다릅니다", page)
+            self.assertNotIn("세 파일은 검증한 버전과 같습니다", page)
+        with patch.object(view_api, "CHECKED_LOG", "0" * 64):
+            with self.assertRaises(ValueError):
+                view_api._history(True)
+
+    def test_product_links_land_on_observations(self):
+        page = view_api.page(server.PLATES)["html"]
+        rows = re.findall(r'href="(/answers/[^"#]+)#(obs-[a-f0-9]+)"', page)
+        self.assertTrue(rows)
+        for path, anchor in rows:
+            self.assertIn(f'id="{anchor}"', server.render_plates(path, ""))
 
     def test_new_data_does_not_inherit_the_archive_result(self):
         # Simulate a later data refresh that changes rank but preserves all counts and weeks.

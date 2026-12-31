@@ -1,15 +1,15 @@
-name: Verify GenRank BP on the qualification commit
+name: Verify GenRank BP and next-week follow-up
 
 on:
   push:
-    branches: [verify/genrank-bp-20261231]
+    branches: [verify/genrank-bp-follow-20261231]
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    if: github.repository == 'dnwn0311/genrank-one-device' && github.ref == 'refs/heads/verify/genrank-bp-20261231' && github.event.created
+    if: github.repository == 'dnwn0311/genrank-one-device' && github.ref == 'refs/heads/verify/genrank-bp-follow-20261231' && github.event.created
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -22,6 +22,37 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           echo "Verified checkout $GITHUB_SHA"
           python3 -B -X utf8 verify_genrank.py
+      - name: Check next-week tracking and CSV export against the saved snapshot
+        shell: bash
+        run: |
+          set -eo pipefail
+          python3 -B -X utf8 -m unittest discover -s tests -p 'test_*followup.py'
+          node --test tests/followup-rows.test.mjs
+          python3 -B -X utf8 - <<'PY' | tee "$RUNNER_TEMP/followup-check.txt"
+          from collections import Counter
+          from pathlib import Path
+          import plates
+          from split_followup import followups
+
+          # These expectations belong only to this verification branch's frozen snapshot.
+          expected = {
+              ("2026-12-20", "2026-12-27", 1): (20, 7, 1, 12, 0),
+              ("2026-12-20", "2026-12-27", 2): (14, 5, 0, 9, 0),
+              ("2026-12-13", "2026-12-20", 1): (26, 8, 2, 16, 0),
+          }
+          for case in followups(plates.load(Path("data"))):
+              start, end, length = key = (case["week"], case["next"], case["length"])
+              rows = case["items"]
+              counts = Counter(item["status"] for item in rows)
+              result = (len(rows), counts["id"], counts["model"], counts["missing"], counts["hold"])
+              if result != expected.pop(key, None) or len({r["before"]["id"] for r in rows}) != len(rows):
+                  raise SystemExit("Unexpected next-week cohort or duplicate candidate")
+              print(f"{start} → {end} · 이전 {length}주 기준 · 후보 {len(rows)}개 · "
+                    f"같은 ID {counts['id']} · 다른 ID 같은 모델 {counts['model']} · "
+                    f"표본 미확인 {counts['missing']} · 보류 {counts['hold']}")
+          if expected:
+              raise SystemExit("Missing next-week cohort")
+          PY
       - name: Check completed weeks and compare four weeks of live GenRank data
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
@@ -29,6 +60,7 @@ jobs:
         run: |
           set -eo pipefail
           python3 -B -u -X utf8 verify_genrank.py --live | tee "$RUNNER_TEMP/genrank-check.txt"
+          grep -Fxq '실시간 일치 · 혈압계 질문 1개 · 4주 · AI 응답 24건 · 나머지 질문은 저장 자료 사용' "$RUNNER_TEMP/genrank-check.txt"
       - name: Confirm read-only comparison and record the matching revision
         run: |
           git diff --exit-code --quiet HEAD -- data/answers.json data/licences.json
@@ -41,4 +73,8 @@ jobs:
             echo "질문 1개의 저장 항목을 비교했습니다. 허가 자료에 연결되지 않은 등록명은 건수만 대조하며 답변 원문은 비교하지 않습니다. 나머지 질문은 저장 자료를 사용합니다."
             echo
             sed 's/^/    /' "$RUNNER_TEMP/genrank-check.txt"
+            echo
+            echo "## 다음 주 재등장 추적 · 저장된 13개 질문으로 별도 검산"
+            echo
+            sed 's/^/    /' "$RUNNER_TEMP/followup-check.txt"
           } >> "$GITHUB_STEP_SUMMARY"
