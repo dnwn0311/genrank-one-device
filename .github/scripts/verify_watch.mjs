@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {combine,loadList,saveList,compareList,watchCSV,watchSummary,dueWeek} from '../../static/watch-data.mjs';
 
-const [panel,cases]=JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',
+const python=process.env.PYTHON||(process.platform==='win32'?'python':'python3');
+const [panel,cases]=JSON.parse(execFileSync(python,
   ['-B','-X','utf8','-c',String.raw`
 from html import unescape
 import json, re, server, view_scope, view_trial
 def read(page,attr):
     return json.loads(unescape(re.search('data-'+attr+'="([^"]+)"',page["html"])[1]))
 print(json.dumps([read(view_scope.page(server.PLATES),"scope"),read(view_trial.page(server.PLATES),"trial")["cases"]]))
-`],{encoding:'utf8'}));
+`],{cwd:new URL('../../',import.meta.url),encoding:'utf8'}));
 const map=new Map();
 const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
 const picks=cases.map(({key,code,slug,ai})=>({key,code,slug,ai,week:panel.weeks[2]}));

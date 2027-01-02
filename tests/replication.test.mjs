@@ -16,7 +16,8 @@ function python(p,kind){
   return cells.map(c=>c.source).join('\n\n');
 }
 function execute(code){
-  return spawnSync('python',['-B','-X','utf8','-'],{input:code,encoding:'utf8',windowsHide:true});
+  const interpreter=process.env.PYTHON||(process.platform==='win32'?'python':'python3');
+  return spawnSync(interpreter,['-B','-X','utf8','-'],{input:code,encoding:'utf8',windowsHide:true});
 }
 function output(code){
   const result=execute(code);
