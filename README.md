@@ -1,5 +1,9 @@
 # 한 기기, 두 이름
 
+**[개발 인수인계부터 읽기](HANDOFF.md)** · [2027년 1월 2일 검증 기록](docs/verification-20270102.md) · [GitHub Actions 실행](https://github.com/dnwn0311/genrank-one-device/actions/runs/53234870209)
+
+이 브랜치에는 한 주 가리기와 다중 모델 추적이 포함돼 있습니다. 실행 순서와 검증 기준, 다음 작업은 인수인계 문서에 정리했습니다.
+
 ## 3주 내내 보인 기기, 4주째도 나올까요?
 
 의료 AI 연구자가 다음 주에도 같은 질문과 AI로 확인할 의료기기를 고르는 도구입니다. [GenRank.com API로 수집한 답변](data/answers.json)을 [허가 자료](data/licences.json)와 대조합니다. 첫 화면에서 오므론 HEM-7180의 네 번째 주를 예상해 보세요.
