@@ -1,6 +1,6 @@
 # 한 기기, 두 이름
 
-**[개발 인수인계부터 읽기](HANDOFF.md)** · [2027년 1월 2일 검증 기록](docs/verification-20270102.md) · [GitHub Actions 실행](https://github.com/dnwn0311/genrank-one-device/actions/runs/53234870209)
+**[개발 인수인계부터 읽기](HANDOFF.md)** · [6인 심사평과 공식 기준, 개선 이력 및 남은 과제](docs/review-0270.md) · [2027년 1월 2일 검증 기록](docs/verification-20270102.md) · [GitHub Actions 실행](https://github.com/dnwn0311/genrank-one-device/actions/runs/53234870209)
 
 이 브랜치에는 한 주 가리기와 다중 모델 추적이 포함돼 있습니다. 새 복제본에서 `python -B -X utf8 check_handoff.py`로 12월 저장 자료와 로컬 서버를 확인하세요. Python 3.12 이상이 필요하며 추적·CSV·노트북 검사에는 Node.js 22 이상을 권장합니다. [실행 방법과 다음 작업](HANDOFF.md)을 확인하세요.
 
