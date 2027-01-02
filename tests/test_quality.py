@@ -18,7 +18,9 @@ STATIC = server.HERE / "static"
 # Bytes on the line, compressed the way GitHub Pages does it. The 2 MB font once made this 2,078,000.
 BUDGET, REQUESTS = {"": 170_000, "split": 170_000, "licences": 140_000, "answers": 140_000, "about": 140_000, "404.html": 140_000}, 14
 BUDGET["genrank-api"] = 140_000
-SHEETS = ("plate.css", "home.css", "detail.css", "split.css", "api-proof.css", "followup.css")
+BUDGET["continuity"] = 170_000
+BUDGET.update(directory=140_000, topics=140_000, models=140_000)
+SHEETS = ("plate.css", "home.css", "detail.css", "split.css", "api-proof.css", "followup.css", "continuity.css", "scope.css", "trial.css")
 
 
 class Page(HTMLParser):
@@ -84,11 +86,16 @@ class FirstVisitTests(TestCase):
                     packed[path] = len(data if path.suffix == ".woff2" else gzip.compress(data, 6))
                 return packed[path]
             words = "".join(re.findall(r'content:"([^"]*)"', "".join((STATIC / n).read_text(encoding="utf-8") for n in SHEETS)))
-            for route in (*server.plates.routes(server.PLATES), "/404.html"):
+            for route in (*server.public_pages.routes(server.PLATES), "/404.html"):
                 file = out / route.strip("/") if route.endswith(".html") else out / route.strip("/") / "index.html"
-                page = Page(file.read_text(encoding="utf-8"))
+                html = file.read_text(encoding="utf-8")
+                page = Page(html)
                 shown = {ord(c) for c in "".join(page.text) + words + "…" if c.isprintable()}
-                files = [file, *(out / "static" / name for name in modules(page.files)),
+                # The continuity controller is loaded immediately after parsing the page.
+                controllers = ["continuity.mjs"] if 'data-continuity="' in html else []
+                if not controllers and 'id="model-data"' in html:
+                    controllers.append("model-check.mjs")
+                files = [file, *(out / "static" / name for name in modules([*page.files, *controllers])),
                          *(out / "static" / name for name in sorted({font_for(c, rules) for c in shown} - {None}))]
                 total, kind = sum(map(size, files)), route.split("/")[1]
                 detail = ", ".join(f"{f.name} {size(f):,}" for f in files)

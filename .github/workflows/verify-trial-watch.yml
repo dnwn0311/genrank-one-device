@@ -1,0 +1,88 @@
+name: GenRank live 4 weeks, 36-model holdout and multi-watch
+
+on:
+  push:
+    branches: [verify/genrank-trial-watch-20270102]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'dnwn0311/genrank-one-device' && github.ref == 'refs/heads/verify/genrank-trial-watch-20270102' && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Confirm exact pushed commit and original data
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "Verified checkout $GITHUB_SHA"
+          sha256sum data/answers.json data/licences.json > "$RUNNER_TEMP/inputs.sha256"
+          python3 -B -X utf8 verify_genrank.py
+      - name: Independently reconstruct all 36 selections and compare the rendered evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -X utf8 -m unittest discover -s tests -p 'test_preregister.py' -v
+          python3 -B -X utf8 .github/scripts/verify_trial.py | tee "$RUNNER_TEMP/trial.txt"
+          python3 -B -X utf8 .github/scripts/verify_follow.py | tee "$RUNNER_TEMP/follow.txt"
+      - name: Replay simultaneous tracking and 36-row CSV with the shipped browser modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test tests/watch-data.test.mjs tests/scope-data.test.mjs
+          node .github/scripts/verify_watch.mjs | tee "$RUNNER_TEMP/watch.txt"
+          sha256sum -c "$RUNNER_TEMP/inputs.sha256"
+      - name: GET completed runs and 52 GenRank results, compare 312 responses and recount the holdout
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -u -X utf8 .github/scripts/verify_trial_live.py | tee "$RUNNER_TEMP/live.txt"
+          test "$(grep -c '^GET .*HTTP 200$' "$RUNNER_TEMP/live.txt")" = 53
+          grep -Fxq '실시간 재검산 일치 · 36개 모델 · 29 → 33 → 34개 · 차이 13.9%p' "$RUNNER_TEMP/live.txt"
+      - name: Record matching revision and verify input files did not change
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum -c "$RUNNER_TEMP/inputs.sha256"
+          git diff --exit-code --quiet HEAD -- data
+          echo "Verified read-only inputs at $GITHUB_SHA"
+          {
+            echo "## GenRank.com 실시간 대조 및 한 주 가리기"
+            echo
+            echo "[동일 커밋 $GITHUB_SHA]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA)"
+            echo
+            echo "완료 주 조회 1건과 질문별 결과 52건을 확인했습니다. 연결된 등록명은 ID·순위·허가 대응까지, 연결되지 않은 등록명은 건수를 대조했습니다. 전체 답변 원문은 저장하지 않습니다."
+            echo
+            grep -E '^(GenRank.com|혈압계 실시간|전체 실시간|실시간 재검산)' "$RUNNER_TEMP/live.txt" | sed 's/^/    /'
+            echo
+            echo "## 독립 검산과 다중 추적 재생"
+            echo
+            sed 's/^/    /' "$RUNNER_TEMP/trial.txt" "$RUNNER_TEMP/watch.txt"
+            tail -1 "$RUNNER_TEMP/follow.txt" | sed 's/^/    /'
+            echo
+            echo "입력 자료의 변경 없음. 배포 및 제출 단계 없음."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  regression:
+    if: github.repository == 'dnwn0311/genrank-one-device' && github.ref == 'refs/heads/verify/genrank-trial-watch-20270102' && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run offline regression tests and build without deploying
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "Verified checkout $GITHUB_SHA"
+          bash .github/scripts/checks.sh
+          git diff --exit-code --quiet HEAD -- data

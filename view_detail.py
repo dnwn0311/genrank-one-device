@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 from plates import (DIFFERENT, GENRANK, LIMIT, MFDS, MISSING, SITE, ai, answer_anchor, answer_list, day, device_stage, evidence, fold, latest, link,
                     plate, plate_of, question_link, registry, stage, values)
+import view_directory
 
 ISSUES = "https://github.com/dnwn0311/genrank-one-device/issues"
 REGISTER = Path(__file__).resolve().parent / "static/registry/index.json"
@@ -149,6 +150,8 @@ def licence(site, target):
     hero.append(f'<p class="lead">{lead(items)}</p><p class="ask">{escape(kind)} · 허가 정보를 {day(site["checkedOn"])}에 확인</p>')
     if rest:
         hero.append(f'<p class="ask">나머지 이름: {escape(", ".join(rest))}</p>')
+    if models := view_directory.model_links(device):
+        hero.append(f'<div class="model-links"><b>모델별 답변</b>{models}</div>')
     hero.append('<h2 class="unseen">명판</h2>')
     if len(items) == 1:
         hero.append(f'<div class="stage">{plate("black", items[0]["name"], values(device, items[0]))}</div>'
@@ -160,7 +163,7 @@ def licence(site, target):
     else:
         hero.append(device_stage(device, *pair))
 
-    pieces = [crumbs(kind), f'<section class="hero">{"".join(hero)}</section>',
+    pieces = [view_directory.tools("기기", device["category"]), f'<section class="hero">{"".join(hero)}</section>',
               '<section class="band"><h2>사기 전과 상자를 받은 뒤 확인할 것</h2>'
               + (f'<p>{linked(device["note"], site, number)}</p>' if device.get("note") else "")
               + f'<p>받은 상자에 적힌 허가번호가 <b class="number">{escape(number)}</b>인지 맞춰 보세요. 다르면 이 페이지의 제품이 아닙니다. 같아도 어느 이름의 제품인지는 번호로 알 수 없으니, 상자의 제품 이름과 모델명도 위 명판과 맞춰 보세요.</p>'
@@ -186,7 +189,7 @@ def licence(site, target):
                                else " 성능이 같거나 소모품과 앱을 바꿔 써도 된다는 뜻은 아닙니다." if not only
                                else " 다른 제품과 명판을 겹쳐 비교해 보세요."),
                 html="".join(pieces), cover=target, kind="WebPage", category=device["category"],
-                trail=[("/", "처음"), ("/licences/" + target, names)],
+                trail=view_directory.trail(device["category"]) + [("/licences/" + target, names)],
                 sources=list(dict.fromkeys(s["url"] for p in items for s in p["sources"])))
 
 
@@ -209,7 +212,10 @@ def _trace_record(site, row, *, sample=False):
     if status == "ok":
         state += f' · 등록명 {row["total"]}개 중 {len(row["names"])}개 연결'
     title = f'<b>{ai(row)}</b> <span>{state}</span>'
-    body = [f'<p class="fine">AI 모델 ID <code>{escape(row["model"])}</code> · 상태 <code>{escape(status)}</code></p>']
+    # Centre the answer header even when a long product list follows it.
+    group = answer_anchor(row["week"], row["model"], "")
+    body = [f'<p class="fine" id="{group}" tabindex="-1">{escape(row["week"])} 시작 주 · '
+            f'AI 모델 ID <code>{escape(row["model"])}</code> · 상태 <code>{escape(status)}</code></p>']
     if status == "ok" and row["names"]:
         shared = fold(row)["shared"]
         body.append("<ol>")
@@ -302,7 +308,7 @@ def answers(site, target):
     def week_answers(week, rows):
         return "".join(answer_list(site, a) for a in rows) or f"<p>{no_answers(q, week)}</p>"
 
-    pieces = [crumbs("질문"), f'<section class="hero"><h1>{escape(q["text"])}</h1><p class="lead">{line}</p><p class="ask">{day(newest)} 주 측정. '
+    pieces = [view_directory.tools("질문", q["category"]), f'<section class="hero"><h1>{escape(q["text"])}</h1><p class="lead">{line}</p><p class="ask">{day(newest)} 주 측정. '
               + (f"AI마다 적은 이름을 더하면 {named}개이고, 그중 허가번호를 확인한 {known}개만 셌습니다. " if named else "")
               + ("나머지에도 겹치는 제품이 있을 수 있습니다. " if known < named else "") + f'출처: {question_link(target, "GenRank.com")}</p>']
     pieces.append('<a class="trace-jump" href="#trace">API 집계 근거 보기</a>')
@@ -327,7 +333,7 @@ def answers(site, target):
                 description=f'“{q["text"]}” 이 질문에 AI가 {day(newest)} 주에 답한 이름을 식약처 허가번호로 다시 셌습니다. {line}'
                             + (f" 이름 {named}개 중 {known}개를 확인했습니다." if named else ""),
                 html="".join(pieces), cover="q-" + target, kind="WebPage", category=q["category"],
-                trail=[("/", "처음"), ("/answers/" + target, q["text"])], sources=[GENRANK + "q/" + quote(target, safe="")])
+                trail=view_directory.trail(q["category"]) + [("/answers/" + target, q["text"])], sources=[GENRANK + "q/" + quote(target, safe="")])
 
 
 def about(site):

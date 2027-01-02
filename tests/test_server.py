@@ -166,7 +166,7 @@ class HTTPTests(IsolatedStore):
                         self.assertIn(f'href="{escape(source)}"', first(html))
         xml = ElementTree.fromstring(self.request("/sitemap.xml")[1])
         self.assertEqual({loc.text for loc in xml.findall(".//{*}loc")},
-                         {self.origin + route for route in public | set(server.plates.routes(server.PLATES))})
+                         {self.origin + route for route in public | set(server.public_pages.routes(server.PLATES))})
         self.assertIn(self.origin + "/sitemap.xml", self.request("/robots.txt")[1].decode())
         headers, body = self.request("/static/mark.svg", method="HEAD")
         self.assertEqual(body, b"")

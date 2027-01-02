@@ -128,6 +128,7 @@ def build(store, origin, base, out):
     # The rewrites below would follow a link back into the source folder.
     if linked := [p.name for p in out.rglob("*") if p.is_symlink()]:
         raise SystemExit("심볼릭 링크는 내보낼 수 없습니다: " + ", ".join(linked))
+    (out / "static/watch-week.json").write_text(server.watch_index(server.PLATES), encoding="utf-8")
 
     routes = {unquote(route): route for route in server.pages(store.latest)}
     exported = routes.keys() - {LIVE_ONLY}

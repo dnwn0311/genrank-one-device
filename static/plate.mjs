@@ -1,6 +1,14 @@
 // Overlaying two plates is a real print: CSS multiply blends the two inks where the rows agree.
 const $ = id => document.getElementById(id);
 const say = $('say'), MISSING = '확인하지 못함';
+const journal = $('continuity');
+if (journal) {
+  const hint = journal.querySelector('[data-delay]');
+  const timer = setTimeout(() => {hint.textContent='판정 도구를 불러오고 있습니다. 주별 근거는 바로 확인할 수 있습니다.'}, 2400);
+  import('./continuity.mjs').then(m => m.start(journal)).catch(() => {
+    hint.textContent='판정 도구를 열지 못했습니다. 근거는 아래에서 확인할 수 있습니다. 새로고침 후 다시 시도하세요.';
+  }).finally(() => clearTimeout(timer));
+}
 function revealAnswer() {
   $('missing-observation')?.remove();
   if (!location.hash.startsWith('#obs-')) return;
@@ -26,6 +34,16 @@ window.addEventListener('hashchange', revealAnswer);
 
 // The cohort HTML and original answers stay readable even if the optional
 // filtering module stalls or is blocked. Leave its own status messages alone.
+const pendingScope = document.querySelector('#scope-check [data-wait]');
+const pendingTrial = document.querySelector('#trial [data-notice]');
+if (pendingTrial) setTimeout(()=>{
+  if ($('t-model').disabled) pendingTrial.textContent='모델 선택을 열지 못했습니다. 새로고침하거나 아래의 전체 결과를 확인하세요.';
+},9000);
+if (pendingScope) {
+  const warn = text => {if (pendingScope.hasAttribute('data-wait')) pendingScope.textContent=text};
+  setTimeout(()=>warn('저장한 판정을 읽고 있습니다. 아래는 기본 분석 결과입니다.'),2400);
+  setTimeout(()=>warn('개인 판정을 불러오지 못했습니다. 기본 자료를 확인하거나 새로고침하세요.'),10000);
+}
 const pendingFollow = $('follow-message');
 if (pendingFollow?.hasAttribute('data-wait')) {
   const show = message => {
@@ -169,6 +187,35 @@ if (document.documentElement.hasAttribute('data-static') && week && Date.now() -
   const note = document.createElement('p');
   note.className = 'ask';
   note.textContent = `새 측정을 아직 받지 못했습니다. ${week.slice(5).split('-').map(Number).join('월 ')}일 주의 답변입니다.`;
-  document.querySelector('.hero').prepend(note);
+  (document.querySelector('#continuity') || document.querySelector('main'))?.prepend(note);
 }
 document.querySelectorAll('[data-pair]').forEach(setUp);
+
+// Keep below-the-fold experiments out of a first visit to the four-week review.
+// A saved comparison or a shared experiment still opens immediately.
+if ($('model-data')) {
+  const fallback = $('audit-fallback');
+  const experimentLink = () => /^#(proof=|trial-|model-check|recheck)/.test(location.hash);
+  let observer, started = false;
+  const activate = () => {
+    if (started) return;
+    started = true;
+    observer?.disconnect();
+    window.removeEventListener('hashchange', navigate);
+    fallback.textContent = '주별 비교를 불러오는 중입니다.';
+    import('./model-check.mjs').catch(() => {
+      fallback.textContent = '주별 비교를 열지 못했습니다. 연결 상태를 확인하고 새로고침하세요.';
+    });
+  };
+  const navigate = () => { if (experimentLink()) activate(); };
+  let returning = false;
+  try { returning = !!localStorage.getItem('model-check:v1:' + HOME); } catch {}
+  if (!journal || returning || experimentLink() || !('IntersectionObserver' in window)) activate();
+  else {
+    window.addEventListener('hashchange', navigate);
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) activate();
+    }, {rootMargin:'240px 0px'});
+    for (const id of ['recheck','model-check']) if ($(id)) observer.observe($(id));
+  }
+}

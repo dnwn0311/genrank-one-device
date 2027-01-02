@@ -108,3 +108,10 @@ header nav a{font-weight:670;text-decoration:none}
  .brand:before{width:18px;height:18px}
  .cohort-tools,.cohort-menu a,.cohort-filter button{font-size:12px}
 }
+@media(max-width:660px){
+ .ai-options label{display:grid;grid-template-columns:minmax(0,1fr)}
+ .ai-options select{width:100%;font-size:16px;min-height:46px;padding-inline:10px}
+ .cohort-tools button,.follow-pair p a{min-height:44px}
+ .follow-pair p a{display:inline-flex;align-items:center}
+ .cohort-tools{font-size:14px}
+}

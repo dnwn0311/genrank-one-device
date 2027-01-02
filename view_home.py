@@ -7,6 +7,8 @@ from urllib.parse import quote, urlencode
 from model_audit import audit_cases
 from view_reversals import opening
 from view_split import home_split
+from view_continuity import preview
+from view_trial import challenge
 from view_api import shortcut
 from plates import MODELS
 
@@ -166,8 +168,7 @@ def model_check(cases):
 <p>측정이 끝난 주를 <code>GET /api/v2/runs</code>에서 찾고, <code>GET /api/v2/questions/{{slug}}/results</code>로 질문별 응답을 수집합니다. 이 화면은 저장된 자료로 계산합니다.</p>
 <p>정상 답변에서 식약처 허가 자료에 연결한 등록명만 대조합니다. 한 번호 안에서 같은 모델의 여러 표기는 한 번만 셉니다. 모델이 불분명하면 제외합니다. 전체 답변 수는 질문·주·AI별로 한 번만, 빠진 모델 수는 해당 답변의 허가번호별로 셉니다.</p>
 <p><a href="https://www.genrank.com/data/api">공식 API 문서</a> · <a href="/genrank-api#send">인증 요청 코드</a> · <a href="/genrank-api#records">수집한 자료</a></p></details>
-<script type="application/json" id="model-data">{data}</script>
-<script type="module" src="/static/model-check.mjs"></script></section>"""
+<script type="application/json" id="model-data">{data}</script></section>"""
 
 
 def page(site):
@@ -179,6 +180,13 @@ def page(site):
     has_intro = bool(fresh or intro)
     if fresh:
         intro = fresh + intro.replace("<h1>", "<h2>").replace("</h1>", "</h2>")
+        if 'id="new-model"' in fresh:
+            lead = preview(site)
+            if lead:
+                trial = challenge(site)
+                if trial:
+                    lead = lead.replace("<h1>", "<h2>").replace("</h1>", "</h2>")
+                intro = trial + lead + intro.replace("<h1>", "<h2>").replace("</h1>", "</h2>")
     else:
         intro = shortcut(site) + intro
     extra = ""
@@ -223,7 +231,11 @@ def page(site):
         hero = hero.replace("<h1>", '<h2 class="plate-title">').replace("</h1>", "</h2>")
         desc = "의료 AI 연구자가 같은 답변을 모델별로 세거나 허가번호별로 묶을 때 어떤 제품의 언급이 빠지는지 검산합니다. 답변별 등록 ID와 허가 근거를 확인하고 주간 비교를 저장하세요."
     topic = "의료 AI 평가 후보에서 중복 기기 찾기" if fresh else "AI가 답한 의료기기, 허가번호로 다시 세기"
-    if 'id="weekly-follow"' in fresh:
+    if 'id="continuity"' in intro and 'id="weekly-follow"' in fresh:
+        topic = "의료 AI 평가 후보의 4주 기록 잇기와 지난주 후보 추적"
+        desc = ("GenRank.com API 답변에서 허가 자료에 연결된 등록명만 대조합니다. "
+                "제품 ID가 달라진 기기의 네 주 기록을 잇고, 지난주 후보가 이번 주에도 언급됐는지 확인해 분석 세트를 저장하세요.")
+    elif 'id="weekly-follow"' in fresh:
         topic = "의료 AI 평가 후보 고르기와 지난주 후보 추적"
         desc = ("의료 AI 평가에 쓸 기기를 고르고 지난주 후보를 AI가 이번 주에도 언급했는지 검산하세요. "
                 "GenRank.com API 답변 중 식약처 허가 자료에 연결된 등록명만 제품 ID, 허가번호, 모델명으로 대조합니다.")

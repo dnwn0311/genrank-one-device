@@ -20,6 +20,8 @@ from data_service import refresh, DataError
 from discovery import Discovery
 from first_page import first_page, SITE
 import plates
+import public_pages
+from view_scope import watch_index
 
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "data" / "latest.json"
@@ -191,7 +193,7 @@ def pages(snapshot):
         for e in item["entities"]:
             routes["/devices/"+e["id"]]=(code,e["name"])
     # The licence pages take over the home page.
-    routes.update(dict.fromkeys(plates.routes(PLATES)))
+    routes.update(dict.fromkeys(public_pages.routes(PLATES)))
     return routes
 
 
@@ -226,7 +228,7 @@ def breadcrumb(trail, origin):
 
 
 def render_plates(path, origin):
-    page = plates.body(PLATES, path)
+    page = public_pages.body(PLATES, path)
     if page is None:
         return None
     url = origin + path
@@ -243,9 +245,13 @@ def render_plates(path, origin):
         cover=escape(image), cover_alt=escape(page["title"]), schema=script_json(schema),
         genrank=plates.GENRANK + ("c/" + page["category"] if page["category"] else ""),
         view_css=('<link rel="stylesheet" href="/static/api-proof.css">' if path == "/genrank-api" else
+                  '<link rel="stylesheet" href="/static/continuity.css"><link rel="stylesheet" href="/static/scope.css">' if path == "/continuity/check" else
+                  '<link rel="stylesheet" href="/static/continuity.css"><link rel="stylesheet" href="/static/trial.css">' if path == "/continuity/trial" else
+                  '<link rel="stylesheet" href="/static/continuity.css">' if path == "/continuity" else
                   '<link rel="stylesheet" href="/static/followup.css">' if path == "/split/follow" else
                   '<link rel="stylesheet" href="/static/split.css">' if path.startswith("/split") else
-                  '<link rel="stylesheet" href="/static/home.css"><link rel="stylesheet" href="/static/detail.css">'),
+                  '<link rel="stylesheet" href="/static/home.css"><link rel="stylesheet" href="/static/detail.css">' +
+                  ('<link rel="stylesheet" href="/static/continuity.css">' if path == "/" else "")),
         body=page["html"], checked=PLATES["checkedOn"], week=(PLATES["weeks"] or [""])[-1])
 
 
@@ -393,6 +399,8 @@ class Handler(BaseHTTPRequestHandler):
         origin = f"http://127.0.0.1:{self.server.server_port}"
         path, _, query = self.path.partition("?")
         store=self.server.store
+        if path=="/static/watch-week.json":
+            return self.send(200,watch_index(PLATES),TYPES[".json"])
         if path in LICENSES or STATIC_PATH.fullmatch(path):
             return self.send_asset(path)
         if path=="/robots.txt":

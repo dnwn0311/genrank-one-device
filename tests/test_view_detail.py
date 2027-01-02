@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import plates
+import public_pages
 import server
 import view_detail
 
@@ -189,7 +190,7 @@ class RealDataTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.pages = {path: server.render_plates(path, "https://example.org") for path in plates.routes(server.PLATES)}
+        cls.pages = {path: server.render_plates(path, "https://example.org") for path in public_pages.routes(server.PLATES)}
 
     def test_titles_descriptions_and_headings(self):
         titles, descriptions = set(), set()
@@ -214,7 +215,7 @@ class RealDataTests(unittest.TestCase):
                     self.assertIn(name, found)
 
     def test_internal_links_exist(self):
-        known = set(plates.routes(server.PLATES))
+        known = set(public_pages.routes(server.PLATES))
         for path, html in self.pages.items():
             for link in re.findall(r'href="(/[^"]*)"', html):
                 route = unquote(urlsplit(link).path)
